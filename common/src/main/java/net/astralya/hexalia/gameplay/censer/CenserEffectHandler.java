@@ -47,6 +47,8 @@ public final class CenserEffectHandler {
   public static final int EFFECT_INTERVAL = 40;
   private static final Map<ServerLevel, Set<BlockPos>> TARGET_PREVENTION_CENSERS =
       new WeakHashMap<>();
+  private static HerbCombination undeadVeilCombination;
+  private static HerbCombination witheringCalmCombination;
 
   private CenserEffectHandler() {}
 
@@ -314,11 +316,8 @@ public final class CenserEffectHandler {
       }
       HerbCombination combination = censer.getActiveCombination();
       if (combination != null
-          && (combination.equals(
-                      new HerbCombination(ModItems.GHOST_FERN.get(), ModItems.SPIRIT_BLOOM.get()))
-                  && mob.getType().is(EntityTypeTags.UNDEAD)
-              || combination.equals(
-                      new HerbCombination(ModItems.WITCHWEED.get(), ModItems.GHOST_FERN.get()))
+          && (combination.equals(undeadVeilCombination()) && mob.getType().is(EntityTypeTags.UNDEAD)
+              || combination.equals(witheringCalmCombination())
                   && !mob.getType().is(EntityTypeTags.UNDEAD))) {
         return true;
       }
@@ -342,10 +341,24 @@ public final class CenserEffectHandler {
 
   public static boolean isTargetPreventionCombination(HerbCombination combination) {
     return combination != null
-        && (combination.equals(
-                new HerbCombination(ModItems.GHOST_FERN.get(), ModItems.SPIRIT_BLOOM.get()))
-            || combination.equals(
-                new HerbCombination(ModItems.WITCHWEED.get(), ModItems.GHOST_FERN.get())));
+        && (combination.equals(undeadVeilCombination())
+            || combination.equals(witheringCalmCombination()));
+  }
+
+  private static HerbCombination undeadVeilCombination() {
+    if (undeadVeilCombination == null) {
+      undeadVeilCombination =
+          new HerbCombination(ModItems.GHOST_FERN.get(), ModItems.SPIRIT_BLOOM.get());
+    }
+    return undeadVeilCombination;
+  }
+
+  private static HerbCombination witheringCalmCombination() {
+    if (witheringCalmCombination == null) {
+      witheringCalmCombination =
+          new HerbCombination(ModItems.WITCHWEED.get(), ModItems.GHOST_FERN.get());
+    }
+    return witheringCalmCombination;
   }
 
   private static List<BlockPos> findContainers(ServerLevel level, BlockPos center) {
@@ -368,21 +381,31 @@ public final class CenserEffectHandler {
     for (BlockPos pos : containers) {
       BlockEntity blockEntity = level.getBlockEntity(pos);
       if (!(blockEntity instanceof Container container)) continue;
+      boolean changed = false;
       for (int slot = 0; slot < container.getContainerSize() && !remaining.isEmpty(); slot++) {
+        if (!container.canPlaceItem(slot, remaining)) {
+          continue;
+        }
+        int maxStackSize = Math.min(remaining.getMaxStackSize(), container.getMaxStackSize());
+        if (maxStackSize <= 0) {
+          continue;
+        }
         ItemStack stored = container.getItem(slot);
-        if (stored.isEmpty() && container.canPlaceItem(slot, remaining)) {
-          container.setItem(slot, remaining.copy());
-          remaining = ItemStack.EMPTY;
+        if (stored.isEmpty()) {
+          int inserted = Math.min(remaining.getCount(), maxStackSize);
+          container.setItem(slot, remaining.split(inserted));
+          changed = true;
         } else if (ItemStack.isSameItemSameComponents(stored, remaining)
-            && stored.getCount() < stored.getMaxStackSize()
-            && container.canPlaceItem(slot, remaining)) {
-          int inserted =
-              Math.min(remaining.getCount(), stored.getMaxStackSize() - stored.getCount());
+            && stored.getCount() < maxStackSize) {
+          int inserted = Math.min(remaining.getCount(), maxStackSize - stored.getCount());
           stored.grow(inserted);
           remaining.shrink(inserted);
+          changed = true;
         }
       }
-      container.setChanged();
+      if (changed) {
+        container.setChanged();
+      }
       if (remaining.isEmpty()) break;
     }
     if (remaining.getCount() < item.getItem().getCount()) {
