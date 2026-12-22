@@ -60,6 +60,7 @@ public final class ModBlockLootTableProvider extends LootTableProvider {
             ModBlocks.GRIMSHADE.get(),
             ModBlocks.POTTED_GRIMSHADE.get(),
             ModBlocks.NAUTILITE.get(),
+            ModBlocks.WAYLOCK.get(),
             ModBlocks.WINDSONG.get(),
             ModBlocks.POTTED_WINDSONG.get(),
             ModBlocks.ASTRYLIS.get(),
@@ -171,6 +172,7 @@ public final class ModBlockLootTableProvider extends LootTableProvider {
       dropSelf(ModBlocks.GRIMSHADE.get());
       add(ModBlocks.POTTED_GRIMSHADE.get(), createPotFlowerItemTable(ModBlocks.GRIMSHADE.get()));
       add(ModBlocks.NAUTILITE.get(), createSingleItemTable(ModItems.NAUTILITE.get()));
+      dropSelf(ModBlocks.WAYLOCK.get());
       dropSelf(ModBlocks.WINDSONG.get());
       add(ModBlocks.POTTED_WINDSONG.get(), createPotFlowerItemTable(ModBlocks.WINDSONG.get()));
       dropSelf(ModBlocks.ASTRYLIS.get());

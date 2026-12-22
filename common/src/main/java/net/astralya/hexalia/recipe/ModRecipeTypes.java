@@ -6,6 +6,7 @@ import net.astralya.hexalia.Hexalia;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 
 public final class ModRecipeTypes {
   public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
@@ -75,6 +76,10 @@ public final class ModRecipeTypes {
                   return Hexalia.MOD_ID + ":mutation";
                 }
               });
+
+  public static final RegistrySupplier<RecipeSerializer<WarpingIdolRecipe>> WARPING_IDOL_SERIALIZER =
+      RECIPE_SERIALIZERS.register(
+          "warping_idol", () -> new SimpleCraftingRecipeSerializer<>(WarpingIdolRecipe::new));
 
   private ModRecipeTypes() {}
 

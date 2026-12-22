@@ -76,6 +76,7 @@ public final class ModLanguageProvider extends LanguageProvider {
 
     add(ModBlocks.NAUTILITE.get(), "Nautilite");
 
+    add(ModBlocks.WAYLOCK.get(), "Waylock");
     add(ModBlocks.WINDSONG.get(), "Windsong");
     add(ModBlocks.POTTED_WINDSONG.get(), "Potted Windsong");
 
@@ -205,6 +206,7 @@ public final class ModLanguageProvider extends LanguageProvider {
   private void addItemTranslations() {
     add(ModItems.HEARTSEED.get(), "Heartseed");
     add(ModItems.SALT.get(), "Salt");
+    add(ModItems.BOTTLE_OF_WARP_SAP.get(), "Bottle of Warp Sap");
     add(ModItems.TREE_RESIN.get(), "Tree Resin");
 
     add(ModItems.SILK_FIBER.get(), "Silk Fiber");
@@ -262,6 +264,12 @@ public final class ModLanguageProvider extends LanguageProvider {
     add(ModItems.GREEN_OMEN.get(), "Green Omen");
 
     add(ModItems.SILK_IDOL.get(), "Silk Idol");
+    add(ModItems.WARPING_IDOL.get(), "Warping Idol");
+    add("tooltip.hexalia.idol_binding", "Bounded to %s");
+    add("message.hexalia.idol_unbound", "This Idol is unbound.");
+    add("message.hexalia.idol_unavailable", "The bound player is unavailable.");
+    add("message.hexalia.idol_dimension", "The bound player is in another dimension.");
+    add("message.hexalia.idol_unsafe", "No safe landing nearby.");
     add(ModItems.CLARITY_IDOL.get(), "Clarity Idol");
     add(ModItems.RAINFALL_IDOL.get(), "Rainfall Idol");
     add(ModItems.TEMPEST_IDOL.get(), "Tempest Idol");

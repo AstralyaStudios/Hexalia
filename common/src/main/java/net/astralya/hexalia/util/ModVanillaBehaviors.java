@@ -90,6 +90,7 @@ public final class ModVanillaBehaviors {
     ComposterBlock.COMPOSTABLES.put(ModBlocks.MORPHORA.get(), 0.8F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.GRIMSHADE.get(), 0.8F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.NAUTILITE.get(), 0.8F);
+    ComposterBlock.COMPOSTABLES.put(ModBlocks.WAYLOCK.get(), 0.8F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.WINDSONG.get(), 0.8F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.ASTRYLIS.get().asItem(), 0.8F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.LOURDES.get().asItem(), 0.8F);

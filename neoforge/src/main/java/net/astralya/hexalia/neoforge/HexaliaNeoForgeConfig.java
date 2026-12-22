@@ -35,6 +35,9 @@ final class HexaliaNeoForgeConfig {
   private static final ModConfigSpec.IntValue NAUTILITE_EFFECT_RADIUS;
   private static final ModConfigSpec.IntValue WINDSONG_DURATION;
   private static final ModConfigSpec.IntValue WINDSONG_EFFECT_RADIUS;
+  private static final ModConfigSpec.IntValue WAYLOCK_RADIUS;
+  private static final ModConfigSpec.IntValue WAYLOCK_REQUIRED_INTERCEPTIONS;
+  private static final ModConfigSpec.IntValue WAYLOCK_COOLDOWN;
   private static final ModConfigSpec.IntValue ASTRYLIS_DURATION;
   private static final ModConfigSpec.IntValue ASTRYLIS_BONEMEAL_INTERVAL;
   private static final ModConfigSpec.IntValue MORPHORA_RADIUS;
@@ -148,6 +151,15 @@ final class HexaliaNeoForgeConfig {
     WINDSONG_EFFECT_RADIUS =
         builder.defineInRange(
             HexaliaConfig.WINDSONG_EFFECT_RADIUS_KEY, defaults.windsongEffectRadius(), 1, 32);
+    WAYLOCK_RADIUS =
+        builder.comment("Radius in blocks around an active Waylock that intercepts teleports.")
+            .defineInRange(HexaliaConfig.WAYLOCK_RADIUS_KEY, defaults.waylockRadius(), 1, 64);
+    WAYLOCK_REQUIRED_INTERCEPTIONS =
+        builder.comment("Successful charges needed to fill one bottle of Warp Sap.")
+            .defineInRange(HexaliaConfig.WAYLOCK_REQUIRED_INTERCEPTIONS_KEY, defaults.waylockRequiredInterceptions(), 1, 100);
+    WAYLOCK_COOLDOWN =
+        builder.comment("Ticks between charges. Teleports are still intercepted during this delay.")
+            .defineInRange(HexaliaConfig.WAYLOCK_COOLDOWN_KEY, defaults.waylockCooldown(), 0, 24000);
     ASTRYLIS_DURATION =
         builder.defineInRange(
             HexaliaConfig.ASTRYLIS_DURATION_KEY, defaults.astrylisDuration(), 100, 24000);
@@ -235,6 +247,9 @@ final class HexaliaNeoForgeConfig {
             NAUTILITE_EFFECT_RADIUS.get(),
             WINDSONG_DURATION.get(),
             WINDSONG_EFFECT_RADIUS.get(),
+            WAYLOCK_RADIUS.get(),
+            WAYLOCK_REQUIRED_INTERCEPTIONS.get(),
+            WAYLOCK_COOLDOWN.get(),
             ASTRYLIS_DURATION.get(),
             ASTRYLIS_BONEMEAL_INTERVAL.get(),
             MORPHORA_RADIUS.get(),

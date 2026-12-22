@@ -11,6 +11,7 @@
     "MobMixin",
     "ServerLevelMixin",
     "StemBlockMixin",
+    "ThrownEnderpearlMixin",
     "SugarCaneBlockMixin",
     "WoodTypeInvoker"
   ],

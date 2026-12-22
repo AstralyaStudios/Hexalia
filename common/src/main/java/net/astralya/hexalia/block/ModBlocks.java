@@ -43,6 +43,7 @@ import net.astralya.hexalia.block.custom.SmallCauldronBlock;
 import net.astralya.hexalia.block.custom.SunfireTomatoCropBlock;
 import net.astralya.hexalia.block.custom.WildMandrakeBlock;
 import net.astralya.hexalia.block.custom.WildSunfireTomatoBlock;
+import net.astralya.hexalia.block.custom.WaylockBlock;
 import net.astralya.hexalia.block.custom.WindsongBlock;
 import net.astralya.hexalia.block.custom.WitchweedBlock;
 import net.astralya.hexalia.block.custom.wood.ModHangingSignBlock;
@@ -215,6 +216,12 @@ public final class ModBlocks {
       BLOCKS.register(
           "nautilite",
           () -> new NautiliteBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SEAGRASS)));
+
+  public static final RegistrySupplier<Block> WAYLOCK =
+      BLOCKS.register(
+          "waylock",
+          () ->
+              new WaylockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).noCollission()));
 
   public static final RegistrySupplier<Block> WINDSONG =
       BLOCKS.register(

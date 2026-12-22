@@ -23,6 +23,7 @@ import net.astralya.hexalia.item.custom.KelpweaveBladeItem;
 import net.astralya.hexalia.item.custom.MandrakeItem;
 import net.astralya.hexalia.item.custom.ModBoatItem;
 import net.astralya.hexalia.item.custom.MutavisItem;
+import net.astralya.hexalia.item.custom.PlayerIdolItem;
 import net.astralya.hexalia.item.custom.PurifyingSacItem;
 import net.astralya.hexalia.item.custom.PurityIdolItem;
 import net.astralya.hexalia.item.custom.RabbageItem;
@@ -75,6 +76,9 @@ public final class ModItems {
 
   public static final RegistrySupplier<Item> SALT =
       ITEMS.register("salt", () -> new Item(defaultProperties()));
+
+  public static final RegistrySupplier<Item> BOTTLE_OF_WARP_SAP =
+      ITEMS.register("bottle_of_warp_sap", () -> new Item(defaultProperties()));
 
   public static final RegistrySupplier<Item> TREE_RESIN =
       ITEMS.register("tree_resin", () -> new Item(defaultProperties()));
@@ -368,7 +372,10 @@ public final class ModItems {
               new SpawnEggItem(ModEntities.CACOFEY.get(), 0xEED37A, 0x6D4D2E, defaultProperties()));
 
   public static final RegistrySupplier<Item> SILK_IDOL =
-      ITEMS.register("silk_idol", () -> new Item(defaultProperties()));
+      ITEMS.register("silk_idol", () -> new PlayerIdolItem(defaultProperties()));
+
+  public static final RegistrySupplier<Item> WARPING_IDOL =
+      ITEMS.register("warping_idol", () -> new PlayerIdolItem(defaultProperties()));
 
   public static final RegistrySupplier<Item> CLARITY_IDOL =
       ITEMS.register("clarity_idol", () -> new WeatherIdolItem(defaultProperties()));
@@ -703,6 +710,10 @@ public final class ModItems {
   public static final RegistrySupplier<Item> NAUTILITE =
       ITEMS.register(
           "nautilite", () -> new BlockItem(ModBlocks.NAUTILITE.get(), defaultProperties()));
+
+  public static final RegistrySupplier<Item> WAYLOCK =
+      ITEMS.register(
+          "waylock", () -> new BlockItem(ModBlocks.WAYLOCK.get(), defaultProperties()));
 
   public static final RegistrySupplier<Item> WINDSONG =
       ITEMS.register(

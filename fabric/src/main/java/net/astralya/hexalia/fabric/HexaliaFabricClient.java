@@ -177,6 +177,7 @@ public final class HexaliaFabricClient implements ClientModInitializer {
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GRIMSHADE.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.POTTED_GRIMSHADE.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.NAUTILITE.get(), cutout);
+    BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.WAYLOCK.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.WINDSONG.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.POTTED_WINDSONG.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ASTRYLIS.get(), cutout);

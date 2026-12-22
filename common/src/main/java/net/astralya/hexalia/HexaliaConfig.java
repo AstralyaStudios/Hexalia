@@ -29,6 +29,9 @@ public final class HexaliaConfig {
   public static final String NAUTILITE_EFFECT_RADIUS_KEY = "nautiliteEffectRadius";
   public static final String WINDSONG_DURATION_KEY = "windsongDuration";
   public static final String WINDSONG_EFFECT_RADIUS_KEY = "windsongEffectRadius";
+  public static final String WAYLOCK_RADIUS_KEY = "waylockRadius";
+  public static final String WAYLOCK_REQUIRED_INTERCEPTIONS_KEY = "waylockRequiredInterceptions";
+  public static final String WAYLOCK_COOLDOWN_KEY = "waylockCooldown";
   public static final String ASTRYLIS_DURATION_KEY = "astrylisDuration";
   public static final String ASTRYLIS_BONEMEAL_INTERVAL_KEY = "astrylisBonemealInterval";
   public static final String MORPHORA_RADIUS_KEY = "morphoraEffectRadius";
@@ -138,6 +141,18 @@ public final class HexaliaConfig {
 
   public static int windsongEffectRadius() {
     return values.windsongEffectRadius();
+  }
+
+  public static int waylockRadius() {
+    return values.waylockRadius();
+  }
+
+  public static int waylockRequiredInterceptions() {
+    return values.waylockRequiredInterceptions();
+  }
+
+  public static int waylockCooldown() {
+    return values.waylockCooldown();
   }
 
   public static int astrylisDuration() {

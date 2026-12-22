@@ -17,6 +17,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
   protected void registerModels() {
     handheldItem(ModItems.HEX_FOCUS.get());
     basicItem(ModItems.SALT.get());
+    basicItem(ModItems.BOTTLE_OF_WARP_SAP.get());
     basicItem(ModItems.TREE_RESIN.get());
     basicItem(ModItems.SILK_FIBER.get());
     basicItem(ModItems.SILKWORM.get());
@@ -59,6 +60,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
     basicItem(ModItems.BLOOMWRAP_LEGGINGS.get());
     basicItem(ModItems.BLOOMWRAP_BOOTS.get());
     basicItem(ModItems.SILK_IDOL.get());
+    basicItem(ModItems.WARPING_IDOL.get());
     basicItem(ModItems.CLARITY_IDOL.get());
     basicItem(ModItems.RAINFALL_IDOL.get());
     basicItem(ModItems.TEMPEST_IDOL.get());
@@ -84,6 +86,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
     blockTextureItem(ModItems.MORPHORA.get());
     blockTextureItem(ModItems.GRIMSHADE.get());
     basicItem(ModItems.NAUTILITE.get());
+    blockTextureItem(ModItems.WAYLOCK.get());
     blockTextureItem(ModItems.WINDSONG.get());
     blockTextureItem(ModItems.ASTRYLIS.get());
     blockTextureItem(ModItems.LOURDES.get());

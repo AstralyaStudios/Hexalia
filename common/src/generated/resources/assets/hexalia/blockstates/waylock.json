@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "hexalia:block/waylock"
+    },
+    "filled=true": {
+      "model": "hexalia:block/waylock_filled"
+    }
+  }
+}

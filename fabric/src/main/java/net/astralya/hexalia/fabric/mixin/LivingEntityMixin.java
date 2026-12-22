@@ -1,7 +1,10 @@
 package net.astralya.hexalia.fabric.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.astralya.hexalia.util.ArmorBehaviorHelper;
 import net.astralya.hexalia.effect.ModMobEffects;
+import net.astralya.hexalia.gameplay.enchantedplant.WaylockField;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -9,6 +12,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,6 +24,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
   @Unique private final LivingEntity hexalia$livingEntity = (LivingEntity) (Object) this;
+
+  @WrapMethod(method = "randomTeleport")
+  private boolean hexalia$redirectRandomTeleport(
+      double x, double y, double z, boolean particles, Operation<Boolean> original) {
+    return WaylockField.randomTeleport(
+        hexalia$livingEntity,
+        new Vec3(x, y, z),
+        target -> original.call(target.x, target.y, target.z, particles));
+  }
 
   @Inject(method = "hurt", at = @At("HEAD"))
   private void hexalia$applyBloodlustLifeSteal(

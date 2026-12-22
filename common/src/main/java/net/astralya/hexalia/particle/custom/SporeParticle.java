@@ -32,6 +32,11 @@ public class SporeParticle extends TextureSheetParticle {
 
     this.sprites = sprites;
 
+    // Use the requested drift instead of Particle's randomized launch velocity.
+    xd = velocityX;
+    yd = velocityY;
+    zd = velocityZ;
+
     baseX = x;
     baseY = y;
     baseZ = z;
@@ -84,9 +89,9 @@ public class SporeParticle extends TextureSheetParticle {
 
     double bobY = Math.sin((age * 0.04D) + verticalOffset) * 0.01D;
 
-    x = baseX + swayX;
-    y = baseY + bobY;
-    z = baseZ + swayZ;
+    x = baseX + age * xd + swayX;
+    y = baseY + age * yd + bobY;
+    z = baseZ + age * zd + swayZ;
   }
 
   public static class Factory implements ParticleProvider<ColoredSporeParticleOptions> {

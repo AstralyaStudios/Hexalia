@@ -9,6 +9,7 @@
     "MobMixin",
     "ServerLevelMixin",
     "StemBlockMixin",
+    "ThrownEnderpearlMixin",
     "SugarCaneBlockMixin"
   ],
   "injectors": {

@@ -5,6 +5,7 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.astralya.hexalia.Hexalia;
 import net.astralya.hexalia.component.item.HerbJarData;
+import net.astralya.hexalia.component.item.IdolBinding;
 import net.astralya.hexalia.component.item.MothData;
 import net.astralya.hexalia.component.item.SpiritrootTetherData;
 import net.minecraft.core.component.DataComponentType;
@@ -23,6 +24,15 @@ public final class ModComponents {
               DataComponentType.<SpiritrootTetherData>builder()
                   .persistent(SpiritrootTetherData.CODEC)
                   .networkSynchronized(SpiritrootTetherData.STREAM_CODEC)
+                  .build());
+
+  public static final RegistrySupplier<DataComponentType<IdolBinding>> IDOL_BINDING =
+      COMPONENT_TYPES.register(
+          "idol_binding",
+          () ->
+              DataComponentType.<IdolBinding>builder()
+                  .persistent(IdolBinding.CODEC)
+                  .networkSynchronized(IdolBinding.STREAM_CODEC)
                   .build());
 
   public static final RegistrySupplier<DataComponentType<MothData>> MOTH =

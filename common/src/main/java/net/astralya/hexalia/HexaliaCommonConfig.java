@@ -6,7 +6,7 @@ public final class HexaliaCommonConfig {
   public static Values defaults() {
     return new Values(
         true, 5.0D, 8, 8, 8, 8, 8, 5.0D, 0.5D, 16, 7200, 4800, 4800, 16, 100, 9600, 2400, 16, 600,
-        6, 1200, 240, 6, 2400, 16, true, true, true, 600, 8.0D, 16, 8);
+        6, 24, 5, 100, 1200, 240, 6, 2400, 16, true, true, true, 600, 8.0D, 16, 8);
   }
 
   public static Values sanitize(Values values) {
@@ -31,6 +31,9 @@ public final class HexaliaCommonConfig {
         clamp(values.nautiliteEffectRadius(), 1, 64),
         clamp(values.windsongDuration(), 100, 24000),
         clamp(values.windsongEffectRadius(), 1, 32),
+        clamp(values.waylockRadius(), 1, 64),
+        clamp(values.waylockRequiredInterceptions(), 1, 100),
+        clamp(values.waylockCooldown(), 0, 24000),
         clamp(values.astrylisDuration(), 100, 24000),
         clamp(values.astrylisBonemealInterval(), 20, 1200),
         clamp(values.morphoraRadius(), 1, 32),
@@ -74,6 +77,9 @@ public final class HexaliaCommonConfig {
       int nautiliteEffectRadius,
       int windsongDuration,
       int windsongEffectRadius,
+      int waylockRadius,
+      int waylockRequiredInterceptions,
+      int waylockCooldown,
       int astrylisDuration,
       int astrylisBonemealInterval,
       int morphoraRadius,

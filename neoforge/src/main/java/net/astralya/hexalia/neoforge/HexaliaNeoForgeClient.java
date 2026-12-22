@@ -195,6 +195,7 @@ public final class HexaliaNeoForgeClient {
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.GRIMSHADE.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.POTTED_GRIMSHADE.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.NAUTILITE.get(), cutout);
+    ItemBlockRenderTypes.setRenderLayer(ModBlocks.WAYLOCK.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.WINDSONG.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.POTTED_WINDSONG.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.ASTRYLIS.get(), cutout);

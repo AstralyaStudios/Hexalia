@@ -54,6 +54,9 @@ final class HexaliaFabricConfig {
         getInt(properties, plants(HexaliaConfig.NAUTILITE_EFFECT_RADIUS_KEY), defaults.nautiliteEffectRadius()),
         getInt(properties, plants(HexaliaConfig.WINDSONG_DURATION_KEY), defaults.windsongDuration()),
         getInt(properties, plants(HexaliaConfig.WINDSONG_EFFECT_RADIUS_KEY), defaults.windsongEffectRadius()),
+        getInt(properties, plants(HexaliaConfig.WAYLOCK_RADIUS_KEY), defaults.waylockRadius()),
+        getInt(properties, plants(HexaliaConfig.WAYLOCK_REQUIRED_INTERCEPTIONS_KEY), defaults.waylockRequiredInterceptions()),
+        getInt(properties, plants(HexaliaConfig.WAYLOCK_COOLDOWN_KEY), defaults.waylockCooldown()),
         getInt(properties, plants(HexaliaConfig.ASTRYLIS_DURATION_KEY), defaults.astrylisDuration()),
         getInt(properties, plants(HexaliaConfig.ASTRYLIS_BONEMEAL_INTERVAL_KEY), defaults.astrylisBonemealInterval()),
         getInt(properties, plants(HexaliaConfig.MORPHORA_RADIUS_KEY), defaults.morphoraRadius()),
@@ -92,6 +95,9 @@ final class HexaliaFabricConfig {
     properties.setProperty(plants(HexaliaConfig.NAUTILITE_EFFECT_RADIUS_KEY), Integer.toString(values.nautiliteEffectRadius()));
     properties.setProperty(plants(HexaliaConfig.WINDSONG_DURATION_KEY), Integer.toString(values.windsongDuration()));
     properties.setProperty(plants(HexaliaConfig.WINDSONG_EFFECT_RADIUS_KEY), Integer.toString(values.windsongEffectRadius()));
+    properties.setProperty(plants(HexaliaConfig.WAYLOCK_RADIUS_KEY), Integer.toString(values.waylockRadius()));
+    properties.setProperty(plants(HexaliaConfig.WAYLOCK_REQUIRED_INTERCEPTIONS_KEY), Integer.toString(values.waylockRequiredInterceptions()));
+    properties.setProperty(plants(HexaliaConfig.WAYLOCK_COOLDOWN_KEY), Integer.toString(values.waylockCooldown()));
     properties.setProperty(plants(HexaliaConfig.ASTRYLIS_DURATION_KEY), Integer.toString(values.astrylisDuration()));
     properties.setProperty(plants(HexaliaConfig.ASTRYLIS_BONEMEAL_INTERVAL_KEY), Integer.toString(values.astrylisBonemealInterval()));
     properties.setProperty(plants(HexaliaConfig.MORPHORA_RADIUS_KEY), Integer.toString(values.morphoraRadius()));
@@ -106,7 +112,12 @@ final class HexaliaFabricConfig {
     try {
       Files.createDirectories(configPath.getParent());
       try (OutputStream outputStream = Files.newOutputStream(configPath)) {
-        properties.store(outputStream, "Hexalia common configuration");
+        properties.store(
+            outputStream,
+            "Hexalia common configuration"
+                + "\nwaylockRadius (1-64): Radius in blocks around an active Waylock that intercepts teleports."
+                + "\nwaylockRequiredInterceptions (1-100): Successful charges needed to fill one bottle of Warp Sap."
+                + "\nwaylockCooldown (0-24000): Ticks between charges. Teleports are still intercepted during this delay.");
       }
     } catch (IOException exception) {
       Hexalia.LOGGER.error("Failed to write Fabric config to {}", configPath, exception);

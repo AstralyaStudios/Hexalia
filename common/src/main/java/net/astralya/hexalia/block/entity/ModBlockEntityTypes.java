@@ -19,6 +19,7 @@ import net.astralya.hexalia.block.entity.custom.RitualBrazierBlockEntity;
 import net.astralya.hexalia.block.entity.custom.RitualTableBlockEntity;
 import net.astralya.hexalia.block.entity.custom.ShelfBlockEntity;
 import net.astralya.hexalia.block.entity.custom.SmallCauldronBlockEntity;
+import net.astralya.hexalia.block.entity.custom.WaylockBlockEntity;
 import net.astralya.hexalia.block.entity.custom.WindsongBlockEntity;
 import net.astralya.hexalia.block.entity.wood.ModHangingSignBlockEntity;
 import net.astralya.hexalia.block.entity.wood.ModSignBlockEntity;
@@ -114,6 +115,13 @@ public final class ModBlockEntityTypes {
           "astrylis",
           () ->
               BlockEntityType.Builder.of(AstrylisBlockEntity::new, ModBlocks.ASTRYLIS.get())
+                  .build(null));
+
+  public static final RegistrySupplier<BlockEntityType<WaylockBlockEntity>> WAYLOCK =
+      BLOCK_ENTITY_TYPES.register(
+          "waylock",
+          () ->
+              BlockEntityType.Builder.of(WaylockBlockEntity::new, ModBlocks.WAYLOCK.get())
                   .build(null));
 
   public static final RegistrySupplier<BlockEntityType<WindsongBlockEntity>> WINDSONG =

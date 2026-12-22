@@ -5,6 +5,7 @@ import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.block.custom.CelestialBloomBlock;
 import net.astralya.hexalia.block.custom.HerbJarBlock;
 import net.astralya.hexalia.block.custom.RabbageCropBlock;
+import net.astralya.hexalia.block.custom.WaylockBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -34,6 +35,21 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     flowerWithPotBlock(ModBlocks.MORPHORA.get(), ModBlocks.POTTED_MORPHORA.get());
     flowerWithPotBlock(ModBlocks.GRIMSHADE.get(), ModBlocks.POTTED_GRIMSHADE.get());
     crossBlockAllStates(ModBlocks.NAUTILITE.get());
+    ModelFile waylock =
+        models()
+            .withExistingParent("waylock", modLoc("block/waylock_cross"))
+            .texture("cross", modLoc("block/waylock"))
+            .renderType("cutout");
+    ModelFile filled =
+        models()
+            .withExistingParent("waylock_filled", modLoc("block/waylock_cross"))
+            .texture("cross", modLoc("block/waylock_filled"))
+            .renderType("cutout");
+    getVariantBuilder(ModBlocks.WAYLOCK.get())
+        .forAllStatesExcept(
+            state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(WaylockBlock.FILLED) ? filled : waylock).build(),
+            WaylockBlock.ACTIVE);
     flowerWithPotBlock(ModBlocks.WINDSONG.get(), ModBlocks.POTTED_WINDSONG.get());
     flowerWithPotBlock(ModBlocks.ASTRYLIS.get(), ModBlocks.POTTED_ASTRYLIS.get());
     flowerWithPotBlock(ModBlocks.LOURDES.get(), ModBlocks.POTTED_LOURDES.get());

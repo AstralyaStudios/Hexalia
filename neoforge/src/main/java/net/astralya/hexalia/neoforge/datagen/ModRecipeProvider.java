@@ -9,6 +9,7 @@ import net.astralya.hexalia.neoforge.datagen.custom.MortarAndPestleRecipeBuilder
 import net.astralya.hexalia.neoforge.datagen.custom.MutationRecipeBuilder;
 import net.astralya.hexalia.neoforge.datagen.custom.NaturesRitualRecipeBuilder;
 import net.astralya.hexalia.neoforge.datagen.custom.SmallCauldronRecipeBuilder;
+import net.astralya.hexalia.recipe.WarpingIdolRecipe;
 import net.astralya.hexalia.util.ModTags;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.HolderLookup;
@@ -18,6 +19,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -87,6 +89,8 @@ public final class ModRecipeProvider extends RecipeProvider implements IConditio
             .save(recipeOutput);
 
     // --- Silk Idol ---
+    SpecialRecipeBuilder.special(WarpingIdolRecipe::new).save(recipeOutput, id("warping_idol"));
+
     ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SILK_IDOL.get())
             .pattern(" S ")
             .pattern("SPS")
@@ -816,6 +820,20 @@ public final class ModRecipeProvider extends RecipeProvider implements IConditio
                     inventoryTrigger(ItemPredicate.Builder.item().of(ModItems.HEX_FOCUS.get()).build()))
             .energyCost(5)
             .save(recipeOutput, id("windsong_from_ritual_table"));
+
+    NaturesRitualRecipeBuilder.ritual(
+                    RecipeCategory.MISC, Ingredient.of(ModItems.CELESTIAL_BLOOM.get()), ModItems.WAYLOCK.get())
+            .requiresBrazierIngredient(Ingredient.of(Items.ENDER_PEARL))
+            .requiresBrazierIngredient(Ingredient.of(ModItems.CELESTIAL_CRYSTAL.get()))
+            .requiresBrazierIngredient(Ingredient.of(ModItems.TREE_RESIN.get()))
+            .requiresBrazierIngredient(Ingredient.of(ModItems.SILK_FIBER.get()))
+            .requiresBrazierIngredient(Ingredient.of(Items.AMETHYST_SHARD))
+            .requiresBrazierIngredient(Ingredient.of(Items.OBSIDIAN))
+            .unlockedBy(
+                    "has_hex_focus",
+                    inventoryTrigger(ItemPredicate.Builder.item().of(ModItems.HEX_FOCUS.get()).build()))
+            .energyCost(5)
+            .save(recipeOutput, id("waylock_from_ritual_table"));
 
     NaturesRitualRecipeBuilder.ritual(
                     RecipeCategory.MISC, Ingredient.of(Items.BLUE_ORCHID), ModItems.LOURDES.get())

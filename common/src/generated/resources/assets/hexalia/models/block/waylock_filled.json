@@ -1,0 +1,7 @@
+{
+  "parent": "hexalia:block/waylock_cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "hexalia:block/waylock_filled"
+  }
+}
