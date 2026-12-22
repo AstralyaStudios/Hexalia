@@ -155,14 +155,12 @@ public final class HexaliaNeoForgeClient {
             level == null || pos == null
                 ? FoliageColor.getDefaultColor()
                 : BiomeColors.getAverageFoliageColor(level, pos),
-        ModBlocks.COTTONWOOD_LEAVES.get(),
         ModBlocks.WILLOW_LEAVES.get());
   }
 
   private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
     event.register(
         (stack, tintIndex) -> FoliageColor.getDefaultColor(),
-        ModItems.COTTONWOOD_LEAVES.get(),
         ModItems.WILLOW_LEAVES.get());
   }
 

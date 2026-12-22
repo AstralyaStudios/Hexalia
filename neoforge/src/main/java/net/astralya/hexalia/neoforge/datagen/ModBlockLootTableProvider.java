@@ -102,6 +102,7 @@ public final class ModBlockLootTableProvider extends LootTableProvider {
             ModBlocks.RUSTIC_OVEN.get(),
             ModBlocks.COTTONWOOD_CATKIN.get(),
             ModBlocks.COTTONWOOD_LEAVES.get(),
+            ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(),
             ModBlocks.COTTONWOOD_SAPLING.get(),
             ModBlocks.POTTED_COTTONWOOD_SAPLING.get(),
             ModBlocks.COTTONWOOD_LOG.get(),
@@ -257,6 +258,12 @@ public final class ModBlockLootTableProvider extends LootTableProvider {
           ModBlocks.COTTONWOOD_LEAVES.get(),
           createLeavesDrops(
               ModBlocks.COTTONWOOD_LEAVES.get(),
+              ModBlocks.COTTONWOOD_SAPLING.get(),
+              NORMAL_LEAVES_SAPLING_CHANCES));
+      add(
+          ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(),
+          createLeavesDrops(
+              ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(),
               ModBlocks.COTTONWOOD_SAPLING.get(),
               NORMAL_LEAVES_SAPLING_CHANCES));
       dropSelf(ModBlocks.COTTONWOOD_SAPLING.get());

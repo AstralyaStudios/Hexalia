@@ -85,7 +85,11 @@ public final class ModItemTagProvider extends ItemTagsProvider {
     tag(ItemTags.WOODEN_TRAPDOORS)
         .add(ModItems.COTTONWOOD_TRAPDOOR.get(), ModItems.WILLOW_TRAPDOOR.get());
     tag(ItemTags.SAPLINGS).add(ModItems.COTTONWOOD_SAPLING.get(), ModItems.WILLOW_SAPLING.get());
-    tag(ItemTags.LEAVES).add(ModItems.COTTONWOOD_LEAVES.get(), ModItems.WILLOW_LEAVES.get());
+    tag(ItemTags.LEAVES)
+        .add(
+            ModItems.COTTONWOOD_LEAVES.get(),
+            ModItems.FLOWERING_COTTONWOOD_LEAVES.get(),
+            ModItems.WILLOW_LEAVES.get());
     tag(ItemTags.SIGNS).add(ModItems.COTTONWOOD_SIGN.get(), ModItems.WILLOW_SIGN.get());
     tag(ItemTags.HANGING_SIGNS)
         .add(ModItems.COTTONWOOD_HANGING_SIGN.get(), ModItems.WILLOW_HANGING_SIGN.get());

@@ -797,6 +797,9 @@ public final class ModItems {
   public static final RegistrySupplier<Item> COTTONWOOD_LEAVES =
       blockItem("cottonwood_leaves", ModBlocks.COTTONWOOD_LEAVES);
 
+  public static final RegistrySupplier<Item> FLOWERING_COTTONWOOD_LEAVES =
+      blockItem("flowering_cottonwood_leaves", ModBlocks.FLOWERING_COTTONWOOD_LEAVES);
+
   public static final RegistrySupplier<Item> COTTONWOOD_SAPLING =
       blockItem("cottonwood_sapling", ModBlocks.COTTONWOOD_SAPLING);
 

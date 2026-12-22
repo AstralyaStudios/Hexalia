@@ -25,6 +25,8 @@ import net.astralya.hexalia.sound.ModSoundEvents;
 import net.astralya.hexalia.util.ModWoodTypes;
 import net.astralya.hexalia.worldgen.ModFeatures;
 import net.astralya.hexalia.worldgen.gen.decorator.ModTreeDecorators;
+import net.astralya.hexalia.worldgen.gen.foliage.ModFoliagePlacers;
+import net.astralya.hexalia.worldgen.gen.trunk.ModTrunkPlacers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -51,6 +53,8 @@ public final class Hexalia {
     ModSoundEvents.init();
     ModFeatures.init();
     ModTreeDecorators.init();
+    ModTrunkPlacers.init();
+    ModFoliagePlacers.init();
     AegifloraExplosionEvents.register();
     AccessoryEffects.register();
     AncientSeedLootEvents.register();

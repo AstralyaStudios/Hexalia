@@ -507,6 +507,15 @@ public final class ModBlocks {
                       .strength(0.2F)
                       .noOcclusion()));
 
+  public static final RegistrySupplier<Block> FLOWERING_COTTONWOOD_LEAVES =
+      BLOCKS.register(
+          "flowering_cottonwood_leaves",
+          () ->
+              new LeavesBlock(
+                  BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+                      .strength(0.2F)
+                      .noOcclusion()));
+
   public static final RegistrySupplier<Block> COTTONWOOD_SAPLING =
       BLOCKS.register(
           "cottonwood_sapling",

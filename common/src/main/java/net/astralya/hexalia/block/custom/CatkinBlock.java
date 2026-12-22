@@ -39,7 +39,12 @@ public class CatkinBlock extends Block {
 
   @Override
   protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-    return level.getBlockState(pos.above()).is(ModBlocks.COTTONWOOD_LEAVES.get());
+    return isCottonwoodFoliage(level.getBlockState(pos.above()));
+  }
+
+  public static boolean isCottonwoodFoliage(BlockState state) {
+    return state.is(ModBlocks.COTTONWOOD_LEAVES.get())
+        || state.is(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get());
   }
 
   @Override

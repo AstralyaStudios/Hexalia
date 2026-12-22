@@ -199,6 +199,7 @@ public final class ModCreativeModeTabs {
   private static void acceptCottonwood(CreativeModeTab.Output output) {
     output.accept(ModBlocks.COTTONWOOD_SAPLING.get());
     output.accept(ModBlocks.COTTONWOOD_LEAVES.get());
+    output.accept(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get());
     output.accept(ModBlocks.COTTONWOOD_LOG.get());
     output.accept(ModBlocks.COTTONWOOD_WOOD.get());
     output.accept(ModBlocks.STRIPPED_COTTONWOOD_LOG.get());

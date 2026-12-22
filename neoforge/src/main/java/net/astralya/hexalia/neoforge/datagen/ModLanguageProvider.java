@@ -146,6 +146,7 @@ public final class ModLanguageProvider extends LanguageProvider {
 
   private void addWoodTranslations() {
     add(ModBlocks.COTTONWOOD_LEAVES.get(), "Cottonwood Leaves");
+    add(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(), "Flowering Cottonwood Leaves");
     add(ModBlocks.COTTONWOOD_CATKIN.get(), "Cottonwood Catkin");
 
     add(ModBlocks.COTTONWOOD_LOG.get(), "Cottonwood Log");

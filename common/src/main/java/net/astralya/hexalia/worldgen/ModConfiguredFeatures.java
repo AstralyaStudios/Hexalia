@@ -8,12 +8,17 @@ import net.astralya.hexalia.block.custom.SaltsproutBlock;
 import net.astralya.hexalia.worldgen.feature.WildCropConfiguration;
 import net.astralya.hexalia.worldgen.gen.decorator.CatkinTreeDecorator;
 import net.astralya.hexalia.worldgen.gen.decorator.CocoonTreeDecorator;
+import net.astralya.hexalia.worldgen.gen.decorator.CottonwoodBlossomDecorator;
+import net.astralya.hexalia.worldgen.gen.foliage.WillowFoliagePlacer;
+import net.astralya.hexalia.worldgen.gen.trunk.CottonwoodTrunkPlacer;
+import net.astralya.hexalia.worldgen.gen.trunk.WillowTrunkPlacer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -22,12 +27,10 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
-import net.minecraft.world.level.levelgen.feature.foliageplacers.CherryFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.DarkOakFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.DarkOakTrunkPlacer;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 
 public final class ModConfiguredFeatures {
   public static final ResourceKey<ConfiguredFeature<?, ?>> CHILLBERRY = registerKey("chillberry");
@@ -189,11 +192,11 @@ public final class ModConfiguredFeatures {
         Feature.TREE,
         new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.COTTONWOOD_LOG.get()),
-                new StraightTrunkPlacer(6, 2, 1),
+                new CottonwoodTrunkPlacer(8, 2, 2, UniformInt.of(1, 3), UniformInt.of(3, 4)),
                 BlockStateProvider.simple(ModBlocks.COTTONWOOD_LEAVES.get()),
-                new FancyFoliagePlacer(ConstantInt.of(3), ConstantInt.of(1), 3) {},
-                new TwoLayersFeatureSize(1, 0, 2))
-            .decorators(List.of(new CatkinTreeDecorator()))
+                new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 3) {},
+                new TwoLayersFeatureSize(3, 1, 2))
+            .decorators(List.of(new CottonwoodBlossomDecorator(0.125F), new CatkinTreeDecorator()))
             .build());
 
     register(
@@ -202,16 +205,9 @@ public final class ModConfiguredFeatures {
         Feature.TREE,
         new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.WILLOW_LOG.get()),
-                new StraightTrunkPlacer(4, 2, 1),
+                new WillowTrunkPlacer(6, 2, 1),
                 BlockStateProvider.simple(ModBlocks.WILLOW_LEAVES.get()),
-                new CherryFoliagePlacer(
-                    ConstantInt.of(4),
-                    ConstantInt.of(0),
-                    ConstantInt.of(5),
-                    0.3F,
-                    0.7F,
-                    0.25F,
-                    0.5F),
+                new WillowFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                 new TwoLayersFeatureSize(1, 0, 2))
             .ignoreVines()
             .build());

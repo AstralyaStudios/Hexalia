@@ -73,7 +73,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     simpleBlockItem(ModBlocks.HERB_JAR.get(), herbJarModel);
     woodSet("cottonwood", ModBlocks.COTTONWOOD_LOG.get(), ModBlocks.STRIPPED_COTTONWOOD_LOG.get(), ModBlocks.COTTONWOOD_WOOD.get(), ModBlocks.STRIPPED_COTTONWOOD_WOOD.get(), ModBlocks.COTTONWOOD_PLANKS.get(), ModBlocks.COTTONWOOD_STAIRS.get(), ModBlocks.COTTONWOOD_SLAB.get(), ModBlocks.COTTONWOOD_BUTTON.get(), ModBlocks.COTTONWOOD_PRESSURE_PLATE.get(), ModBlocks.COTTONWOOD_FENCE.get(), ModBlocks.COTTONWOOD_FENCE_GATE.get(), ModBlocks.COTTONWOOD_TRAPDOOR.get(), ModBlocks.COTTONWOOD_DOOR.get());
     woodSet("willow", ModBlocks.WILLOW_LOG.get(), ModBlocks.STRIPPED_WILLOW_LOG.get(), ModBlocks.WILLOW_WOOD.get(), ModBlocks.STRIPPED_WILLOW_WOOD.get(), ModBlocks.WILLOW_PLANKS.get(), ModBlocks.WILLOW_STAIRS.get(), ModBlocks.WILLOW_SLAB.get(), ModBlocks.WILLOW_BUTTON.get(), ModBlocks.WILLOW_PRESSURE_PLATE.get(), ModBlocks.WILLOW_FENCE.get(), ModBlocks.WILLOW_FENCE_GATE.get(), ModBlocks.WILLOW_TRAPDOOR.get(), ModBlocks.WILLOW_DOOR.get());
-    leavesBlock(ModBlocks.COTTONWOOD_LEAVES.get());
+    blockWithItem(ModBlocks.COTTONWOOD_LEAVES.get());
+    blockWithItem(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get());
     leavesBlock(ModBlocks.WILLOW_LEAVES.get());
     flowerWithPotBlock(ModBlocks.COTTONWOOD_SAPLING.get(), ModBlocks.POTTED_COTTONWOOD_SAPLING.get());
     flowerWithPotBlock(ModBlocks.WILLOW_SAPLING.get(), ModBlocks.POTTED_WILLOW_SAPLING.get());

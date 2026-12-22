@@ -19,6 +19,9 @@ public final class ModTreeDecorators {
   public static final RegistrySupplier<TreeDecoratorType<CatkinTreeDecorator>> CATKIN =
       TREE_DECORATORS.register("catkin", () -> create(CatkinTreeDecorator.CODEC));
 
+  public static final RegistrySupplier<TreeDecoratorType<CottonwoodBlossomDecorator>> COTTONWOOD_BLOSSOM =
+      TREE_DECORATORS.register("cottonwood_blossom", () -> create(CottonwoodBlossomDecorator.CODEC));
+
   private ModTreeDecorators() {}
 
   public static void init() {

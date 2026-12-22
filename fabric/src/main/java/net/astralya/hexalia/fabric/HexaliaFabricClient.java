@@ -156,11 +156,9 @@ public final class HexaliaFabricClient implements ClientModInitializer {
             level == null || pos == null
                 ? FoliageColor.getDefaultColor()
                 : BiomeColors.getAverageFoliageColor(level, pos),
-        ModBlocks.COTTONWOOD_LEAVES.get(),
         ModBlocks.WILLOW_LEAVES.get());
     ColorProviderRegistry.ITEM.register(
         (stack, tintIndex) -> FoliageColor.getDefaultColor(),
-        ModItems.COTTONWOOD_LEAVES.get(),
         ModItems.WILLOW_LEAVES.get());
   }
 

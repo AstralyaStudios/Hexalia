@@ -206,7 +206,11 @@ public final class ModBlockTagProvider extends BlockTagsProvider {
     tag(BlockTags.WOODEN_TRAPDOORS)
         .add(ModBlocks.COTTONWOOD_TRAPDOOR.get(), ModBlocks.WILLOW_TRAPDOOR.get());
     tag(BlockTags.SAPLINGS).add(ModBlocks.COTTONWOOD_SAPLING.get(), ModBlocks.WILLOW_SAPLING.get());
-    tag(BlockTags.LEAVES).add(ModBlocks.COTTONWOOD_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get());
+    tag(BlockTags.LEAVES)
+        .add(
+            ModBlocks.COTTONWOOD_LEAVES.get(),
+            ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(),
+            ModBlocks.WILLOW_LEAVES.get());
     tag(BlockTags.STANDING_SIGNS).add(ModBlocks.COTTONWOOD_SIGN.get(), ModBlocks.WILLOW_SIGN.get());
     tag(BlockTags.WALL_SIGNS)
         .add(ModBlocks.COTTONWOOD_WALL_SIGN.get(), ModBlocks.WILLOW_WALL_SIGN.get());

@@ -9,14 +9,9 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:cherry_foliage_placer",
-      "corner_hole_chance": 0.3,
-      "hanging_leaves_chance": 0.25,
-      "hanging_leaves_extension_chance": 0.5,
-      "height": 5,
+      "type": "hexalia:willow",
       "offset": 0,
-      "radius": 4,
-      "wide_bottom_layer_hole_chance": 0.3
+      "radius": 3
     },
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
@@ -38,8 +33,8 @@
       "upper_size": 2
     },
     "trunk_placer": {
-      "type": "minecraft:straight_trunk_placer",
-      "base_height": 4,
+      "type": "hexalia:willow",
+      "base_height": 6,
       "height_rand_a": 2,
       "height_rand_b": 1
     },

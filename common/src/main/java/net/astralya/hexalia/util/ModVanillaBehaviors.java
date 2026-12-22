@@ -61,6 +61,7 @@ public final class ModVanillaBehaviors {
     ComposterBlock.COMPOSTABLES.put(ModItems.LOTUS_FLOWER.get(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.COTTONWOOD_CATKIN.get().asItem(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.COTTONWOOD_LEAVES.get().asItem(), 0.3F);
+    ComposterBlock.COMPOSTABLES.put(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get().asItem(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.WILLOW_LEAVES.get().asItem(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.COTTONWOOD_SAPLING.get().asItem(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.WILLOW_SAPLING.get().asItem(), 0.3F);
@@ -126,6 +127,7 @@ public final class ModVanillaBehaviors {
     FireBlock fire = (FireBlock) Blocks.FIRE;
     flammable(fire, ModBlocks.COTTONWOOD_CATKIN.get(), 30, 60);
     flammable(fire, ModBlocks.COTTONWOOD_LEAVES.get(), 30, 60);
+    flammable(fire, ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(), 30, 60);
     flammable(fire, ModBlocks.WILLOW_LEAVES.get(), 30, 60);
     flammable(fire, ModBlocks.WILD_MANDRAKE.get(), 60, 100);
     flammable(fire, ModBlocks.CHILLBERRY_BUSH.get(), 60, 100);
