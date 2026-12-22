@@ -115,6 +115,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.LOTUS_FLOWER.get());
 
         tag(BlockTags.SWORD_EFFICIENT)
+                .add(ModBlocks.HANGING_WILLOW_LEAVES.get())
+                .add(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get())
                 .add(ModBlocks.LOTUS_FLOWER.get());
 
         // Crops
@@ -234,6 +236,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
     private void addAdditionalTags() {
         // Climbable vines
         tag(BlockTags.CLIMBABLE)
+                .add(ModBlocks.HANGING_WILLOW_LEAVES.get())
+                .add(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get())
                 .add(ModBlocks.GALEBERRIES_VINE.get())
                 .add(ModBlocks.GALEBERRIES_VINE_PLANT.get());
 

@@ -41,6 +41,8 @@ public final class ModVanillaBehaviors {
         fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_LEAVES.get(), 30, 60);
         fire.hexalia$setFlammable(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(), 30, 60);
         fire.hexalia$setFlammable(ModBlocks.WILLOW_LEAVES.get(), 30, 60);
+        fire.hexalia$setFlammable(ModBlocks.HANGING_WILLOW_LEAVES.get(), 30, 60);
+        fire.hexalia$setFlammable(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get(), 30, 60);
         fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_SAPLING.get(), 60, 100);
         fire.hexalia$setFlammable(ModBlocks.WILLOW_SAPLING.get(), 60, 100);
         fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_LOG.get(), 5, 5);

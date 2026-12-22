@@ -233,6 +233,7 @@ public class ModCreativeModeTabs {
     private static void acceptWillow(CreativeModeTab.Output output) {
         output.accept(ModBlocks.WILLOW_SAPLING.get());
         output.accept(ModBlocks.WILLOW_LEAVES.get());
+        output.accept(ModBlocks.HANGING_WILLOW_LEAVES.get());
         output.accept(ModBlocks.WILLOW_LOG.get());
         output.accept(ModBlocks.WILLOW_WOOD.get());
         output.accept(ModBlocks.STRIPPED_WILLOW_LOG.get());

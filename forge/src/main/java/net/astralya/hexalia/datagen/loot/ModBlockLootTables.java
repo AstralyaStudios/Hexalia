@@ -83,6 +83,8 @@ public class ModBlockLootTables extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.COTTONWOOD_CATKIN.get());
         this.add(ModBlocks.GALEBERRIES_VINE.get(), vinesDrop(ModBlocks.GALEBERRIES_VINE.get()));
         this.add(ModBlocks.GALEBERRIES_VINE_PLANT.get(), vinesDrop(ModBlocks.GALEBERRIES_VINE_PLANT.get()));
+        this.add(ModBlocks.HANGING_WILLOW_LEAVES.get(), hangingWillowLeavesDrop());
+        this.add(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get(), hangingWillowLeavesDrop());
         this.add(ModBlocks.PALE_MUSHROOM.get(), createPetalsDrops(ModBlocks.PALE_MUSHROOM.get()));
     }
 
@@ -207,6 +209,12 @@ public class ModBlockLootTables extends BlockLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
                                 .apply(ApplyBonusCount.addBonusBinomialDistributionCount(Enchantments.BLOCK_FORTUNE, 1, 3))))
         );
+    }
+
+    private static LootTable.Builder hangingWillowLeavesDrop() {
+        return LootTable.lootTable().withPool(LootPool.lootPool()
+                .when(HAS_SHEARS.or(HAS_SILK_TOUCH))
+                .add(LootItem.lootTableItem(ModBlocks.HANGING_WILLOW_LEAVES.get())));
     }
 
     protected static LootTable.Builder vinesDrop(Block pBlock) {

@@ -22,6 +22,9 @@ public class ModTreeDecorators {
       TREE_DECORATORS.register(
           "cottonwood_blossom", () -> new TreeDecoratorType<>(CottonwoodBlossomDecorator.CODEC));
 
+  public static final RegistrySupplier<TreeDecoratorType<WillowTreeDecorator>> WILLOW =
+      TREE_DECORATORS.register("willow", () -> new TreeDecoratorType<>(WillowTreeDecorator.CODEC));
+
   public static void register() {
     TREE_DECORATORS.register();
   }

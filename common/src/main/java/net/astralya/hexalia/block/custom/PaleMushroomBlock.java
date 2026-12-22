@@ -6,6 +6,7 @@ import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -58,6 +59,14 @@ public class PaleMushroomBlock extends ShroomBlock implements BonemealableBlock 
   public VoxelShape getShape(
       BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
     return SHAPE_BY_PROPERTIES.apply(state.getValue(FACING), state.getValue(AMOUNT));
+  }
+
+  @Override
+  public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    BlockPos below = pos.below();
+    BlockState support = level.getBlockState(below);
+    return (support.is(BlockTags.LOGS) && support.isFaceSturdy(level, below, Direction.UP))
+        || super.canSurvive(state, level, pos);
   }
 
   @Override

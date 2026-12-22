@@ -104,6 +104,8 @@ public class HexaliaModClient implements ClientModInitializer {
                 ModBlocks.SALTSPROUT.get(),
                 ModBlocks.GALEBERRIES_VINE.get(),
                 ModBlocks.GALEBERRIES_VINE_PLANT.get(),
+                ModBlocks.HANGING_WILLOW_LEAVES.get(),
+                ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get(),
                 ModBlocks.GRIMSHADE.get(),
                 ModBlocks.POTTED_GRIMSHADE.get(),
                 ModBlocks.BEGONIA.get(),
@@ -166,12 +168,15 @@ public class HexaliaModClient implements ClientModInitializer {
                 (state, world, pos, tintIndex) -> world != null && pos != null
                         ? BiomeColors.getAverageFoliageColor(world, pos)
                         : FoliageColor.getDefaultColor(),
-                ModBlocks.WILLOW_LEAVES.get()
+                ModBlocks.WILLOW_LEAVES.get(),
+                ModBlocks.HANGING_WILLOW_LEAVES.get(),
+                ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get()
         );
 
         ColorProviderRegistry.ITEM.register(
                 (stack, tintIndex) -> FoliageColor.getDefaultColor(),
-                ModBlocks.WILLOW_LEAVES.get()
+                ModBlocks.WILLOW_LEAVES.get(),
+                ModBlocks.HANGING_WILLOW_LEAVES.get()
         );
     }
 

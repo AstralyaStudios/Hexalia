@@ -543,6 +543,20 @@ public class ModBlocks {
       registerBlock(
           "willow_leaves",
           () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).strength(0.2f)));
+  public static final RegistrySupplier<Block> HANGING_WILLOW_LEAVES =
+      registerBlock(
+          "hanging_willow_leaves",
+          () ->
+              new HangingWillowLeavesBlock(
+                  BlockBehaviour.Properties.copy(Blocks.CAVE_VINES).lightLevel(state -> 0)));
+
+  public static final RegistrySupplier<Block> HANGING_WILLOW_LEAVES_PLANT =
+      BLOCKS.register(
+          "hanging_willow_leaves_plant",
+          () ->
+              new HangingWillowLeavesPlantBlock(
+                  BlockBehaviour.Properties.copy(Blocks.CAVE_VINES_PLANT).lightLevel(state -> 0)));
+
   public static final RegistrySupplier<Block> WILLOW_SAPLING =
       registerBlock(
           "willow_sapling",
