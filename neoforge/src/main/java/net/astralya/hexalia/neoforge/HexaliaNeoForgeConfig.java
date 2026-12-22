@@ -21,6 +21,7 @@ final class HexaliaNeoForgeConfig {
   private static final ModConfigSpec.DoubleValue SIPHON_RADIUS;
   private static final ModConfigSpec.DoubleValue BLEEDING_DAMAGE;
   private static final ModConfigSpec.IntValue CACOFEY_HARVEST_RADIUS;
+  private static final ModConfigSpec.IntValue GATEWAY_DISTANCE;
   private static final ModConfigSpec.IntValue NATURES_RITUAL_CROP_REQUIREMENT;
 
   private static final ModConfigSpec.IntValue CENSER_EFFECT_RADIUS;
@@ -127,6 +128,7 @@ final class HexaliaNeoForgeConfig {
             defaults.eggClusterHatchDuration(),
             20,
             24000);
+    GATEWAY_DISTANCE = builder.defineInRange(HexaliaConfig.GATEWAY_DISTANCE_KEY, defaults.gatewayMaxDistance(), 1, Integer.MAX_VALUE);
     NATURES_RITUAL_CROP_REQUIREMENT =
         builder.defineInRange(
             HexaliaConfig.NATURES_RITUAL_CROP_REQUIREMENT_KEY,
@@ -261,6 +263,6 @@ final class HexaliaNeoForgeConfig {
             LOURDES_DURATION.get(),
             LOURDES_EFFECT_RADIUS.get(),
             CACOFEY_HARVEST_RADIUS.get(),
-            NATURES_RITUAL_CROP_REQUIREMENT.get()));
+            NATURES_RITUAL_CROP_REQUIREMENT.get(), GATEWAY_DISTANCE.get()));
   }
 }

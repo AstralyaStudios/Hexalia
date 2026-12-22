@@ -250,6 +250,12 @@ public final class ModLanguageProvider extends LanguageProvider {
     add(ModItems.MANDRAKE_STEW.get(), "Mandrake Stew");
     add(ModItems.GALEBERRIES_COOKIE.get(), "Galeberries Cookie");
 
+    add("message.hexalia.gateway.missing", "No linked gateway.");
+    add("message.hexalia.gateway.unstable", "The gateway connection is unstable.");
+    add("message.hexalia.gateway.distance", "The linked gateway is too far away.");
+    add("message.hexalia.gateway.unsafe", "No safe arrival space.");
+    add(ModItems.VEILROOT.get(), "Veilroot");
+    add(ModBlocks.VEILROOT_GATEWAY.get(), "Veilroot Gateway");
     add(ModItems.HEX_FOCUS.get(), "Hex Focus");
     add(ModItems.ATHAME.get(), "Athame");
 

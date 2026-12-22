@@ -32,6 +32,9 @@ public final class ModParticleTypes {
                 }
               });
 
+  public static final RegistrySupplier<SimpleParticleType> VEILROOT_PORTAL =
+      PARTICLE_TYPES.register("veilroot_portal", () -> new SimpleParticleType(false) {});
+
   public static final RegistrySupplier<SimpleParticleType> SPARKLE =
       PARTICLE_TYPES.register("sparkle", () -> new SimpleParticleType(true) {});
 

@@ -1,4 +1,10 @@
 {
+  "message.hexalia.gateway.missing": "No hay un portal vinculado.",
+  "message.hexalia.gateway.unstable": "La conexión del portal es inestable.",
+  "message.hexalia.gateway.distance": "El portal vinculado está demasiado lejos.",
+  "message.hexalia.gateway.unsafe": "No hay un lugar seguro para llegar.",
+  "item.hexalia.veilroot": "Raíz del velo",
+  "block.hexalia.veilroot_gateway": "Portal de raíz del velo",
   "advancements.hexalia.brewbie_award.description": "Consigue una Botella Rústica para empezar a preparar brebajes.",
   "advancements.hexalia.brewbie_award.title": "Primer sorbo",
   "advancements.hexalia.brewed_awakening.description": "Bebe todos los brebajes de Hexalia.",

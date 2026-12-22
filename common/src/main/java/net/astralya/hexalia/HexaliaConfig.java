@@ -45,6 +45,12 @@ public final class HexaliaConfig {
 
   private static HexaliaCommonConfig.Values values = HexaliaCommonConfig.defaults();
 
+  public static final String GATEWAY_DISTANCE_KEY = "gatewayMaxDistance";
+
+  public static int gatewayMaxDistance() {
+    return values.gatewayMaxDistance();
+  }
+
   private HexaliaConfig() {}
 
   public static void apply(HexaliaCommonConfig.Values newValues) {

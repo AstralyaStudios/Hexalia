@@ -1,4 +1,10 @@
 {
+  "message.hexalia.gateway.missing": "No linked gateway.",
+  "message.hexalia.gateway.unstable": "The gateway connection is unstable.",
+  "message.hexalia.gateway.distance": "The linked gateway is too far away.",
+  "message.hexalia.gateway.unsafe": "No safe arrival space.",
+  "block.hexalia.veilroot_gateway": "Veilroot Gateway",
+  "item.hexalia.veilroot": "Veilroot",
   "advancements.hexalia.brewbie_award.description": "Obtain a Rustic Bottle to start brewing.",
   "advancements.hexalia.brewbie_award.title": "First Sip's the Deepest",
   "advancements.hexalia.brewed_awakening.description": "Drink every Hexalia Brew - magic beans not included.",

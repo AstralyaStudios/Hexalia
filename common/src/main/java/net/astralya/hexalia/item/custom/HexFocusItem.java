@@ -5,6 +5,8 @@ import java.util.UUID;
 import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.entity.custom.CacofeyEntity;
 import net.astralya.hexalia.gameplay.enchantedplant.EnchantedPlantActivations;
+import net.astralya.hexalia.block.VeilrootGatewayBlock;
+import net.astralya.hexalia.block.entity.GatewayOwner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -58,6 +60,22 @@ public class HexFocusItem extends Item {
     Player player = context.getPlayer();
     BlockPos pos = context.getClickedPos();
     BlockState state = level.getBlockState(pos);
+    if (state.getBlock() instanceof VeilrootGatewayBlock && player != null) {
+      BlockPos lower = state.getValue(VeilrootGatewayBlock.UPPER) ? pos.below() : pos;
+      if (!level.isClientSide && level.getBlockEntity(lower) instanceof GatewayOwner owner
+          && owner.isOwner(player.getUUID())) {
+        if (player.isShiftKeyDown()) {
+          level.removeBlock(lower, false);
+        } else {
+          int affinity = (state.getValue(VeilrootGatewayBlock.AFFINITY) + 1) % 3;
+          level.setBlockAndUpdate(lower, level.getBlockState(lower).setValue(VeilrootGatewayBlock.AFFINITY, affinity));
+          level.setBlockAndUpdate(lower.above(), level.getBlockState(lower.above()).setValue(VeilrootGatewayBlock.AFFINITY, affinity));
+          owner.register();
+        }
+      }
+      return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
 
     if (player == null || level.isClientSide()) {
       return InteractionResult.PASS;

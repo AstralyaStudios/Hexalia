@@ -1,0 +1,6 @@
+{
+  "parent": "hexalia:block/veilroot_gateway_lower",
+  "textures": {
+    "frame": "hexalia:block/veilroot_gateway_frame_red"
+  }
+}

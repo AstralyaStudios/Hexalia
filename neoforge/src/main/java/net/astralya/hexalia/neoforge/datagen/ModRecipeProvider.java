@@ -607,6 +607,18 @@ public final class ModRecipeProvider extends RecipeProvider implements IConditio
 
   private void buildNaturesRitualRecipes(RecipeOutput recipeOutput) {
     NaturesRitualRecipeBuilder.ritual(
+            RecipeCategory.MISC, Ingredient.of(ModBlocks.WILLOW_SAPLING.get()), ModItems.VEILROOT.get())
+        .requiresBrazierIngredient(Ingredient.of(ModItems.BOTTLE_OF_WARP_SAP.get()))
+        .requiresBrazierIngredient(Ingredient.of(ModItems.TREE_RESIN.get()))
+        .requiresBrazierIngredient(Ingredient.of(ModItems.SILK_FIBER.get()))
+        .requiresBrazierIngredient(Ingredient.of(ModBlocks.ASTRYLIS.get()))
+        .requiresBrazierIngredient(Ingredient.of(ModItems.CELESTIAL_CRYSTAL.get()))
+        .requiresBrazierIngredient(Ingredient.of(Items.ENDER_PEARL))
+        .unlockedBy("has_hex_focus", inventoryTrigger(ItemPredicate.Builder.item().of(ModItems.HEX_FOCUS.get()).build()))
+        .energyCost(7)
+        .save(recipeOutput, id("veilroot_from_ritual_table"));
+
+    NaturesRitualRecipeBuilder.ritual(
                     RecipeCategory.MISC, Ingredient.of(Items.AMETHYST_SHARD), ModItems.FIRE_NODE.get())
             .requiresBrazierIngredient(Ingredient.of(Items.COAL))
             .requiresBrazierIngredient(Ingredient.of(Items.SUNFLOWER))

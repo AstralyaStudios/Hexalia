@@ -30,6 +30,9 @@ public final class ModBlockEntityTypes {
   public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
       DeferredRegister.create(Hexalia.MOD_ID, Registries.BLOCK_ENTITY_TYPE);
 
+  public static final RegistrySupplier<BlockEntityType<GatewayOwner>> GATEWAY = BLOCK_ENTITY_TYPES.register(
+      "veilroot_gateway", () -> BlockEntityType.Builder.of(GatewayOwner::new, ModBlocks.VEILROOT_GATEWAY.get()).build(null));
+
   public static final RegistrySupplier<BlockEntityType<RitualTableBlockEntity>> RITUAL_TABLE =
       BLOCK_ENTITY_TYPES.register(
           "ritual_table",

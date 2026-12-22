@@ -31,6 +31,7 @@ import net.astralya.hexalia.particle.custom.HexMotesParticle;
 import net.astralya.hexalia.particle.custom.InfusedBubbleParticle;
 import net.astralya.hexalia.particle.custom.LeavesParticle;
 import net.astralya.hexalia.particle.custom.RitualGlyphParticle;
+import net.astralya.hexalia.particle.custom.VeilrootPortalParticleProvider;
 import net.astralya.hexalia.particle.custom.SparkleParticle;
 import net.astralya.hexalia.particle.custom.SporeParticle;
 import net.astralya.hexalia.util.ModItemProperties;
@@ -121,6 +122,7 @@ public final class HexaliaNeoForgeClient {
 
   private static void registerParticles(RegisterParticleProvidersEvent event) {
     event.registerSpriteSet(ModParticleTypes.SPORE.get(), SporeParticle.Factory::new);
+    event.registerSpriteSet(ModParticleTypes.VEILROOT_PORTAL.get(), VeilrootPortalParticleProvider::new);
     event.registerSpriteSet(ModParticleTypes.SPARKLE.get(), SparkleParticle.Factory::new);
     event.registerSpriteSet(ModParticleTypes.LEAVES.get(), LeavesParticle.Factory::new);
     event.registerSpriteSet(ModParticleTypes.FIREFLY.get(), FireflyParticle.Factory::new);

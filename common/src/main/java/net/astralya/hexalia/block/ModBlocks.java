@@ -81,6 +81,9 @@ public final class ModBlocks {
   public static final DeferredRegister<Block> BLOCKS =
       DeferredRegister.create(Hexalia.MOD_ID, Registries.BLOCK);
 
+  public static final RegistrySupplier<Block> VEILROOT_GATEWAY = BLOCKS.register("veilroot_gateway",
+      () -> new VeilrootGatewayBlock(BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noCollission().noOcclusion().noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+
   public static final RegistrySupplier<Block> INFUSED_DIRT =
       BLOCKS.register(
           "infused_dirt",

@@ -71,6 +71,9 @@ public final class ModItems {
   private static final ResourceLocation MOONWEAVE_SET_ID = id("moonweave");
   private static final ResourceLocation WOVEN_ARMOR_GROUP_ID = id("woven");
 
+  public static final RegistrySupplier<Item> VEILROOT = ITEMS.register("veilroot",
+      () -> new VeilrootItem(defaultProperties()));
+
   public static final RegistrySupplier<Item> HEX_FOCUS =
       ITEMS.register("hex_focus", () -> new HexFocusItem(defaultProperties().stacksTo(1)));
 

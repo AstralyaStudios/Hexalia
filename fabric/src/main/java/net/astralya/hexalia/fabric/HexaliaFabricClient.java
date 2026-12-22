@@ -29,6 +29,7 @@ import net.astralya.hexalia.particle.custom.HexMotesParticle;
 import net.astralya.hexalia.particle.custom.InfusedBubbleParticle;
 import net.astralya.hexalia.particle.custom.LeavesParticle;
 import net.astralya.hexalia.particle.custom.RitualGlyphParticle;
+import net.astralya.hexalia.particle.custom.VeilrootPortalParticleProvider;
 import net.astralya.hexalia.particle.custom.SparkleParticle;
 import net.astralya.hexalia.particle.custom.SporeParticle;
 import net.astralya.hexalia.util.ModItemProperties;
@@ -100,6 +101,7 @@ public final class HexaliaFabricClient implements ClientModInitializer {
     MenuScreens.register(ModMenuTypes.NESTING_BLOCK.get(), NestingBlockScreen::new);
     ParticleFactoryRegistry particleFactories = ParticleFactoryRegistry.getInstance();
     particleFactories.register(ModParticleTypes.SPORE.get(), SporeParticle.Factory::new);
+    particleFactories.register(ModParticleTypes.VEILROOT_PORTAL.get(), VeilrootPortalParticleProvider::new);
     particleFactories.register(ModParticleTypes.SPARKLE.get(), SparkleParticle.Factory::new);
     particleFactories.register(ModParticleTypes.LEAVES.get(), LeavesParticle.Factory::new);
         particleFactories.register(ModParticleTypes.FIREFLY.get(), FireflyParticle.Factory::new);
@@ -167,6 +169,7 @@ public final class HexaliaFabricClient implements ClientModInitializer {
 
   private static void registerCutoutBlocks() {
     RenderType cutout = RenderType.cutout();
+    BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.VEILROOT_GATEWAY.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SILKWORM_COCOON.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.RITUAL_BRAZIER.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SMALL_CAULDRON.get(), cutout);
