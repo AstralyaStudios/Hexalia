@@ -8,3 +8,6 @@ out/
 .architectury-transformer/
 
 vazkii/
+
+# Datagen output hashes
+/common/src/generated/resources/.cache/
