@@ -156,10 +156,13 @@ public final class HexaliaFabricClient implements ClientModInitializer {
             level == null || pos == null
                 ? FoliageColor.getDefaultColor()
                 : BiomeColors.getAverageFoliageColor(level, pos),
-        ModBlocks.WILLOW_LEAVES.get());
+        ModBlocks.WILLOW_LEAVES.get(),
+        ModBlocks.HANGING_WILLOW_LEAVES.get(),
+        ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get());
     ColorProviderRegistry.ITEM.register(
         (stack, tintIndex) -> FoliageColor.getDefaultColor(),
-        ModItems.WILLOW_LEAVES.get());
+        ModItems.WILLOW_LEAVES.get(),
+        ModItems.HANGING_WILLOW_LEAVES.get());
   }
 
   private static void registerCutoutBlocks() {
@@ -219,6 +222,8 @@ public final class HexaliaFabricClient implements ClientModInitializer {
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SALTSPROUT.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GALEBERRIES_VINE.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GALEBERRIES_VINE_PLANT.get(), cutout);
+    BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HANGING_WILLOW_LEAVES.get(), cutout);
+    BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SALT_LAMP.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COTTONWOOD_CATKIN.get(), cutout);
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COTTONWOOD_SAPLING.get(), cutout);

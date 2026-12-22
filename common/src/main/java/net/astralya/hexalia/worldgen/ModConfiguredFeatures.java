@@ -9,6 +9,7 @@ import net.astralya.hexalia.worldgen.feature.WildCropConfiguration;
 import net.astralya.hexalia.worldgen.gen.decorator.CatkinTreeDecorator;
 import net.astralya.hexalia.worldgen.gen.decorator.CocoonTreeDecorator;
 import net.astralya.hexalia.worldgen.gen.decorator.CottonwoodBlossomDecorator;
+import net.astralya.hexalia.worldgen.gen.decorator.WillowTreeDecorator;
 import net.astralya.hexalia.worldgen.gen.foliage.WillowFoliagePlacer;
 import net.astralya.hexalia.worldgen.gen.trunk.CottonwoodTrunkPlacer;
 import net.astralya.hexalia.worldgen.gen.trunk.WillowTrunkPlacer;
@@ -209,6 +210,7 @@ public final class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.WILLOW_LEAVES.get()),
                 new WillowFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                 new TwoLayersFeatureSize(1, 0, 2))
+            .decorators(List.of(new WillowTreeDecorator(0.65F, 0.32F, 0.15F)))
             .ignoreVines()
             .build());
 

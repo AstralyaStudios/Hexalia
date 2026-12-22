@@ -75,6 +75,7 @@ public class PaleMushroomBlock extends BushBlock implements BonemealableBlock {
     BlockState belowState = level.getBlockState(belowPos);
     return belowState.is(BlockTags.MUSHROOM_GROW_BLOCK)
         || belowState.is(ModBlocks.INFUSED_DIRT.get())
+        || (belowState.is(BlockTags.LOGS) && belowState.isFaceSturdy(level, belowPos, Direction.UP))
         || (level.getRawBrightness(pos, 0) < 13 && belowState.isSolidRender(level, belowPos));
   }
 

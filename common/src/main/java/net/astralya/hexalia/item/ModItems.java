@@ -884,6 +884,9 @@ public final class ModItems {
   public static final RegistrySupplier<Item> WILLOW_LEAVES =
       blockItem("willow_leaves", ModBlocks.WILLOW_LEAVES);
 
+  public static final RegistrySupplier<Item> HANGING_WILLOW_LEAVES =
+      blockItem("hanging_willow_leaves", ModBlocks.HANGING_WILLOW_LEAVES);
+
   public static final RegistrySupplier<Item> WILLOW_SAPLING =
       blockItem("willow_sapling", ModBlocks.WILLOW_SAPLING);
 

@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
+import net.astralya.hexalia.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -68,9 +69,11 @@ public class WillowTrunkPlacer extends TrunkPlacer {
       return crowns;
     }
 
-    placeButtress(level, setter, random, origin, config, lean.getOpposite());
-    if (random.nextBoolean()) {
-      placeButtress(level, setter, random, origin, config, directions.get(1));
+    Direction side = random.nextBoolean() ? lean.getClockWise() : lean.getCounterClockWise();
+    placeButtress(level, setter, origin, lean.getOpposite(), 2 + random.nextInt(2), true);
+    placeButtress(level, setter, origin, side, 1 + random.nextInt(2), random.nextBoolean());
+    if (random.nextInt(3) == 0) {
+      placeButtress(level, setter, origin, lean, 1, false);
     }
 
     crowns.add(new FoliageAttachment(stem.getLast(), -1, false));
@@ -97,6 +100,9 @@ public class WillowTrunkPlacer extends TrunkPlacer {
           break;
         }
         tip = next;
+        if (step == 1) {
+          crowns.add(new FoliageAttachment(tip, 1, false));
+        }
         if (step == rise && placeLog(level, setter, random, tip.above(), config)) {
           tip = tip.above();
         }
@@ -111,29 +117,29 @@ public class WillowTrunkPlacer extends TrunkPlacer {
   private void placeButtress(
       LevelSimulatedReader level,
       BiConsumer<BlockPos, BlockState> setter,
-      RandomSource random,
       BlockPos origin,
-      TreeConfiguration config,
-      Direction direction) {
+      Direction direction,
+      int length,
+      boolean raised) {
+    BlockState wood = ModBlocks.WILLOW_WOOD.get().defaultBlockState();
+    BlockState horizontal = wood.setValue(BlockStateProperties.AXIS, direction.getAxis());
     BlockPos root = origin;
-    int length = random.nextBoolean() ? 1 : 2 + random.nextInt(2);
     for (int step = 0; step < length; step++) {
       BlockPos next = root.relative(direction);
-      boolean descends = !hasSupport(level, next) && hasSupport(level, next.below());
-      if ((!descends && !hasSupport(level, next))
-          || (descends && !canPlaceRoot(level, next.below()))
-          || !canPlaceRoot(level, next)) {
-        break;
-      }
-      Direction.Axis axis = direction.getAxis();
-      setter.accept(next, config.trunkProvider.getState(random, next)
-          .setValue(BlockStateProperties.AXIS, axis));
+      if (!canPlaceRoot(level, next)) break;
+      boolean descends = !hasSupport(level, next);
+      if (descends
+          && (root.getY() < origin.getY()
+              || !canPlaceRoot(level, next.below())
+              || !hasSupport(level, next.below()))) break;
+
+      setter.accept(next, horizontal);
       if (descends) {
+        // Keep the horizontal joint above the lower segment on sloping banks.
         next = next.below();
-        setter.accept(next, config.trunkProvider.getState(random, next)
-            .setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
-      } else if (step == 0) {
-        placeLog(level, setter, random, next.above(), config);
+        setter.accept(next, wood);
+      } else if (step == 0 && raised && canPlaceRoot(level, next.above())) {
+        setter.accept(next.above(), wood);
       }
       root = next;
     }

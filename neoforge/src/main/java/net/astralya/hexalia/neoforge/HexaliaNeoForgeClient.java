@@ -155,13 +155,16 @@ public final class HexaliaNeoForgeClient {
             level == null || pos == null
                 ? FoliageColor.getDefaultColor()
                 : BiomeColors.getAverageFoliageColor(level, pos),
-        ModBlocks.WILLOW_LEAVES.get());
+        ModBlocks.WILLOW_LEAVES.get(),
+        ModBlocks.HANGING_WILLOW_LEAVES.get(),
+        ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get());
   }
 
   private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
     event.register(
         (stack, tintIndex) -> FoliageColor.getDefaultColor(),
-        ModItems.WILLOW_LEAVES.get());
+        ModItems.WILLOW_LEAVES.get(),
+        ModItems.HANGING_WILLOW_LEAVES.get());
   }
 
   private static void setupClient(FMLClientSetupEvent event) {
@@ -237,6 +240,8 @@ public final class HexaliaNeoForgeClient {
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.SALTSPROUT.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.GALEBERRIES_VINE.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.GALEBERRIES_VINE_PLANT.get(), cutout);
+    ItemBlockRenderTypes.setRenderLayer(ModBlocks.HANGING_WILLOW_LEAVES.get(), cutout);
+    ItemBlockRenderTypes.setRenderLayer(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.SALT_LAMP.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.COTTONWOOD_CATKIN.get(), cutout);
     ItemBlockRenderTypes.setRenderLayer(ModBlocks.COTTONWOOD_SAPLING.get(), cutout);

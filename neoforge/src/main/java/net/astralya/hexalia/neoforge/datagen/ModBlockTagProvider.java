@@ -131,7 +131,10 @@ public final class ModBlockTagProvider extends BlockTagsProvider {
 
     tag(BlockTags.FROG_PREFER_JUMP_TO).add(ModBlocks.LOTUS_FLOWER.get());
     tag(BlockTags.INSIDE_STEP_SOUND_BLOCKS).add(ModBlocks.LOTUS_FLOWER.get());
-    tag(BlockTags.SWORD_EFFICIENT).add(ModBlocks.LOTUS_FLOWER.get());
+    tag(BlockTags.SWORD_EFFICIENT)
+        .add(ModBlocks.LOTUS_FLOWER.get())
+        .add(ModBlocks.HANGING_WILLOW_LEAVES.get())
+        .add(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get());
 
     tag(BlockTags.CROPS)
         .add(ModBlocks.SUNFIRE_TOMATO_CROP.get())
@@ -279,6 +282,8 @@ public final class ModBlockTagProvider extends BlockTagsProvider {
         .add(ModBlocks.INFUSED_FARMLAND.get());
     tag(BlockTags.MUSHROOM_GROW_BLOCK).add(ModBlocks.INFUSED_DIRT.get());
     tag(BlockTags.CLIMBABLE)
+        .add(ModBlocks.HANGING_WILLOW_LEAVES.get())
+        .add(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get())
         .add(ModBlocks.GALEBERRIES_VINE.get())
         .add(ModBlocks.GALEBERRIES_VINE_PLANT.get());
     tag(BlockTags.CAVE_VINES)

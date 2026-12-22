@@ -175,6 +175,8 @@ public final class ModLanguageProvider extends LanguageProvider {
     add(ModBlocks.COTTONWOOD_SIGN.get(), "Cottonwood Sign");
     add(ModBlocks.COTTONWOOD_HANGING_SIGN.get(), "Cottonwood Hanging Sign");
 
+    add(ModBlocks.HANGING_WILLOW_LEAVES.get(), "Hanging Willow Leaves");
+    add(ModBlocks.HANGING_WILLOW_LEAVES_PLANT.get(), "Hanging Willow Leaves Plant");
     add(ModBlocks.WILLOW_LEAVES.get(), "Willow Leaves");
 
     add(ModBlocks.WILLOW_LOG.get(), "Willow Log");

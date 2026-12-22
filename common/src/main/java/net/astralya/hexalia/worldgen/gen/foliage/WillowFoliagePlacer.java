@@ -36,39 +36,25 @@ public class WillowFoliagePlacer extends FoliagePlacer {
       int radius,
       int offset) {
     BlockPos center = attachment.pos().above(offset);
-    boolean leader = attachment.radiusOffset() < 0;
-    int width = leader ? 2 : Math.max(2, radius - random.nextInt(2));
-    placeLeavesRow(level, setter, random, config, center, width - 1, 1, false);
-    placeLeavesRow(level, setter, random, config, center, width, 0, false);
-
-    // The leader is higher than the branch tips and carries only the crown.
-    if (leader) {
+    if (attachment.radiusOffset() > 0) {
+      // Raised inner clusters bridge the gap between the crown and the branch tips.
+      int lift = 1 + random.nextInt(2);
+      placeLeavesRow(level, setter, random, config, center, 2, lift, false);
+      placeLeavesRow(level, setter, random, config, center, 1, lift - 1, false);
+      placeLeavesRow(level, setter, random, config, center, 1, lift + 1, false);
       return;
     }
 
-    // Branch tips send down distinct strands from the edges of their clusters.
-    for (int x = -width; x <= width; x++) {
-      for (int z = -width; z <= width; z++) {
-        int distance = Math.abs(x) + Math.abs(z);
-        int supportDistance = distance + Math.abs(offset);
-        if (distance == 0 || supportDistance > 4 || random.nextInt(4) != 0) {
-          continue;
-        }
-        BlockPos anchor = center.offset(x, 0, z);
-        if (!setter.isSet(anchor)) {
-          continue;
-        }
-
-        // Keep the tip within the six-block leaf support distance.
-        int maxLength = Math.min(trunkHeight - 3, 6 - supportDistance);
-        int length = Math.min(2 + random.nextInt(4), maxLength);
-        for (int depth = 1; depth <= length; depth++) {
-          BlockPos pos = anchor.below(depth);
-          if (!setter.isSet(pos) && !tryPlaceLeaf(level, setter, random, config, pos)) {
-            break;
-          }
-        }
-      }
+    boolean leader = attachment.radiusOffset() < 0;
+    int width = leader ? 2 : Math.max(2, radius - random.nextInt(2));
+    int lift = leader ? 0 : random.nextInt(2);
+    placeLeavesRow(level, setter, random, config, center, width, lift, false);
+    placeLeavesRow(level, setter, random, config, center, width - 1, lift + 1, false);
+    if (leader || random.nextBoolean()) {
+      placeLeavesRow(level, setter, random, config, center, 1, lift + 2, false);
+    }
+    if (lift > 0) {
+      placeLeavesRow(level, setter, random, config, center, width - 1, 0, false);
     }
   }
 

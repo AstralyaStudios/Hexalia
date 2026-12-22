@@ -17,6 +17,8 @@ import net.astralya.hexalia.block.custom.GaleberriesVineBlock;
 import net.astralya.hexalia.block.custom.GaleberriesVinePlantBlock;
 import net.astralya.hexalia.block.custom.GhostFernBlock;
 import net.astralya.hexalia.block.custom.GrimshadeBlock;
+import net.astralya.hexalia.block.custom.HangingWillowLeavesBlock;
+import net.astralya.hexalia.block.custom.HangingWillowLeavesPlantBlock;
 import net.astralya.hexalia.block.custom.HerbBlock;
 import net.astralya.hexalia.block.custom.HerbJarBlock;
 import net.astralya.hexalia.block.custom.HexaliaSaplingBlock;
@@ -649,6 +651,20 @@ public final class ModBlocks {
                   BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
                       .strength(0.2F)
                       .noOcclusion()));
+
+  public static final RegistrySupplier<Block> HANGING_WILLOW_LEAVES =
+      BLOCKS.register(
+          "hanging_willow_leaves",
+          () ->
+              new HangingWillowLeavesBlock(
+                  BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES).lightLevel(state -> 0)));
+
+  public static final RegistrySupplier<Block> HANGING_WILLOW_LEAVES_PLANT =
+      BLOCKS.register(
+          "hanging_willow_leaves_plant",
+          () ->
+              new HangingWillowLeavesPlantBlock(
+                  BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES_PLANT).lightLevel(state -> 0)));
 
   public static final RegistrySupplier<Block> WILLOW_SAPLING =
       BLOCKS.register(
