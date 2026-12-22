@@ -1,4 +1,4 @@
-// 1.21.1	2026-09-29T19:46:43.584688765	Block States: hexalia
+// 1.21.1	2026-12-22T01:16:41.155374842	Block States: hexalia
 368ad60b7ce2d171bd66227ed565b49645535d8c assets/hexalia/blockstates/aegiflora.json
 1008a016106b7c4af5a834ac32ca56468e0a6fa0 assets/hexalia/blockstates/astrylis.json
 2c754b7a35d1f42c348b41826d67f74cc29f6ff4 assets/hexalia/blockstates/begonia.json
@@ -20,6 +20,7 @@ f6c215bcdc3dcc7ccc00c8d807cd8aa39b46c85e assets/hexalia/blockstates/cottonwood_t
 9b3718c8de20f91a34798708000951744d57f0b6 assets/hexalia/blockstates/cottonwood_wood.json
 56835ebd7162f87ce470adfeae7b261dc83c4042 assets/hexalia/blockstates/dahlia.json
 61528b15831a64cf27a55765a5308f8e38c462cd assets/hexalia/blockstates/dreamshroom.json
+c13c4b94392da86022d4195e13b1054609cab521 assets/hexalia/blockstates/flowering_cottonwood_leaves.json
 9a96c53c0ed3be70a123fbb6711e8f789f49f556 assets/hexalia/blockstates/ghost_fern.json
 6ea831a7e7d17307be967d986a115aae168492ce assets/hexalia/blockstates/grimshade.json
 9930f8d90cb871d33ef913993f599cd63c333ed2 assets/hexalia/blockstates/herb_jar.json
@@ -77,7 +78,7 @@ ae2f324519211ec154bb7bc7b27dcd89b586b3ab assets/hexalia/models/block/astrylis.js
 592b5aff28ceefb227c9b86ecafe9773ab9b2ef9 assets/hexalia/models/block/begonia.json
 d206e74947bd7e37d2abd859f685f6eec7965e9d assets/hexalia/models/block/celestial_bloom_closed.json
 f5483288b980b918d61ecd2a2f1158f82d732cbc assets/hexalia/models/block/celestial_bloom_open.json
-4ce4abe3cc8545054c5b095ce1752f8c7926b177 assets/hexalia/models/block/celestial_bloom_open_emissive.json
+ad22003348b3fee94eaf91699a763755a326e529 assets/hexalia/models/block/celestial_bloom_open_emissive.json
 5234cf92a1042c2c4b1cb658c7070fca964e056b assets/hexalia/models/block/celestial_crystal_block.json
 7a15c2b847082b33e7cfb2abf83d7232148f1303 assets/hexalia/models/block/cottonwood_button.json
 9662a2b0ac3d120fac0a663fe378c79d01ddaa13 assets/hexalia/models/block/cottonwood_button_pressed.json
@@ -96,7 +97,7 @@ ac659e62c2d0e91ca195b101cb140061c72a7d81 assets/hexalia/models/block/cottonwood_
 1d7f68d90cbaa93e80d7e1d77c886854a6e71f3b assets/hexalia/models/block/cottonwood_fence_gate_wall_open.json
 f90f3acc0c45c5e91bd82e71bee11777e9ce9d3d assets/hexalia/models/block/cottonwood_fence_post.json
 4179ba35e7b8221ae635a66ac54f942ea003f703 assets/hexalia/models/block/cottonwood_fence_side.json
-34e4a1eb660cd29040bf91219babcfd0a890bfdd assets/hexalia/models/block/cottonwood_leaves.json
+a7ca76336c4e96d2441194d3d8dad60bf4ffb815 assets/hexalia/models/block/cottonwood_leaves.json
 def85c60ca05480885c9b68641613948ba1ff6bc assets/hexalia/models/block/cottonwood_log.json
 093db6efe2714a270dbfd62505a06ff4c945d624 assets/hexalia/models/block/cottonwood_log_horizontal.json
 0e98a292a129055002be9a92a84762f7b1f8d001 assets/hexalia/models/block/cottonwood_planks.json
@@ -115,6 +116,7 @@ ef9595fe6224db05bbd062b3f9714cb3721afbab assets/hexalia/models/block/cottonwood_
 6378bbc9322dd09fb7adf69e41e63594688364c3 assets/hexalia/models/block/cottonwood_wood_horizontal.json
 7a6a7cf838165102ce019d059a4cfe4ac2e2b5d1 assets/hexalia/models/block/dahlia.json
 72752960c4c038180b7e556baeb271ca85961a09 assets/hexalia/models/block/dreamshroom.json
+77e7e2c3a67e7d01a4f601829d1be8e89e6336e6 assets/hexalia/models/block/flowering_cottonwood_leaves.json
 e1599cb5cf30658624da88e972962d33e0008699 assets/hexalia/models/block/ghost_fern.json
 d9225a08995c368549c85a22f2471112cdfa50e0 assets/hexalia/models/block/grimshade.json
 c19fde262df88157354919f0482ce2ba324ccbc2 assets/hexalia/models/block/infused_dirt.json
@@ -201,6 +203,7 @@ a423a8c92a4770062e059d6e1d379980ae87a19a assets/hexalia/models/item/cottonwood_l
 f0e5773136726007612f413520c80a096bf68354 assets/hexalia/models/item/cottonwood_log.json
 b9e3165069e9ac5c7c3eedd92fef0800825884fd assets/hexalia/models/item/cottonwood_planks.json
 84cbf3d2e1621c3e05fbd8a9a3e6667ed960c482 assets/hexalia/models/item/cottonwood_wood.json
+fa4c8c91af2f2d7553e99dd80e0ee53ad29d2b98 assets/hexalia/models/item/flowering_cottonwood_leaves.json
 54ec3a5f151ade0dc9653747364c1fe6afd8c2be assets/hexalia/models/item/herb_jar.json
 134de2f333015671ec12ac8ad0cb5ada2818e49f assets/hexalia/models/item/infused_dirt.json
 7f08f13d7427f7379f7f67a2df1da92a31aea2d0 assets/hexalia/models/item/salt_block.json

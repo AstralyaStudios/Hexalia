@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_celestial_crystal": {
+    "has_gold_ingot": {
       "conditions": {
         "items": [
           {
-            "items": "hexalia:celestial_crystal"
+            "items": "minecraft:gold_ingot"
           }
         ]
       },
@@ -23,7 +23,7 @@
       "has_the_recipe"
     ],
     [
-      "has_celestial_crystal"
+      "has_gold_ingot"
     ]
   ],
   "rewards": {

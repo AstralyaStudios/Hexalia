@@ -1,105 +1,105 @@
 {
   "parent": "minecraft:block/cross",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "cross": "hexalia:block/celestial_bloom_open_emissive"
-  },
   "elements": [
     {
+      "faces": {
+        "north": {
+          "texture": "#cross",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cross",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
       "from": [
         0.8,
         0,
         7.9
       ],
-      "to": [
-        15.2,
-        16,
-        8.1
-      ],
+      "neoforge_data": {
+        "ambient_occlusion": false,
+        "block_light": 15,
+        "sky_light": 15
+      },
       "rotation": {
+        "angle": 45.0,
+        "axis": "y",
         "origin": [
           8,
           8,
           8
         ],
-        "axis": "y",
-        "angle": 45,
         "rescale": true
       },
       "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15,
-        "ambient_occlusion": false
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cross"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cross"
-        }
-      }
+      "to": [
+        15.2,
+        16,
+        8.1
+      ]
     },
     {
+      "faces": {
+        "east": {
+          "texture": "#cross",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cross",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
       "from": [
         7.9,
         0,
         0.8
       ],
-      "to": [
-        8.1,
-        16,
-        15.2
-      ],
+      "neoforge_data": {
+        "ambient_occlusion": false,
+        "block_light": 15,
+        "sky_light": 15
+      },
       "rotation": {
+        "angle": 45.0,
+        "axis": "y",
         "origin": [
           8,
           8,
           8
         ],
-        "axis": "y",
-        "angle": 45,
         "rescale": true
       },
       "shade": false,
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15,
-        "ambient_occlusion": false
-      },
-      "faces": {
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cross"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cross"
-        }
-      }
+      "to": [
+        8.1,
+        16,
+        15.2
+      ]
     }
-  ]
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "hexalia:block/celestial_bloom_open_emissive"
+  }
 }

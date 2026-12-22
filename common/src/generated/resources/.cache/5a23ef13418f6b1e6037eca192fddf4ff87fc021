@@ -1,4 +1,4 @@
-// 1.21.1	2026-09-29T19:14:33.962894581	Item Models: hexalia
+// 1.21.1	2026-12-22T01:16:41.147918956	Item Models: hexalia
 1787bd8fcac7c5ce9fc4b6a4eecf436eafde644b assets/hexalia/models/item/aegiflora.json
 e5a7da2fe51e60bdf425b0c5e11675c33540c1ee assets/hexalia/models/item/air_node.json
 15249bcc7b4d170a3f881d5072d7c1103423d8ed assets/hexalia/models/item/ancient_seed.json
@@ -51,9 +51,9 @@ f2cf9c5d4d9cb934041c7db38b770255959bf245 assets/hexalia/models/item/ghost_fern.j
 d1273b236a67121dea721999eff509da323f360a assets/hexalia/models/item/green_omen.json
 f119eb4b6313e0f1020b2f0327b65256531432fe assets/hexalia/models/item/grimshade.json
 27e6a77bc52524a8af1d200292ee0b65130b2343 assets/hexalia/models/item/heartseed.json
-061ceaff9a7a92d1b90c3e61f31555d70ce3d7bf assets/hexalia/models/item/hex_focus.json
+7a6fc76876f085935b42624638c791434ff71630 assets/hexalia/models/item/hex_focus.json
 c64f66b868bd2f0e2e94e3104a16b91a10f3e896 assets/hexalia/models/item/kelpweave_blade.json
-15cd595ce456a41c7443cad3bd4590d5e57c3aa0 assets/hexalia/models/item/ladle.json
+65e9ce56b25f201cd22aff1135d07e4dc00649e5 assets/hexalia/models/item/ladle.json
 cd8b77ff28a5f84d6a56e6a3488f893277810eb7 assets/hexalia/models/item/lavender.json
 ad92646d00b574b78e00ed513ea18c4d26e0d84c assets/hexalia/models/item/lotus_blossom.json
 c2058b49f67c794d3a6c5774caa1db490c83ad94 assets/hexalia/models/item/lotus_flower.json

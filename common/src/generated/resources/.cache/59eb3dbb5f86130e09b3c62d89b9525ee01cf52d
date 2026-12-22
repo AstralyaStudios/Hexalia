@@ -1,4 +1,4 @@
-// 1.21.1	2026-09-10T01:32:00.4795849	Loot Tables
+// 1.21.1	2026-12-22T01:16:41.150326608	Loot Tables
 8d3a58f84a73dfbdfc262ba6b55936886db0b7b6 data/hexalia/loot_table/blocks/aegiflora.json
 9a3df1e2ec6884b6a1d7d652b794a71a76999999 data/hexalia/loot_table/blocks/astrylis.json
 dad5439821b7d3507e19e2713ebd7503704e41ef data/hexalia/loot_table/blocks/begonia.json
@@ -28,6 +28,7 @@ a66aa89047b35650cdd91fba5b97d41a0f9f60dc data/hexalia/loot_table/blocks/dahlia.j
 f3d3fca576ecd83de493f1be17fdf082f5a00da9 data/hexalia/loot_table/blocks/dreamcatcher.json
 49a7ceeb28a3f3337cb7c7a63f96cad98c95d315 data/hexalia/loot_table/blocks/dreamshroom.json
 942620898ecf3aff7d85f6c290ba5bd3225c938c data/hexalia/loot_table/blocks/egg_cluster.json
+8835f826c910b743a61da41850985953c86279bc data/hexalia/loot_table/blocks/flowering_cottonwood_leaves.json
 9709db5fa6bb485bce03b928f3719ada92a1a2e7 data/hexalia/loot_table/blocks/ghost_fern.json
 92c9f4cc60f35696108e3c00c10ef8abbdd61d25 data/hexalia/loot_table/blocks/grimshade.json
 bca28b0d0fec88fd5c16dc09225b5a6eb3abbdbb data/hexalia/loot_table/blocks/herb_jar.json
@@ -65,9 +66,9 @@ a11abff1c1668362c3fb085a7e7f7dafb1742072 data/hexalia/loot_table/blocks/potted_w
 345c46e3f62c1aab35dc63b89cff6c6d3ee2c6fd data/hexalia/loot_table/blocks/ritual_brazier.json
 c273b7c17b460efd90e04c651332fcdacbefebcc data/hexalia/loot_table/blocks/ritual_table.json
 9a92dc2a66a404d6d7aa6ac0c950c73bcbf7f146 data/hexalia/loot_table/blocks/rustic_oven.json
-354008532650c2877b3b68aefc667b59565e610e data/hexalia/loot_table/blocks/saltsprout.json
 812342a2bfe5c3a079d29e5fb8a7ab1372d0d305 data/hexalia/loot_table/blocks/salt_block.json
 38b871007eab8fe3e9332014cc039f5ec54273c1 data/hexalia/loot_table/blocks/salt_lamp.json
+354008532650c2877b3b68aefc667b59565e610e data/hexalia/loot_table/blocks/saltsprout.json
 5a88687106922e5cdc6f8c9b62f177eda45c3fbe data/hexalia/loot_table/blocks/shelf.json
 dbd5fbc52cc506cb969151ccf420e19d5fcadc92 data/hexalia/loot_table/blocks/silkworm_cocoon.json
 fcf1124239e087dfac7d8b449889fc5b948d8e43 data/hexalia/loot_table/blocks/siren_kelp.json
@@ -97,6 +98,6 @@ ec0c2bb557d762517d26275ab1987d57200dafa3 data/hexalia/loot_table/blocks/willow_s
 119effe0b8d481c1ee03f661fc25ba46ab8281f1 data/hexalia/loot_table/blocks/willow_wood.json
 4ef2f8b6362f6dd75eb3c46a3c0ad04707299153 data/hexalia/loot_table/blocks/windsong.json
 2a701fda48edc6fc67d69cd7f9f0d51604b7cbfd data/hexalia/loot_table/blocks/witchweed.json
+12c090d01b454d08579d1d2ab8b4e8da61f5744b data/hexalia/loot_table/blocks/wither_candle_skull.json
 d43a7d95a8206e02e79dd8887d7fbe7b471abb5f data/hexalia/loot_table/blocks/withered_aegiflora.json
 63260c7ce32ac90ead7fb8c31abc919c449c28bf data/hexalia/loot_table/blocks/withered_celestial_bloom.json
-12c090d01b454d08579d1d2ab8b4e8da61f5744b data/hexalia/loot_table/blocks/wither_candle_skull.json

@@ -1,4 +1,4 @@
-// 1.21.1	2026-09-29T19:14:33.972015537	Tags for minecraft:item mod id hexalia
+// 1.21.1	2026-12-22T01:16:41.156871809	Tags for minecraft:item mod id hexalia
 f81420bd44d26fe748f8984fe4a8fe9e922e7bfc data/accessories/tags/item/charm.json
 296713d866a119358ca0808d01bb3f2da741037e data/accessories/tags/item/hat.json
 f43cac5debef6ee153d2475d6f92101f968c7569 data/accessories/tags/item/necklace.json
@@ -13,7 +13,6 @@ c2e7f2f3472c1200322aaafc9a3ccad9b5e2ab8f data/c/tags/item/foods/food_poisoning.j
 51cb36344aef15ad2c4f15309c1fcff58364e2e6 data/c/tags/item/foods/soup.json
 3f6d3e159b1aecafdbd26473bc35af1ac1f5e616 data/c/tags/item/foods/vegetable.json
 e9fba7072f3bada2cf97bc949140868f9715f95b data/c/tags/item/mushrooms.json
-cf908acc2e525a3d3eb097c4741d6d357682c2a7 data/c/tags/item/salt.json
 14835ee05f2eb66cecd359de9208e4332b57c085 data/c/tags/item/salt_blocks.json
 1bda8dbaec2e3d9f017aa2f6328b7756c629ae05 data/c/tags/item/seeds.json
 76398d6296d64dfb8234535a926c844385c16188 data/c/tags/item/tools/melee_weapon.json
@@ -23,7 +22,8 @@ a0f37c79468375b1d559715974a57615f1f9a8fa data/c/tags/item/tools/ranged_weapon.js
 5515a7b886a966f1b5e57c9bd9e40c1554d7054f data/hexalia/tags/item/crushed_herbs.json
 c5fa8cc0124b3c75c98d6353dd0ed48dc05669d0 data/hexalia/tags/item/herb_jar_storable.json
 73ced0e0ca04c9d4361a93b3580cfc489cdbf4de data/hexalia/tags/item/herbs.json
-14638f513cf5866bc52c8a7b462a195ab48698c7 data/hexalia/tags/item/offhand_equipment.json
+833c2be045bfc69bdf084234df379706a7d64c2a data/hexalia/tags/item/offhand_equipment.json
+91a08617e6da27037eae63e3ae3b12ca79886da8 data/hexalia/tags/item/salt.json
 7896ddd2e8c6ec7d4cef0baa1cfa8a0d521a5645 data/hexalia/tags/item/stun_immune_headwear.json
 1a1512524ea2d31de1cf2d4fa628a19d295b8932 data/hexalia/tags/item/tulips.json
 b2ac93b5e91295fc810ffbae3327970632ffe14a data/hexalia/tags/item/willow_logs.json
@@ -46,7 +46,7 @@ b20432616c7b772536bf786601d751969e37f5e1 data/minecraft/tags/item/foot_armor.jso
 2dd44f7e98626d3ba68fc97c88b6456b306cf2ca data/minecraft/tags/item/fox_food.json
 4317eb2d2bffc7108a77847f50209b87c2d79200 data/minecraft/tags/item/hanging_signs.json
 a8418cd5d46ade4467943adeca40fb350fb1bd06 data/minecraft/tags/item/head_armor.json
-f134380f62b34107c4f630aa282ff1e39dc6ae44 data/minecraft/tags/item/leaves.json
+6a210e32de280b4a3ce7e3585367fdb2d9cc5765 data/minecraft/tags/item/leaves.json
 3d5a26baa0b87c87bbd3587d5c4afb47c1bfe29f data/minecraft/tags/item/leg_armor.json
 e96141f97c40cc3068df2fc925fb0cd87fddb6c8 data/minecraft/tags/item/logs_that_burn.json
 3af98593831ce2d1863c7e6aee0dad3d24df5630 data/minecraft/tags/item/pickaxes.json
