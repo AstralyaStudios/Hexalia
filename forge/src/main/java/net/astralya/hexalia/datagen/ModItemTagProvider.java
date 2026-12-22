@@ -133,6 +133,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .addOptionalTag(new ResourceLocation("c", "salt"))
                 .addOptionalTag(new ResourceLocation("c", "salts"))
                 .addOptionalTag(new ResourceLocation("c", "salt_dusts"))
+                .addOptionalTag(new ResourceLocation("c", "dusts/salt"))
                 .addOptionalTag(new ResourceLocation("forge", "salt"))
                 .addOptionalTag(new ResourceLocation("forge", "dusts/salt"));
         tag(ModTags.Items.FORGE_SALT).add(ModItems.SALT.get());
@@ -188,6 +189,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
         tag(ItemTags.LEAVES)
                 .add(ModBlocks.COTTONWOOD_LEAVES.get().asItem())
+                .add(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get().asItem())
                 .add(ModBlocks.WILLOW_LEAVES.get().asItem());
 
         // Wooden items

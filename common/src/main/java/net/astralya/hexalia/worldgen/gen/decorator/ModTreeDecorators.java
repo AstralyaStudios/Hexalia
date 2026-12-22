@@ -18,6 +18,10 @@ public class ModTreeDecorators {
       TREE_DECORATORS.register(
           "cocoon_tree", () -> new TreeDecoratorType<>(CocoonTreeDecorator.CODEC));
 
+  public static final RegistrySupplier<TreeDecoratorType<CottonwoodBlossomDecorator>> COTTONWOOD_BLOSSOM =
+      TREE_DECORATORS.register(
+          "cottonwood_blossom", () -> new TreeDecoratorType<>(CottonwoodBlossomDecorator.CODEC));
+
   public static void register() {
     TREE_DECORATORS.register();
   }

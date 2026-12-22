@@ -162,6 +162,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
         tag(BlockTags.LEAVES)
                 .add(ModBlocks.COTTONWOOD_LEAVES.get())
+                .add(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get());
 
         // Wooden items

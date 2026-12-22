@@ -3,7 +3,6 @@ package net.astralya.hexalia.item.custom;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.item.ModItems;
@@ -30,14 +29,18 @@ public class AthameItem extends Item {
   private static final UUID ATTACK_DAMAGE_MODIFIER_UUID =
       UUID.fromString("cb3f55d3-645c-4f38-a497-9c13a33db5cf");
   private final Multimap<Attribute, AttributeModifier> defaultModifiers;
-  private static final Set<Block> STRIPPABLE_LOGS =
-      Set.of(Blocks.DARK_OAK_LOG, ModBlocks.COTTONWOOD_LOG.get());
   private static final Map<Block, Block> STRIPPED_BLOCKS =
       Map.of(
           Blocks.DARK_OAK_LOG,
           Blocks.STRIPPED_DARK_OAK_LOG,
           ModBlocks.COTTONWOOD_LOG.get(),
-          ModBlocks.STRIPPED_COTTONWOOD_LOG.get());
+          ModBlocks.STRIPPED_COTTONWOOD_LOG.get(),
+          ModBlocks.COTTONWOOD_WOOD.get(),
+          ModBlocks.STRIPPED_COTTONWOOD_WOOD.get(),
+          ModBlocks.WILLOW_LOG.get(),
+          ModBlocks.STRIPPED_WILLOW_LOG.get(),
+          ModBlocks.WILLOW_WOOD.get(),
+          ModBlocks.STRIPPED_WILLOW_WOOD.get());
 
   public AthameItem(Properties pProperties) {
     super(pProperties);
@@ -74,7 +77,7 @@ public class AthameItem extends Item {
       return InteractionResult.SUCCESS;
     }
 
-    if (STRIPPABLE_LOGS.contains(state.getBlock())) {
+    if (STRIPPED_BLOCKS.containsKey(state.getBlock())) {
       stripLog(level, blockPos, state, player, pContext);
       return InteractionResult.SUCCESS;
     }

@@ -165,13 +165,11 @@ public class HexaliaModClient implements ClientModInitializer {
                 (state, world, pos, tintIndex) -> world != null && pos != null
                         ? BiomeColors.getAverageFoliageColor(world, pos)
                         : FoliageColor.getDefaultColor(),
-                ModBlocks.COTTONWOOD_LEAVES.get(),
                 ModBlocks.WILLOW_LEAVES.get()
         );
 
         ColorProviderRegistry.ITEM.register(
                 (stack, tintIndex) -> FoliageColor.getDefaultColor(),
-                ModBlocks.COTTONWOOD_LEAVES.get(),
                 ModBlocks.WILLOW_LEAVES.get()
         );
     }

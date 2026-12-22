@@ -14,6 +14,7 @@ public class ModRegistries {
     ComposterBlock.COMPOSTABLES.put(ModItems.LOTUS_FLOWER.get(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.COTTONWOOD_CATKIN.get().asItem(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.COTTONWOOD_LEAVES.get().asItem(), 0.3F);
+    ComposterBlock.COMPOSTABLES.put(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get().asItem(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.WILLOW_LEAVES.get().asItem(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.COTTONWOOD_SAPLING.get().asItem(), 0.3F);
     ComposterBlock.COMPOSTABLES.put(ModBlocks.WILLOW_SAPLING.get().asItem(), 0.3F);

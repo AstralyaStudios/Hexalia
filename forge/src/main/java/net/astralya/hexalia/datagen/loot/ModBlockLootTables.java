@@ -79,7 +79,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 
         // Special plants
         this.add(ModBlocks.SIREN_KELP.get(), this.createSingleItemTable(ModItems.SIREN_KELP.get()));
-        this.add(ModBlocks.COTTONWOOD_CATKIN.get(), this.createSingleItemTable(Items.STRING));
+        this.dropSelf(ModBlocks.COTTONWOOD_CATKIN.get());
         this.add(ModBlocks.GALEBERRIES_VINE.get(), vinesDrop(ModBlocks.GALEBERRIES_VINE.get()));
         this.add(ModBlocks.GALEBERRIES_VINE_PLANT.get(), vinesDrop(ModBlocks.GALEBERRIES_VINE_PLANT.get()));
         this.add(ModBlocks.PALE_MUSHROOM.get(), createPetalsDrops(ModBlocks.PALE_MUSHROOM.get()));
@@ -139,6 +139,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
     private void generateTreeRelatedBlocks() {
         // Cottonwood
         this.add(ModBlocks.COTTONWOOD_LEAVES.get(), createLeavesDrops(ModBlocks.COTTONWOOD_LEAVES.get(), ModBlocks.COTTONWOOD_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(), createLeavesDrops(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(), ModBlocks.COTTONWOOD_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.dropSelf(ModBlocks.COTTONWOOD_LOG.get());
         this.dropSelf(ModBlocks.COTTONWOOD_WOOD.get());
         this.dropSelf(ModBlocks.STRIPPED_COTTONWOOD_LOG.get());

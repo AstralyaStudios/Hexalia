@@ -1,8 +1,10 @@
 package net.astralya.hexalia.forge.util;
 
+import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.block.custom.MorphoraBlock;
 import net.astralya.hexalia.item.ModItems;
 import net.astralya.hexalia.item.custom.MutavisItem;
+import net.astralya.hexalia.mixin.FireBlockInvoker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.Direction;
@@ -16,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -29,6 +32,51 @@ public final class ModVanillaBehaviors {
 
     public static void register() {
         registerDispenserBehaviors();
+        registerWoodFlammability();
+    }
+
+    private static void registerWoodFlammability() {
+        FireBlockInvoker fire = (FireBlockInvoker) Blocks.FIRE;
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_CATKIN.get(), 30, 60);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_LEAVES.get(), 30, 60);
+        fire.hexalia$setFlammable(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(), 30, 60);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_LEAVES.get(), 30, 60);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_SAPLING.get(), 60, 100);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_SAPLING.get(), 60, 100);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_LOG.get(), 5, 5);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_WOOD.get(), 5, 5);
+        fire.hexalia$setFlammable(ModBlocks.STRIPPED_COTTONWOOD_LOG.get(), 5, 5);
+        fire.hexalia$setFlammable(ModBlocks.STRIPPED_COTTONWOOD_WOOD.get(), 5, 5);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_PLANKS.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_STAIRS.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_SLAB.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_FENCE.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_FENCE_GATE.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_TRAPDOOR.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_DOOR.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_BUTTON.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_PRESSURE_PLATE.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_SIGN.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_WALL_SIGN.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_HANGING_SIGN.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.COTTONWOOD_HANGING_WALL_SIGN.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_LOG.get(), 5, 5);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_WOOD.get(), 5, 5);
+        fire.hexalia$setFlammable(ModBlocks.STRIPPED_WILLOW_LOG.get(), 5, 5);
+        fire.hexalia$setFlammable(ModBlocks.STRIPPED_WILLOW_WOOD.get(), 5, 5);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_PLANKS.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_STAIRS.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_SLAB.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_FENCE.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_FENCE_GATE.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_TRAPDOOR.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_DOOR.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_BUTTON.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_PRESSURE_PLATE.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_SIGN.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_WALL_SIGN.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_HANGING_SIGN.get(), 5, 20);
+        fire.hexalia$setFlammable(ModBlocks.WILLOW_HANGING_WALL_SIGN.get(), 5, 20);
     }
 
     private static void registerDispenserBehaviors() {

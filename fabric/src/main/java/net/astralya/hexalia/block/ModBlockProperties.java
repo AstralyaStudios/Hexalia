@@ -32,6 +32,7 @@ public final class ModBlockProperties {
         // Leaves
         instance.add(ModBlocks.COTTONWOOD_CATKIN.get(), 30, 60);
         instance.add(ModBlocks.COTTONWOOD_LEAVES.get(), 30, 60);
+        instance.add(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get(), 30, 60);
         instance.add(ModBlocks.WILLOW_LEAVES.get(), 30, 60);
 
         // Saplings

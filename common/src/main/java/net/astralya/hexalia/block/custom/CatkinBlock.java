@@ -1,8 +1,8 @@
 package net.astralya.hexalia.block.custom;
 
+import net.astralya.hexalia.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -39,7 +39,12 @@ public class CatkinBlock extends Block {
 
   @Override
   public boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos) {
-    return pLevel.getBlockState(pPos.above()).is(BlockTags.LEAVES);
+    return isCottonwoodFoliage(pLevel.getBlockState(pPos.above()));
+  }
+
+  public static boolean isCottonwoodFoliage(BlockState state) {
+    return state.is(ModBlocks.COTTONWOOD_LEAVES.get())
+        || state.is(ModBlocks.FLOWERING_COTTONWOOD_LEAVES.get());
   }
 
   @Override

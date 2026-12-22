@@ -417,6 +417,10 @@ public class ModBlocks {
       registerBlock(
           "cottonwood_leaves",
           () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).strength(0.2f)));
+  public static final RegistrySupplier<Block> FLOWERING_COTTONWOOD_LEAVES =
+      registerBlock(
+          "flowering_cottonwood_leaves",
+          () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).strength(0.2f)));
   public static final RegistrySupplier<Block> COTTONWOOD_SAPLING =
       registerBlock(
           "cottonwood_sapling",

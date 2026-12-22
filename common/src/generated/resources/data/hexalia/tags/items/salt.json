@@ -1,0 +1,29 @@
+{
+  "values": [
+    "hexalia:salt",
+    {
+      "id": "#c:salt",
+      "required": false
+    },
+    {
+      "id": "#c:salts",
+      "required": false
+    },
+    {
+      "id": "#c:salt_dusts",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/salt",
+      "required": false
+    },
+    {
+      "id": "#forge:salt",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/salt",
+      "required": false
+    }
+  ]
+}

@@ -14,6 +14,8 @@ import net.astralya.hexalia.recipe.ModRecipes;
 import net.astralya.hexalia.sound.ModSoundEvents;
 import net.astralya.hexalia.worldgen.ModFeatures;
 import net.astralya.hexalia.worldgen.gen.decorator.ModTreeDecorators;
+import net.astralya.hexalia.worldgen.gen.foliage.ModFoliagePlacers;
+import net.astralya.hexalia.worldgen.gen.trunk.ModTrunkPlacers;
 import org.slf4j.Logger;
 
 public final class HexaliaMod {
@@ -39,6 +41,8 @@ public final class HexaliaMod {
     net.astralya.hexalia.event.GravebloomEvents.register();
     net.astralya.hexalia.event.CinderhewEvents.register();
     ModTreeDecorators.register();
+    ModTrunkPlacers.register();
+    ModFoliagePlacers.register();
     ModFeatures.register();
   }
 }

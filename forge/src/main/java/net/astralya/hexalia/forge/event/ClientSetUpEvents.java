@@ -62,7 +62,7 @@ public class ClientSetUpEvents {
     public static void registerColoredBlock(RegisterColorHandlersEvent.Block event) {
         event.register((pState, pLevel, pPos, pTintIndex) -> pLevel != null && pPos != null
         ? BiomeColors.getAverageFoliageColor(pLevel, pPos) : FoliageColor.getDefaultColor(),
-                ModBlocks.COTTONWOOD_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get());
+                ModBlocks.WILLOW_LEAVES.get());
     }
 
     @SubscribeEvent
@@ -70,6 +70,6 @@ public class ClientSetUpEvents {
         event.register((pStack, pTintIndex) -> {
             BlockState state = ((BlockItem)pStack.getItem()).getBlock().defaultBlockState();
             return event.getBlockColors().getColor(state, null, null, pTintIndex);
-        }, ModBlocks.COTTONWOOD_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get());
+        }, ModBlocks.WILLOW_LEAVES.get());
     }
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube_all",
   "render_type": "minecraft:cutout",
   "textures": {
     "all": "hexalia:block/cottonwood_leaves"
