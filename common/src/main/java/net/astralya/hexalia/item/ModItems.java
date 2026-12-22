@@ -145,6 +145,9 @@ public class ModItems {
           () -> new Item(new Item.Properties().food(ModFoodProperties.GALEBERRIES_COOKIE)));
 
   // Tools
+  public static final RegistrySupplier<Item> VEILROOT = ITEMS.register("veilroot",
+      () -> new VeilrootItem(new Item.Properties()));
+
   public static final RegistrySupplier<Item> HEX_FOCUS =
       ITEMS.register("hex_focus", () -> new HexFocusItem(new Item.Properties().stacksTo(1)));
   public static final RegistrySupplier<Item> ATHAME =

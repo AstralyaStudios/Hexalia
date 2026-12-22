@@ -1,5 +1,6 @@
 package net.astralya.hexalia.forge.event;
 
+import net.astralya.hexalia.particle.custom.VeilrootPortalParticleProvider;
 import net.astralya.hexalia.HexaliaMod;
 import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.block.entity.ModBlockEntityTypes;
@@ -37,6 +38,7 @@ public class ClientSetUpEvents {
     event.registerSpriteSet(ModParticleType.FIREFLY.get(), FireflyParticle.Factory::new);
         event.registerSpriteSet(ModParticleType.SPARKLE.get(), SparkleParticle.Factory::new);
         event.registerSpriteSet(ModParticleType.CACOFEY_DUST.get(), CacofeyDustParticle.Factory::new);
+        event.registerSpriteSet(ModParticleType.VEILROOT_PORTAL.get(), VeilrootPortalParticleProvider::new);
         event.registerSpriteSet(ModParticleType.HEX_MOTES.get(), HexMoteParticle.Factory::new);
         event.registerSpriteSet(ModParticleType.RITUAL_GLYPH.get(), net.astralya.hexalia.particle.custom.RitualGlyphParticle.Factory::new);
         event.registerSpriteSet(ModParticleType.CELESTIAL_GLYPH.get(), net.astralya.hexalia.particle.custom.RitualGlyphParticle.Factory::new);

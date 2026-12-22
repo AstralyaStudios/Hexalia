@@ -45,6 +45,7 @@ public final class ForgeConfiguration {
     public static ForgeConfigSpec.IntValue ASTRYLIS_DURATION;
     public static ForgeConfigSpec.IntValue ASTRYLIS_BONEMEAL_INTERVAL;
 
+    public static ForgeConfigSpec.IntValue GATEWAY_DISTANCE;
     public static ForgeConfigSpec.IntValue WAYLOCK_RADIUS;
     public static ForgeConfigSpec.IntValue WAYLOCK_REQUIRED_INTERCEPTIONS;
     public static ForgeConfigSpec.IntValue WAYLOCK_COOLDOWN;
@@ -179,6 +180,7 @@ public final class ForgeConfiguration {
                 .comment("Interval in ticks between Astrylis bonemeal pulses. Default: 240 ticks (12 seconds)")
                 .defineInRange("astrylisBonemealInterval", 240, 20, 1200);
 
+        GATEWAY_DISTANCE = builder.defineInRange("gatewayMaxDistance", 4096, 1, Integer.MAX_VALUE);
         WAYLOCK_RADIUS = builder
                 .comment("Radius in blocks around an active Waylock that intercepts teleports.")
                 .defineInRange("waylockRadius", 24, 1, 64);

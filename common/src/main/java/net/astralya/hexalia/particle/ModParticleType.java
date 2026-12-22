@@ -31,6 +31,9 @@ public class ModParticleType {
       PARTICLE_TYPES.register("leaves", () -> new SimpleParticleType(true) {});
   public static final RegistrySupplier<SimpleParticleType> INFUSED_BUBBLES =
       PARTICLE_TYPES.register("infused_bubbles", () -> new SimpleParticleType(true) {});
+  public static final RegistrySupplier<SimpleParticleType> VEILROOT_PORTAL =
+      PARTICLE_TYPES.register("veilroot_portal", () -> new SimpleParticleType(false) {});
+
   public static final RegistrySupplier<SimpleParticleType> SPARKLE =
       PARTICLE_TYPES.register("sparkle", () -> new SimpleParticleType(true) {});
   public static final RegistrySupplier<SimpleParticleType> HEX_MOTES =

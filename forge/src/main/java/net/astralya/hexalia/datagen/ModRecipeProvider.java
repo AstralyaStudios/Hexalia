@@ -513,6 +513,15 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .energyCost(6)
                 .save(recipeConsumer, ResourceLocation.fromNamespaceAndPath(HexaliaMod.MODID, ModItems.SAGE_PENDANT.getId().getPath() + "_from_ritual_table"));
 
+        RitualTableRecipeBuilder.ritualTable(new ItemStack(ModItems.VEILROOT.get()))
+                .tableInput(ModBlocks.WILLOW_SAPLING.get().asItem())
+                .brazier(ModItems.BOTTLE_OF_WARP_SAP.get()).brazier(ModItems.TREE_RESIN.get())
+                .brazier(ModItems.SILK_FIBER.get()).brazier(ModBlocks.ASTRYLIS.get().asItem())
+                .brazier(ModItems.CELESTIAL_CRYSTAL.get()).brazier(Items.ENDER_PEARL)
+                .unlockedByItem("has_hex_focus", ModItems.HEX_FOCUS.get())
+                .energyCost(7)
+                .save(recipeConsumer, ResourceLocation.fromNamespaceAndPath(HexaliaMod.MODID, "veilroot_from_ritual_table"));
+
         RitualTableRecipeBuilder.ritualTable(new ItemStack(ModBlocks.WAYLOCK.get()))
                 .tableInput(ModBlocks.CELESTIAL_BLOOM.get().asItem())
                 .brazier(Items.ENDER_PEARL).brazier(ModItems.CELESTIAL_CRYSTAL.get())

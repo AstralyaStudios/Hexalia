@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "affinity=0,facing=north,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_red",
+      "y": 0
+    },
+    "affinity=0,facing=east,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_red",
+      "y": 90
+    },
+    "affinity=0,facing=south,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_red",
+      "y": 180
+    },
+    "affinity=0,facing=west,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_red",
+      "y": 270
+    },
+    "affinity=1,facing=north,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_blue",
+      "y": 0
+    },
+    "affinity=1,facing=east,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_blue",
+      "y": 90
+    },
+    "affinity=1,facing=south,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_blue",
+      "y": 180
+    },
+    "affinity=1,facing=west,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_blue",
+      "y": 270
+    },
+    "affinity=2,facing=north,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_yellow",
+      "y": 0
+    },
+    "affinity=2,facing=east,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_yellow",
+      "y": 90
+    },
+    "affinity=2,facing=south,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_yellow",
+      "y": 180
+    },
+    "affinity=2,facing=west,upper=false": {
+      "model": "hexalia:block/veilroot_gateway_lower_yellow",
+      "y": 270
+    },
+    "affinity=0,facing=north,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_red",
+      "y": 0
+    },
+    "affinity=0,facing=east,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_red",
+      "y": 90
+    },
+    "affinity=0,facing=south,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_red",
+      "y": 180
+    },
+    "affinity=0,facing=west,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_red",
+      "y": 270
+    },
+    "affinity=1,facing=north,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_blue",
+      "y": 0
+    },
+    "affinity=1,facing=east,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_blue",
+      "y": 90
+    },
+    "affinity=1,facing=south,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_blue",
+      "y": 180
+    },
+    "affinity=1,facing=west,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_blue",
+      "y": 270
+    },
+    "affinity=2,facing=north,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_yellow",
+      "y": 0
+    },
+    "affinity=2,facing=east,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_yellow",
+      "y": 90
+    },
+    "affinity=2,facing=south,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_yellow",
+      "y": 180
+    },
+    "affinity=2,facing=west,upper=true": {
+      "model": "hexalia:block/veilroot_gateway_upper_yellow",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "hexalia:natures_ritual",
+  "ritual_kind": "nature",
+  "energy_cost": 7,
+  "center": {
+    "item": "hexalia:willow_sapling"
+  },
+  "offerings": [
+    {
+      "item": "hexalia:bottle_of_warp_sap"
+    },
+    {
+      "item": "hexalia:tree_resin"
+    },
+    {
+      "item": "hexalia:silk_fiber"
+    },
+    {
+      "item": "hexalia:astrylis"
+    },
+    {
+      "item": "hexalia:celestial_crystal"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "output": "hexalia:veilroot"
+}

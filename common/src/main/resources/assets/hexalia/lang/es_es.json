@@ -1,4 +1,10 @@
 {
+  "message.hexalia.gateway.missing": "No hay un portal vinculado.",
+  "message.hexalia.gateway.unstable": "La conexión del portal es inestable.",
+  "message.hexalia.gateway.distance": "El portal vinculado está demasiado lejos.",
+  "message.hexalia.gateway.unsafe": "No hay un lugar seguro para llegar.",
+  "item.hexalia.veilroot": "Raíz del velo",
+  "block.hexalia.veilroot_gateway": "Portal de raíz del velo",
   "itemGroup.hexalia": "Hexalia",
   "block.hexalia.infused_dirt": "Tierra Imbuida",
   "block.hexalia.infused_farmland": "Tierra de Cultivo Imbuida",

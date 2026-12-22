@@ -1,4 +1,10 @@
 {
+  "message.hexalia.gateway.missing": "No linked gateway.",
+  "message.hexalia.gateway.unstable": "The gateway connection is unstable.",
+  "message.hexalia.gateway.distance": "The linked gateway is too far away.",
+  "message.hexalia.gateway.unsafe": "No safe arrival space.",
+  "block.hexalia.veilroot_gateway": "Veilroot Gateway",
+  "item.hexalia.veilroot": "Veilroot",
   "itemGroup.hexalia": "Hexalia",
   "block.hexalia.infused_dirt": "Infused Dirt",
   "block.hexalia.infused_farmland": "Infused Farmland",

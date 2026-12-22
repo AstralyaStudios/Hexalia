@@ -1,5 +1,6 @@
 package net.astralya.hexalia;
 
+import net.astralya.hexalia.particle.custom.VeilrootPortalParticleProvider;
 import com.terraformersmc.terraform.boat.api.client.TerraformBoatClientHelper;
 import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.block.entity.ModBlockEntityTypes;
@@ -76,6 +77,7 @@ public class HexaliaModClient implements ClientModInitializer {
     }
 
     private static void registerBlockRenderTypes() {
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.VEILROOT_GATEWAY.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HERB_JAR.get(), RenderType.translucent());
         BlockRenderLayerMap.INSTANCE.putBlocks(
                 RenderType.cutout(),
@@ -156,6 +158,7 @@ public class HexaliaModClient implements ClientModInitializer {
         registry.register(ModParticleType.FIREFLY.get(), FireflyParticle.Factory::new);
         registry.register(ModParticleType.SPARKLE.get(), SparkleParticle.Factory::new);
         registry.register(ModParticleType.CACOFEY_DUST.get(), CacofeyDustParticle.Factory::new);
+        registry.register(ModParticleType.VEILROOT_PORTAL.get(), VeilrootPortalParticleProvider::new);
         registry.register(ModParticleType.HEX_MOTES.get(), HexMoteParticle.Factory::new);
         registry.register(ModParticleType.RITUAL_GLYPH.get(), RitualGlyphParticle.Factory::new);
         registry.register(ModParticleType.CELESTIAL_GLYPH.get(), RitualGlyphParticle.Factory::new);

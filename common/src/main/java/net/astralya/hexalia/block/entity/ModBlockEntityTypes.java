@@ -22,6 +22,9 @@ public class ModBlockEntityTypes {
               BlockEntityType.Builder.of(
                       SmallCauldronBlockEntity::new, ModBlocks.SMALL_CAULDRON.get())
                   .build(null));
+  public static final RegistrySupplier<BlockEntityType<GatewayOwner>> GATEWAY = BLOCK_ENTITY_TYPE.register(
+      "veilroot_gateway", () -> BlockEntityType.Builder.of(GatewayOwner::new, ModBlocks.VEILROOT_GATEWAY.get()).build(null));
+
   public static final RegistrySupplier<BlockEntityType<RitualTableBlockEntity>> RITUAL_TABLE =
       BLOCK_ENTITY_TYPE.register(
           "ritual_table",

@@ -122,6 +122,7 @@ public class ModCreativeModeTabs {
     private static void acceptToolsAndRelics(CreativeModeTab.Output entries) {
         entries.accept(ModItems.MORTAR_AND_PESTLE.get());
         entries.accept(ModItems.ATHAME.get());
+        entries.accept(ModItems.VEILROOT.get());
         entries.accept(ModItems.HEX_FOCUS.get());
         entries.accept(ModItems.LADLE.get());
         entries.accept(ModItems.SILK_IDOL.get());

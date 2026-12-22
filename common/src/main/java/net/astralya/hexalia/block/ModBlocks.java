@@ -146,6 +146,9 @@ public class ModBlocks {
               new WitchweedBlock(
                   () -> MobEffects.POISON, 6, BlockBehaviour.Properties.copy(Blocks.POPPY)));
 
+  public static final RegistrySupplier<Block> VEILROOT_GATEWAY = BLOCKS.register("veilroot_gateway",
+      () -> new VeilrootGatewayBlock(BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noCollission().noOcclusion().noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+
   public static final RegistrySupplier<Block> WAYLOCK =
       registerBlock(
           "waylock",
