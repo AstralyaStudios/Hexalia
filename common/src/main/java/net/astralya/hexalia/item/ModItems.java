@@ -184,7 +184,11 @@ public class ModItems {
       ITEMS.register(
           "wyrd_feather", () -> new AccessoryItem(new Item.Properties(), "wyrd_feather"));
   public static final RegistrySupplier<Item> SILK_IDOL =
-      ITEMS.register("silk_idol", () -> new Item(new Item.Properties()));
+      ITEMS.register("silk_idol", () -> new PlayerIdolItem(new Item.Properties()));
+  public static final RegistrySupplier<Item> WARPING_IDOL =
+      ITEMS.register("warping_idol", () -> new PlayerIdolItem(new Item.Properties()));
+  public static final RegistrySupplier<Item> BOTTLE_OF_WARP_SAP =
+      ITEMS.register("bottle_of_warp_sap", () -> new Item(new Item.Properties()));
   public static final RegistrySupplier<Item> CLARITY_IDOL =
       ITEMS.register("clarity_idol", () -> new WeatherIdolItem(new Item.Properties()));
   public static final RegistrySupplier<Item> RAINFALL_IDOL =

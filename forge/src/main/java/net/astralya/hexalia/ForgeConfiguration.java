@@ -45,6 +45,9 @@ public final class ForgeConfiguration {
     public static ForgeConfigSpec.IntValue ASTRYLIS_DURATION;
     public static ForgeConfigSpec.IntValue ASTRYLIS_BONEMEAL_INTERVAL;
 
+    public static ForgeConfigSpec.IntValue WAYLOCK_RADIUS;
+    public static ForgeConfigSpec.IntValue WAYLOCK_REQUIRED_INTERCEPTIONS;
+    public static ForgeConfigSpec.IntValue WAYLOCK_COOLDOWN;
     public static ForgeConfigSpec.IntValue MORPHORA_RADIUS;
 
     public static ForgeConfigSpec.IntValue GRIMSHADE_DURATION;
@@ -175,6 +178,18 @@ public final class ForgeConfiguration {
         ASTRYLIS_BONEMEAL_INTERVAL = builder
                 .comment("Interval in ticks between Astrylis bonemeal pulses. Default: 240 ticks (12 seconds)")
                 .defineInRange("astrylisBonemealInterval", 240, 20, 1200);
+
+        WAYLOCK_RADIUS = builder
+                .comment("Radius in blocks around an active Waylock that intercepts teleports.")
+                .defineInRange("waylockRadius", 24, 1, 64);
+
+        WAYLOCK_REQUIRED_INTERCEPTIONS = builder
+                .comment("Successful charges needed to fill one bottle of Warp Sap.")
+                .defineInRange("waylockRequiredInterceptions", 5, 1, 100);
+
+        WAYLOCK_COOLDOWN = builder
+                .comment("Ticks between charges. Teleports are still intercepted during this delay.")
+                .defineInRange("waylockCooldown", 100, 0, 24000);
 
         MORPHORA_RADIUS = builder
                 .comment("Radius in blocks around the Morphora where mutation occurs")

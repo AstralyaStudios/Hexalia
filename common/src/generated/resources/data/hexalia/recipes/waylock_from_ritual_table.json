@@ -1,0 +1,29 @@
+{
+  "type": "hexalia:natures_ritual",
+  "center": {
+    "item": "hexalia:celestial_bloom"
+  },
+  "energy_cost": 5,
+  "offerings": [
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "hexalia:celestial_crystal"
+    },
+    {
+      "item": "hexalia:tree_resin"
+    },
+    {
+      "item": "hexalia:silk_fiber"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:obsidian"
+    }
+  ],
+  "output": "hexalia:waylock",
+  "ritual_kind": "nature"
+}

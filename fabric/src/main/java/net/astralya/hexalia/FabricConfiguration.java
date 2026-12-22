@@ -106,6 +106,21 @@ public final class FabricConfiguration implements ConfigData {
     public int astrylisBonemealInterval = 240;
 
     @ConfigEntry.Category("plants")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 64)
+    public int waylockRadius = 24;
+
+    @ConfigEntry.Category("plants")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
+    public int waylockRequiredInterceptions = 5;
+
+    @ConfigEntry.Category("plants")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 24000)
+    public int waylockCooldown = 100;
+
+    @ConfigEntry.Category("plants")
     @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
     public int morphoraRadius = 6;
 
@@ -166,6 +181,9 @@ public final class FabricConfiguration implements ConfigData {
     public static IntValue WINDSONG_EFFECT_RADIUS = () -> get().windsongEffectRadius;
     public static IntValue ASTRYLIS_DURATION = () -> get().astrylisDuration;
     public static IntValue ASTRYLIS_BONEMEAL_INTERVAL = () -> get().astrylisBonemealInterval;
+    public static IntValue WAYLOCK_RADIUS = () -> Math.max(1, Math.min(64, get().waylockRadius));
+    public static IntValue WAYLOCK_REQUIRED_INTERCEPTIONS = () -> Math.max(1, Math.min(100, get().waylockRequiredInterceptions));
+    public static IntValue WAYLOCK_COOLDOWN = () -> Math.max(0, Math.min(24000, get().waylockCooldown));
     public static IntValue MORPHORA_RADIUS = () -> get().morphoraRadius;
     public static IntValue GRIMSHADE_DURATION = () -> get().grimshadeDuration;
     public static IntValue GRIMSHADE_EFFECT_RADIUS = () -> get().grimshadeEffectRadius;

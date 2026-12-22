@@ -31,6 +31,9 @@ public final class Configuration {
   public static final IntValue ASTRYLIS_DURATION = integer("ASTRYLIS_DURATION", 1200);
   public static final IntValue ASTRYLIS_BONEMEAL_INTERVAL =
       integer("ASTRYLIS_BONEMEAL_INTERVAL", 240);
+  public static final IntValue WAYLOCK_RADIUS = integer("WAYLOCK_RADIUS", 24);
+  public static final IntValue WAYLOCK_REQUIRED_INTERCEPTIONS = integer("WAYLOCK_REQUIRED_INTERCEPTIONS", 5);
+  public static final IntValue WAYLOCK_COOLDOWN = integer("WAYLOCK_COOLDOWN", 100);
   public static final IntValue MORPHORA_RADIUS = integer("MORPHORA_RADIUS", 6);
   public static final IntValue GRIMSHADE_DURATION = integer("GRIMSHADE_DURATION", 2400);
   public static final IntValue GRIMSHADE_EFFECT_RADIUS = integer("GRIMSHADE_EFFECT_RADIUS", 16);

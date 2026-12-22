@@ -5,6 +5,7 @@ import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.datagen.custom.MortarAndPestleRecipeBuilder;
 import net.astralya.hexalia.forge.datagen.custom.*;
 import net.astralya.hexalia.item.ModItems;
+import net.astralya.hexalia.recipe.ModRecipes;
 import net.astralya.hexalia.util.ModTags;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.data.PackOutput;
@@ -131,6 +132,9 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('S', Items.WITHER_SKELETON_SKULL)
                 .unlockedBy("has_skeleton_skull", inventoryTrigger(ItemPredicate.Builder.item().of(Items.WITHER_SKELETON_SKULL).build()))
                 .save(recipeConsumer);
+
+        SpecialRecipeBuilder.special(ModRecipes.WARPING_IDOL_SERIALIZER.get())
+                .save(recipeConsumer, HexaliaMod.MODID + ":warping_idol");
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SILK_IDOL.get())
                 .pattern(" S ")
@@ -508,6 +512,15 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedByItem("has_hex_focus", ModItems.HEX_FOCUS.get())
                 .energyCost(6)
                 .save(recipeConsumer, ResourceLocation.fromNamespaceAndPath(HexaliaMod.MODID, ModItems.SAGE_PENDANT.getId().getPath() + "_from_ritual_table"));
+
+        RitualTableRecipeBuilder.ritualTable(new ItemStack(ModBlocks.WAYLOCK.get()))
+                .tableInput(ModBlocks.CELESTIAL_BLOOM.get().asItem())
+                .brazier(Items.ENDER_PEARL).brazier(ModItems.CELESTIAL_CRYSTAL.get())
+                .brazier(ModItems.TREE_RESIN.get()).brazier(ModItems.SILK_FIBER.get())
+                .brazier(Items.AMETHYST_SHARD).brazier(Items.OBSIDIAN)
+                .unlockedByItem("has_hex_focus", ModItems.HEX_FOCUS.get())
+                .energyCost(5)
+                .save(recipeConsumer, ResourceLocation.fromNamespaceAndPath(HexaliaMod.MODID, "waylock_from_ritual_table"));
 
         RitualTableRecipeBuilder.ritualTable(new ItemStack(ModBlocks.MORPHORA.get()))
                 .tableInput(Blocks.POPPY.asItem()).brazier(ModItems.DREAM_PASTE.get()).brazier(ModItems.EARTH_NODE.get()).brazier(Items.FERMENTED_SPIDER_EYE).brazier(Items.SLIME_BALL).brazier(ModItems.TREE_RESIN.get())

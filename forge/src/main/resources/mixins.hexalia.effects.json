@@ -10,6 +10,7 @@
     "FoodDataMixin",
     "forge.GreenOmenBlockMixin",
     "LivingEntityMixin",
+    "ThrownEnderpearlMixin",
     "ServerLevelMixin",
     "SugarCanePlanting",
     "WardenVibrationUserMixin"

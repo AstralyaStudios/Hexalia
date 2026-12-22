@@ -50,6 +50,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.BEGONIA.get());
         this.dropSelf(ModBlocks.LAVENDER.get());
         this.dropSelf(ModBlocks.MORPHORA.get());
+        this.dropSelf(ModBlocks.WAYLOCK.get());
         this.dropSelf(ModBlocks.GRIMSHADE.get());
         this.dropSelf(ModBlocks.NAUTILITE.get());
         this.dropSelf(ModBlocks.WINDSONG.get());

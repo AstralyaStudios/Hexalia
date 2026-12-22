@@ -146,6 +146,10 @@ public class ModBlocks {
               new WitchweedBlock(
                   () -> MobEffects.POISON, 6, BlockBehaviour.Properties.copy(Blocks.POPPY)));
 
+  public static final RegistrySupplier<Block> WAYLOCK =
+      registerBlock(
+          "waylock",
+          () -> new WaylockBlock(BlockBehaviour.Properties.copy(Blocks.POPPY).noCollission()));
   public static final RegistrySupplier<Block> MORPHORA =
       registerBlock(
           "morphora",

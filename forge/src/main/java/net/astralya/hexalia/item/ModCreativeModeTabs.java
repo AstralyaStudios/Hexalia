@@ -52,6 +52,7 @@ public class ModCreativeModeTabs {
         output.accept(ModBlocks.WITCHWEED.get());
 
         output.accept(ModBlocks.MORPHORA.get());
+        output.accept(ModBlocks.WAYLOCK.get());
         output.accept(ModBlocks.GRIMSHADE.get());
         output.accept(ModItems.NAUTILITE.get());
         output.accept(ModBlocks.WINDSONG.get());
@@ -139,6 +140,8 @@ public class ModCreativeModeTabs {
         output.accept(ModItems.LADLE.get());
 
         output.accept(ModItems.SILK_IDOL.get());
+        output.accept(ModItems.WARPING_IDOL.get());
+        output.accept(ModItems.BOTTLE_OF_WARP_SAP.get());
         output.accept(ModItems.RAINFALL_IDOL.get());
         output.accept(ModItems.CLARITY_IDOL.get());
         output.accept(ModItems.TEMPEST_IDOL.get());

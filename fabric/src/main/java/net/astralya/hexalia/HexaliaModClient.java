@@ -111,6 +111,7 @@ public class HexaliaModClient implements ClientModInitializer {
                 ModBlocks.POTTED_MORPHORA.get(),
                 ModBlocks.RITUAL_BRAZIER.get(),
                 ModBlocks.MORPHORA.get(),
+                ModBlocks.WAYLOCK.get(),
                 ModBlocks.LAVENDER.get(),
                 ModBlocks.POTTED_LAVENDER.get(),
                 ModBlocks.NAUTILITE.get(),

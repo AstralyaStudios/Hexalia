@@ -1,5 +1,9 @@
 package net.astralya.hexalia.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.astralya.hexalia.gameplay.enchantedplant.WaylockField;
+import net.minecraft.world.phys.Vec3;
 import net.astralya.hexalia.effect.ModMobEffects;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -19,6 +23,15 @@ public class LivingEntityMixin {
 
     @Unique
     private final LivingEntity hexalia$livingEntity = (LivingEntity) (Object) this;
+
+    @WrapMethod(method = "randomTeleport")
+    private boolean hexalia$redirectRandomTeleport(
+            double x, double y, double z, boolean particles, Operation<Boolean> original) {
+        return WaylockField.randomTeleport(
+                hexalia$livingEntity,
+                new Vec3(x, y, z),
+                target -> original.call(target.x, target.y, target.z, particles));
+    }
 
     @Inject(
             at = @At("HEAD"),

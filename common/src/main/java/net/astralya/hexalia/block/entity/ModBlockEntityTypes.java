@@ -86,6 +86,12 @@ public class ModBlockEntityTypes {
           () ->
               BlockEntityType.Builder.of(NautiliteBlockEntity::new, ModBlocks.NAUTILITE.get())
                   .build(null));
+  public static final RegistrySupplier<BlockEntityType<WaylockBlockEntity>> WAYLOCK =
+      BLOCK_ENTITY_TYPE.register(
+          "waylock",
+          () ->
+              BlockEntityType.Builder.of(WaylockBlockEntity::new, ModBlocks.WAYLOCK.get())
+                  .build(null));
   public static final RegistrySupplier<BlockEntityType<AstrylisBlockEntity>> ASTRYLIS =
       BLOCK_ENTITY_TYPE.register(
           "astrylis",

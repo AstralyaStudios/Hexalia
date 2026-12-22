@@ -5,6 +5,7 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.astralya.hexalia.HexaliaMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 
 public class ModRecipes {
 
@@ -30,6 +31,10 @@ public class ModRecipes {
       MORTAR_AND_PESTLE_SERIALIZER =
           SERIALIZERS.register(
               "mortar_and_pestle", () -> MortarAndPestleRecipe.Serializer.INSTANCE);
+
+  public static final RegistrySupplier<RecipeSerializer<WarpingIdolRecipe>> WARPING_IDOL_SERIALIZER =
+      SERIALIZERS.register(
+          "warping_idol", () -> new SimpleCraftingRecipeSerializer<>(WarpingIdolRecipe::new));
 
   public static void register() {
     SERIALIZERS.register();

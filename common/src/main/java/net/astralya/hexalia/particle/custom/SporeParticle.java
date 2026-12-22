@@ -30,6 +30,9 @@ public class SporeParticle extends TextureSheetParticle {
       float green,
       float blue) {
     super(level, x, y, z, velocityX, velocityY, velocityZ);
+    this.xd = velocityX;
+    this.yd = velocityY;
+    this.zd = velocityZ;
     this.sprites = spriteSet;
     this.baseX = x;
     this.baseY = y;
@@ -70,9 +73,9 @@ public class SporeParticle extends TextureSheetParticle {
             ? lifeT / 0.15F
             : lifeT > 0.75F ? Mth.clamp((1.0F - lifeT) / 0.25F, 0.0F, 1.0F) : 1.0F;
 
-    this.x = this.baseX + Math.sin((this.age * 0.06D) + this.swayOffset) * 0.03D;
-    this.y = this.baseY + Math.sin((this.age * 0.04D) + this.verticalOffset) * 0.01D;
-    this.z = this.baseZ + Math.cos((this.age * 0.06D) + this.swayOffset) * 0.03D;
+    this.x = this.baseX + this.age * this.xd + Math.sin((this.age * 0.06D) + this.swayOffset) * 0.03D;
+    this.y = this.baseY + this.age * this.yd + Math.sin((this.age * 0.04D) + this.verticalOffset) * 0.01D;
+    this.z = this.baseZ + this.age * this.zd + Math.cos((this.age * 0.06D) + this.swayOffset) * 0.03D;
   }
 
   public static class Factory implements ParticleProvider<ColoredSporeParticleOptions> {
