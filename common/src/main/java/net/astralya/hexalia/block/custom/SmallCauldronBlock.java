@@ -134,7 +134,7 @@ public class SmallCauldronBlock extends BaseEntityBlock {
     if (result != null) {
       return result;
     }
-    result = tryRusticBottle(stack, level, player, hand, cauldron);
+    result = tryCollectMixture(stack, level, player, cauldron);
     if (result != null) {
       return result;
     }
@@ -242,21 +242,20 @@ public class SmallCauldronBlock extends BaseEntityBlock {
     return true;
   }
 
-  private @Nullable ItemInteractionResult tryRusticBottle(
+  private @Nullable ItemInteractionResult tryCollectMixture(
       ItemStack stack,
       Level level,
       Player player,
-      InteractionHand hand,
       SmallCauldronBlockEntity cauldron) {
-    if (!cauldron.isRusticBottle(stack)) {
-      return null;
+    if (!cauldron.canScoopMixture(stack, player.getAbilities().instabuild)) {
+      return cauldron.isRusticBottle(stack)
+          ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+          : null;
     }
     if (level.isClientSide()) {
-      return cauldron.canScoopMixtureWithRusticBottle()
-          ? ItemInteractionResult.SUCCESS
-          : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+      return ItemInteractionResult.SUCCESS;
     }
-    return cauldron.tryScoopBottlePublic(player, hand, stack)
+    return cauldron.tryScoopBottle(player, stack)
         ? ItemInteractionResult.CONSUME
         : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
   }

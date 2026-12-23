@@ -113,7 +113,7 @@ public final class SmallCauldronRecipe implements Recipe<RecipeInput> {
   }
 
   public static final class Serializer implements RecipeSerializer<SmallCauldronRecipe> {
-    private static final Codec<ItemStack> RESULT_CODEC =
+    private static final Codec<ItemStack> LEGACY_RESULT_CODEC =
         RecordCodecBuilder.create(
             instance ->
                 instance
@@ -141,7 +141,9 @@ public final class SmallCauldronRecipe implements Recipe<RecipeInput> {
                                 },
                                 list -> list)
                             .forGetter(SmallCauldronRecipe::getIngredients),
-                        RESULT_CODEC.fieldOf("result").forGetter(recipe -> recipe.output),
+                        Codec.withAlternative(ItemStack.CODEC, LEGACY_RESULT_CODEC)
+                            .fieldOf("result")
+                            .forGetter(recipe -> recipe.output),
                         Codec.FLOAT
                             .optionalFieldOf("experience", 0.0F)
                             .forGetter(SmallCauldronRecipe::getExperience),

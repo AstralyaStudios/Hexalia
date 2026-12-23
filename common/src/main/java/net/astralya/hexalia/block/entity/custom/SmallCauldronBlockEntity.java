@@ -271,16 +271,16 @@ public class SmallCauldronBlockEntity extends BlockEntity
     return inserted;
   }
 
-  public boolean canScoopMixtureWithRusticBottle() {
-    return contents.canScoopMixtureWithRusticBottle();
+  public boolean canScoopMixture(ItemStack held, boolean creative) {
+    return contents.canScoopMixture(held, creative);
   }
 
-  public boolean tryScoopBottlePublic(Player player, InteractionHand hand, ItemStack held) {
+  public boolean tryScoopBottle(Player player, ItemStack held) {
     if (!(level instanceof ServerLevel server)) {
       return false;
     }
     boolean scooped =
-        contents.tryScoopBottle(server, centerX(), topY(), centerZ(), player, hand, held);
+        contents.tryScoopBottle(server, centerX(), topY(), centerZ(), player, held);
     syncIfNeeded();
     return scooped;
   }

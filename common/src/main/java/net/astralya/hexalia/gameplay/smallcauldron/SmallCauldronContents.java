@@ -233,8 +233,14 @@ public final class SmallCauldronContents {
     STARTED_COOKING
   }
 
-  public boolean canScoopMixtureWithRusticBottle() {
-    return kind == ContentsKind.MIXTURE && servings > 0 && !mixtureResult.isEmpty();
+  public boolean canScoopMixture(ItemStack held, boolean creative) {
+    if (kind != ContentsKind.MIXTURE || servings <= 0 || mixtureResult.isEmpty()) {
+      return false;
+    }
+    if (mixtureResult.is(Items.POTION)) {
+      return held.is(Items.GLASS_BOTTLE) && (creative || held.getCount() >= mixtureResult.getCount());
+    }
+    return isRusticBottle(held);
   }
 
   public boolean tryScoopBottle(
@@ -243,16 +249,16 @@ public final class SmallCauldronContents {
       double y,
       double z,
       Player player,
-      InteractionHand hand,
       ItemStack held) {
-    if (!canScoopMixtureWithRusticBottle() || !isRusticBottle(held)) {
+    if (!canScoopMixture(held, player.getAbilities().instabuild)) {
       return false;
     }
     ItemStack resultBottle = mixtureResult.copy();
     if (!player.getAbilities().instabuild) {
-      held.shrink(1);
+      held.shrink(resultBottle.is(Items.POTION) ? resultBottle.getCount() : 1);
     }
-    if (!player.getInventory().add(resultBottle)) {
+    player.getInventory().add(resultBottle);
+    if (!resultBottle.isEmpty()) {
       level.addFreshEntity(new ItemEntity(level, x, y, z, resultBottle));
     }
     servings--;
