@@ -62,6 +62,7 @@ public final class ModTags {
   }
 
   public static final class Blocks {
+    public static final TagKey<Block> PHASE_IMMUNE = create("phase_immune");
     public static final TagKey<Block> HERBS = create("herbs");
     public static final TagKey<Block> GRAVEBLOOM_PLANTS = create("gravebloom_plants");
     public static final TagKey<Block> SALT_BLOCKS =

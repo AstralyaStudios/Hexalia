@@ -152,12 +152,7 @@ public final class WaylockField {
     return stationary;
   }
 
-  private static boolean safe(ServerLevel level, Entity entity, AABB box) {
-    if (box.minY <= level.getMinBuildHeight()
-        || box.maxY > level.getMaxBuildHeight()
-        || !level.getWorldBorder().isWithinBounds(box.minX, box.minZ)
-        || !level.getWorldBorder().isWithinBounds(box.maxX, box.maxZ)) return false;
-
+  public static boolean collisionChunksLoaded(ServerLevel level, AABB box) {
     // Include the margin inspected by vanilla's collision iterator without requesting any chunks.
     for (int x = SectionPos.blockToSectionCoord(box.minX - 1);
         x <= SectionPos.blockToSectionCoord(box.maxX + 1);
@@ -168,6 +163,16 @@ public final class WaylockField {
         if (level.getChunkSource().getChunkNow(x, z) == null) return false;
       }
     }
+    return true;
+  }
+
+  private static boolean safe(ServerLevel level, Entity entity, AABB box) {
+    if (box.minY <= level.getMinBuildHeight()
+        || box.maxY > level.getMaxBuildHeight()
+        || !level.getWorldBorder().isWithinBounds(box.minX, box.minZ)
+        || !level.getWorldBorder().isWithinBounds(box.maxX, box.maxZ)) return false;
+
+    if (!collisionChunksLoaded(level, box)) return false;
     if (!level.noCollision(entity, box)
         || !level
             .getEntities(entity, box, other -> other.isAlive() && !other.isSpectator())

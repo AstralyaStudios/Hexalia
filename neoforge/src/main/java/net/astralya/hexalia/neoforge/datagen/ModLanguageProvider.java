@@ -325,6 +325,7 @@ public final class ModLanguageProvider extends LanguageProvider {
     add(ModItems.BREW_OF_GRAVEBLOOM.get(), "Brew of Gravebloom");
     add(ModItems.BREW_OF_ARACHNID_GRACE.get(), "Brew of Arachnid Grace");
     add(ModItems.BREW_OF_HOMESTEAD.get(), "Brew of Homestead");
+    add(ModItems.BREW_OF_FADING_VEIL.get(), "Brew of Fading Veil");
     add(ModItems.BREW_OF_HOLLOW_SILENCE.get(), "Brew of Hollow Silence");
 
     add(ModItems.BRAMBLEGUARD_SALVE.get(), "Brambleguard Salve");
@@ -370,6 +371,7 @@ public final class ModLanguageProvider extends LanguageProvider {
     add("tooltip.hexalia.daybloom", "Daybloom (4:00)");
     add("tooltip.hexalia.gravebloom", "Gravebloom (1:30)");
     add("tooltip.hexalia.arachnid_grace", "Arachnid Grace (4:00)");
+    add("tooltip.hexalia.fading_veil", "Fading Veil (0:20)");
     add("tooltip.hexalia.hollow_silence", "Hollow Silence (4:00)");
 
     add("tooltip.hexalia.menders_salve", "Regeneration (1:30)");
@@ -762,6 +764,7 @@ public final class ModLanguageProvider extends LanguageProvider {
             ModMobEffects.BRAMBLEGUARD.get().getDescriptionId() + ".description",
             "Grants increased magical and physical resistance per level. Removes and prevents Bleeding while active.");
 
+    add(ModMobEffects.FADING_VEIL.get(), "Fading Veil");
     add(ModMobEffects.HOLLOW_SILENCE.get(), "Hollow Silence");
     add(
             ModMobEffects.HOLLOW_SILENCE.get().getDescriptionId() + ".description",

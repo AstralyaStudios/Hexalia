@@ -1,0 +1,18 @@
+{
+  "type": "hexalia:small_cauldron",
+  "duration": 600,
+  "ingredients": [
+    {
+      "item": "hexalia:bottle_of_warp_sap"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "item": "hexalia:ghost_fern"
+    }
+  ],
+  "result": {
+    "id": "hexalia:brew_of_fading_veil"
+  }
+}

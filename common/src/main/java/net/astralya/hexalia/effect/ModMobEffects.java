@@ -108,6 +108,9 @@ public final class ModMobEffects {
       MOB_EFFECTS.register(
           "bleeding", () -> new BleedingEffect(MobEffectCategory.HARMFUL, 0x8B0000));
 
+  public static final RegistrySupplier<MobEffect> FADING_VEIL =
+      MOB_EFFECTS.register("fading_veil", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x88769E) {});
+
   private ModMobEffects() {}
 
   private static ResourceLocation id(String path) {

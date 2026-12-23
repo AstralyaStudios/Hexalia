@@ -476,6 +476,17 @@ public final class ModItems {
       ITEMS.register(
           "brew_of_homestead", () -> new HomesteadBrewItem(defaultProperties().stacksTo(4)));
 
+  public static final RegistrySupplier<Item> BREW_OF_FADING_VEIL =
+      ITEMS.register(
+          "brew_of_fading_veil",
+          () ->
+              new BrewItem(
+                  defaultProperties().stacksTo(4),
+                  () -> ModMobEffects.FADING_VEIL,
+                  400,
+                  0,
+                  blueTooltip("tooltip.hexalia.fading_veil")));
+
   public static final RegistrySupplier<Item> BREW_OF_HOLLOW_SILENCE =
       ITEMS.register(
           "brew_of_hollow_silence",

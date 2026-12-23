@@ -1002,6 +1002,14 @@ public final class ModRecipeProvider extends RecipeProvider implements IConditio
             Ingredient.of(ModItems.GHOST_POWDER.get()),
             Ingredient.of(ModItems.TREE_RESIN.get()),
             Ingredient.of(Items.STRING));
+    SmallCauldronRecipeBuilder.brew(RecipeCategory.BREWING,
+            Ingredient.of(ModItems.BOTTLE_OF_WARP_SAP.get()), ModItems.BREW_OF_FADING_VEIL.get())
+        .requiresIngredient(Ingredient.of(Items.PHANTOM_MEMBRANE))
+        .requiresIngredient(Ingredient.of(ModItems.GHOST_FERN.get()))
+        .brewTime(600)
+        .unlockedBy("has_rustic_bottle",
+            inventoryTrigger(ItemPredicate.Builder.item().of(ModItems.RUSTIC_BOTTLE.get()).build()))
+        .save(recipeOutput, id("brew_of_fading_veil_from_small_cauldron"));
     smallCauldronBrew(
             recipeOutput,
             "brew_of_hollow_silence_from_small_cauldron",

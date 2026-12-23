@@ -75,6 +75,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
     basicItem(ModItems.BREW_OF_GRAVEBLOOM.get());
     basicItem(ModItems.BREW_OF_ARACHNID_GRACE.get());
     basicItem(ModItems.BREW_OF_HOMESTEAD.get());
+    basicItem(ModItems.BREW_OF_FADING_VEIL.get());
     basicItem(ModItems.BREW_OF_HOLLOW_SILENCE.get());
     basicItem(ModItems.BRAMBLEGUARD_SALVE.get());
     basicItem(ModItems.MENDERS_SALVE.get());
