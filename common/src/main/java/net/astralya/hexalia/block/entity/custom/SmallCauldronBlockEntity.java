@@ -229,18 +229,18 @@ public class SmallCauldronBlockEntity extends SyncBlockEntity {
     return ok;
   }
 
-  public boolean canScoopMixtureWithRusticBottle() {
-    return this.contents.canScoopMixtureWithRusticBottle();
+  public boolean canScoopMixture(ItemStack held, boolean creative) {
+    return this.contents.canScoopMixture(held, creative);
   }
 
-  public boolean tryScoopBottlePublic(Player player, InteractionHand hand, ItemStack held) {
+  public boolean tryScoopBottle(Player player, ItemStack held) {
     if (!(this.level instanceof ServerLevel serverLevel)) {
       return false;
     }
 
     boolean ok =
         this.contents.tryScoopBottle(
-            serverLevel, this.centerX(), this.topY(), this.centerZ(), player, hand, held);
+            serverLevel, this.centerX(), this.topY(), this.centerZ(), player, held);
     this.syncIfNeeded();
     return ok;
   }

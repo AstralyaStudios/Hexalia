@@ -2,9 +2,13 @@ package net.astralya.hexalia.recipe;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonSyntaxException;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.astralya.hexalia.item.ModItems;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.TagParser;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
@@ -145,7 +149,18 @@ public class SmallCauldronRecipe implements Recipe<SimpleContainer> {
         ingredients.add(Ingredient.fromJson(ingredientArray.get(i)));
       }
 
-      ItemStack output = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
+      JsonObject result = GsonHelper.getAsJsonObject(json, "result");
+      ItemStack output = ShapedRecipe.itemStackFromJson(result);
+      if (result.has("nbt")) {
+        String nbt = result.get("nbt").isJsonObject()
+            ? result.getAsJsonObject("nbt").toString()
+            : GsonHelper.getAsString(result, "nbt");
+        try {
+          output.setTag(TagParser.parseTag(nbt));
+        } catch (CommandSyntaxException e) {
+          throw new JsonSyntaxException("Invalid Small Cauldron result NBT", e);
+        }
+      }
       float experience = GsonHelper.getAsFloat(json, "experience", 0.0F);
       int duration = GsonHelper.getAsInt(json, "duration", 200);
 
@@ -161,7 +176,7 @@ public class SmallCauldronRecipe implements Recipe<SimpleContainer> {
         ingredients.set(i, Ingredient.fromNetwork(buffer));
       }
 
-      ItemStack output = buffer.readItem();
+      ItemStack output = ItemStack.of(buffer.readNbt());
       float experience = buffer.readFloat();
       int duration = buffer.readInt();
 
@@ -176,7 +191,7 @@ public class SmallCauldronRecipe implements Recipe<SimpleContainer> {
         ingredient.toNetwork(buffer);
       }
 
-      buffer.writeItem(recipe.output);
+      buffer.writeNbt(recipe.output.save(new CompoundTag()));
       buffer.writeFloat(recipe.experience);
       buffer.writeInt(recipe.duration);
     }
