@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "refmap": "hexalia-common-common-refmap.json",
+  "package": "net.astralya.hexalia.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["VeilAppearanceMixin", "VeilEntityMixin", "VeilMaterializationMixin", "VeilMovementValidationMixin"],
+  "client": ["VeilLocalPlayerMixin", "VeilMistMixin", "VeilPlayerRenderMixin"],
+  "injectors": {"defaultRequire": 1}
+}

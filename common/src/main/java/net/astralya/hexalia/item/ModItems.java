@@ -456,6 +456,18 @@ public class ModItems {
   public static final RegistrySupplier<Item> BREW_OF_HOMESTEAD =
       ITEMS.register(
           "brew_of_homestead", () -> new HomesteadBrewItem(new Item.Properties().stacksTo(4)));
+  public static final RegistrySupplier<Item> BREW_OF_FADING_VEIL =
+      ITEMS.register(
+          "brew_of_fading_veil",
+          () ->
+              new BrewItem(
+                  new Item.Properties().stacksTo(4),
+                  ModMobEffects.FADING_VEIL,
+                  400,
+                  0,
+                  Component.translatable("tooltip.hexalia.fading_veil")
+                      .withStyle(ChatFormatting.BLUE)));
+
   public static final RegistrySupplier<Item> BREW_OF_HOLLOW_SILENCE =
       ITEMS.register(
           "brew_of_hollow_silence",

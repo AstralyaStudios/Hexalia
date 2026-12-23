@@ -96,6 +96,7 @@ public class ModCreativeModeTabs {
         entries.accept(ModItems.BREW_OF_DAYBLOOM.get());
         entries.accept(ModItems.BREW_OF_GRAVEBLOOM.get());
         entries.accept(ModItems.BREW_OF_ARACHNID_GRACE.get());
+        entries.accept(ModItems.BREW_OF_FADING_VEIL.get());
         entries.accept(ModItems.BREW_OF_HOLLOW_SILENCE.get());
         entries.accept(ModItems.BRAMBLEGUARD_SALVE.get());
         entries.accept(ModItems.MENDERS_SALVE.get());

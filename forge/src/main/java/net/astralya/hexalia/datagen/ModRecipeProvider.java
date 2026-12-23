@@ -485,6 +485,15 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         ModItems.BREW_OF_ARACHNID_GRACE.getId().getPath() + "_from_small_cauldron"));
 
         SmallCauldronRecipeBuilder.cauldron(
+                        Ingredient.of(ModItems.BOTTLE_OF_WARP_SAP.get()),
+                        Ingredient.of(Items.PHANTOM_MEMBRANE),
+                        Ingredient.of(ModBlocks.GHOST_FERN.get()),
+                        new ItemStack(ModItems.BREW_OF_FADING_VEIL.get())
+                ).brewTime(600).unlockedByItem("has_rustic_bottle", ModItems.RUSTIC_BOTTLE.get())
+                .save(recipeConsumer, ResourceLocation.fromNamespaceAndPath("hexalia",
+                        ModItems.BREW_OF_FADING_VEIL.getId().getPath() + "_from_small_cauldron"));
+
+        SmallCauldronRecipeBuilder.cauldron(
                         Ingredient.of(Items.FEATHER),
                         Ingredient.of(ModItems.GHOST_POWDER.get()),
                         Ingredient.of(ModItems.CHILLBERRIES.get()),

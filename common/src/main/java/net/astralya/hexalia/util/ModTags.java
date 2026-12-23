@@ -59,6 +59,7 @@ public class ModTags {
   }
 
   public static class Blocks {
+    public static final TagKey<Block> PHASE_IMMUNE = createBlockTag("phase_immune");
 
     public static final TagKey<Block> CROPS =
         TagKey.create(Registries.BLOCK, new ResourceLocation("c", "crops"));

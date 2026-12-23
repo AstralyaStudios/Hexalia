@@ -23,6 +23,7 @@ configurations {
 
 loom {
     forge {
+        mixinConfig "hexalia-common.mixins.json"
         mixinConfig "mixins.hexalia.effects.json"
         mixinConfig "mixins.hexalia.armor.json"
     }
