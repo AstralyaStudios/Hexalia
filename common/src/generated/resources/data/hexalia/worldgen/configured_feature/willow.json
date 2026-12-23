@@ -4,9 +4,9 @@
     "decorators": [
       {
         "type": "hexalia:willow",
-        "strand_chance": 0.65,
+        "mushroom_chance": 0.15,
         "patch_chance": 0.32,
-        "mushroom_chance": 0.15
+        "strand_chance": 0.65
       }
     ],
     "dirt_provider": {
