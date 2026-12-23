@@ -9,6 +9,7 @@ import net.astralya.hexalia.particle.ModParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -34,6 +35,20 @@ final class GatewayTravel {
     contact.lastTouch = player.tickCount;
     if (previous >= player.tickCount - 1 || player.tickCount < contact.cooldownUntil) return;
 
+    // Movement packet validation finishes after entityInside and can undo an inline teleport.
+    BlockPos sourcePos = lower.immutable();
+    level.getServer().tell(new TickTask(level.getServer().getTickCount(), () -> {
+      if (player.isRemoved() || player.serverLevel() != level) return;
+      BlockState state = level.getBlockState(sourcePos);
+      if (state.is(ModBlocks.VEILROOT_GATEWAY.get()) && !state.getValue(VeilrootGatewayBlock.UPPER)
+          && state.getShape(level, sourcePos).bounds().move(sourcePos).expandTowards(0, 1, 0)
+              .intersects(player.getBoundingBox())) {
+        travel(player, level, sourcePos, contact);
+      }
+    }));
+  }
+
+  private static void travel(ServerPlayer player, ServerLevel level, BlockPos lower, Contact contact) {
     if (!(level.getBlockEntity(lower) instanceof GatewayOwner source) || !source.hasOwner()) return;
     UUID owner = source.owner();
     int affinity = source.getBlockState().getValue(VeilrootGatewayBlock.AFFINITY);
