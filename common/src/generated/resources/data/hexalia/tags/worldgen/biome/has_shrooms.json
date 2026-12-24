@@ -6,6 +6,14 @@
     {
       "id": "#c:is_mushroom",
       "required": false
+    },
+    {
+      "id": "#c:mushroom",
+      "required": false
+    },
+    {
+      "id": "#forge:is_mushroom",
+      "required": false
     }
   ]
 }
