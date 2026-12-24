@@ -1,6 +1,5 @@
 package net.astralya.hexalia.compat.rei;
 
-import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
@@ -62,10 +61,6 @@ public class HexaliaREIClientPlugin implements REIClientPlugin {
 
   @Override
   public void registerScreens(ScreenRegistry registry) {}
-
-  public static Rectangle centeredIntoRecipeBase(Point origin, int width, int height) {
-    return centeredInto(new Rectangle(origin.x, origin.y, 150, 66), width, height);
-  }
 
   public static Rectangle centeredInto(Rectangle origin, int width, int height) {
     return new Rectangle(

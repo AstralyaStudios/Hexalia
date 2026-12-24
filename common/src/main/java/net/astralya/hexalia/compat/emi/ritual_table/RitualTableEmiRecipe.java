@@ -1,5 +1,6 @@
 package net.astralya.hexalia.compat.emi.ritual_table;
 
+import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -8,6 +9,7 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.ArrayList;
 import java.util.List;
 import net.astralya.hexalia.compat.NaturesRitualViewer;
+import net.astralya.hexalia.compat.RitualViewerLayout;
 import net.astralya.hexalia.recipe.RitualTableRecipe;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -50,36 +52,26 @@ public final class RitualTableEmiRecipe implements EmiRecipe {
 
   @Override
   public int getDisplayWidth() {
-    return NaturesRitualViewer.WIDTH;
+    return RitualViewerLayout.WIDTH;
   }
 
   @Override
   public int getDisplayHeight() {
-    return NaturesRitualViewer.ENERGY_Y + NaturesRitualViewer.ENERGY_HEIGHT;
+    return RitualViewerLayout.HEIGHT;
   }
 
   @Override
   public void addWidgets(WidgetHolder widgets) {
-    widgets.addTexture(
-        NaturesRitualViewer.TEXTURE,
-        0,
-        0,
-        NaturesRitualViewer.WIDTH,
-        NaturesRitualViewer.HEIGHT,
-        0,
-        0);
-
-    for (int i = 0; i < Math.min(this.inputs.size(), NaturesRitualViewer.INPUT_X.length); i++) {
-      widgets
-          .addSlot(
-              this.inputs.get(i), NaturesRitualViewer.INPUT_X[i], NaturesRitualViewer.INPUT_Y[i])
-          .drawBack(false);
+    widgets.addTexture(EmiTexture.EMPTY_ARROW, RitualViewerLayout.ARROW_X, RitualViewerLayout.ARROW_Y);
+    for (int i = 0; i < inputs.size(); i++) {
+      widgets.addSlot(inputs.get(i), RitualViewerLayout.INPUT_X[i] - 1,
+          RitualViewerLayout.INPUT_Y[i] - 1);
     }
     if (recipe.requiresSoul()) {
       widgets.addTexture(
           NaturesRitualViewer.SOUL_ICON,
-          NaturesRitualViewer.SOUL_X,
-          NaturesRitualViewer.SOUL_Y,
+          RitualViewerLayout.SOUL_X,
+          RitualViewerLayout.SOUL_Y,
           NaturesRitualViewer.SOUL_SIZE,
           NaturesRitualViewer.SOUL_SIZE,
           0,
@@ -90,22 +82,21 @@ public final class RitualTableEmiRecipe implements EmiRecipe {
           NaturesRitualViewer.SOUL_SIZE);
       widgets.addTooltipText(
           List.of(Component.translatable(NaturesRitualViewer.SOUL_TOOLTIP)),
-          NaturesRitualViewer.SOUL_X,
-          NaturesRitualViewer.SOUL_Y,
+          RitualViewerLayout.SOUL_X,
+          RitualViewerLayout.SOUL_Y,
           NaturesRitualViewer.SOUL_SIZE,
           NaturesRitualViewer.SOUL_SIZE);
     }
 
     widgets.addSlot(EmiIngredient.of(NaturesRitualViewer.energyIcons(recipe).stream()
-            .map(EmiStack::of).toList()), 4, NaturesRitualViewer.ENERGY_Y + 2).drawBack(false);
-    widgets.addText(NaturesRitualViewer.energyFirstLine(recipe), 24, 86, 0xA9A29C, false);
-    widgets.addText(NaturesRitualViewer.energySecondLine(recipe), 24, 97, 0xA9A29C, false);
+            .map(EmiStack::of).toList()), RitualViewerLayout.ENERGY_ICON_X - 1, RitualViewerLayout.ENERGY_Y - 1).drawBack(false);
+    widgets.addText(NaturesRitualViewer.energyFirstLine(recipe), RitualViewerLayout.ENERGY_TEXT_X, RitualViewerLayout.ENERGY_LINE_ONE_Y, 0x404040, false);
+    widgets.addText(NaturesRitualViewer.energySecondLine(recipe), RitualViewerLayout.ENERGY_TEXT_X, RitualViewerLayout.ENERGY_LINE_TWO_Y, 0x404040, false);
     widgets.addTooltipText(NaturesRitualViewer.energyTooltip(recipe),
-        4, NaturesRitualViewer.ENERGY_Y, 110, 28);
+        4, RitualViewerLayout.ENERGY_Y, RitualViewerLayout.WIDTH - 8, RitualViewerLayout.HEIGHT - RitualViewerLayout.ENERGY_Y);
 
     widgets
-        .addSlot(this.outputs.get(0), NaturesRitualViewer.OUTPUT_X, NaturesRitualViewer.OUTPUT_Y)
-        .drawBack(false)
+        .addSlot(this.outputs.get(0), RitualViewerLayout.OUTPUT_X - 1, RitualViewerLayout.OUTPUT_Y - 1)
         .recipeContext(this);
   }
 
@@ -113,7 +104,7 @@ public final class RitualTableEmiRecipe implements EmiRecipe {
     List<EmiIngredient> list = new ArrayList<>();
 
     for (int i = 0;
-        i < Math.min(recipe.getIngredients().size(), NaturesRitualViewer.INPUT_X.length);
+        i < Math.min(recipe.getIngredients().size(), RitualViewerLayout.INPUT_X.length);
         i++) {
       list.add(EmiIngredient.of(recipe.getIngredients().get(i)));
     }

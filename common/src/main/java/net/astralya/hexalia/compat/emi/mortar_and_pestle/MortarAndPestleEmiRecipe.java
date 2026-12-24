@@ -1,5 +1,6 @@
 package net.astralya.hexalia.compat.emi.mortar_and_pestle;
 
+import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -7,15 +8,12 @@ import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.ArrayList;
 import java.util.List;
-import net.astralya.hexalia.HexaliaMod;
 import net.astralya.hexalia.recipe.MortarAndPestleRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public final class MortarAndPestleEmiRecipe implements EmiRecipe {
 
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/mortar_gui.png");
 
   private final MortarAndPestleRecipe recipe;
   private final List<EmiIngredient> inputs;
@@ -49,31 +47,21 @@ public final class MortarAndPestleEmiRecipe implements EmiRecipe {
 
   @Override
   public int getDisplayWidth() {
-    return 118;
+    return 112;
   }
 
   @Override
   public int getDisplayHeight() {
-    return 80;
+    return 24;
   }
 
   @Override
   public void addWidgets(WidgetHolder widgets) {
-    widgets.addTexture(TEXTURE, 0, 0, 118, 80, 0, 0);
-
-    if (!this.inputs.isEmpty()) {
-      widgets.addSlot(this.inputs.get(0), 27, 30).drawBack(false);
+    for (int i = 0; i < Math.min(inputs.size(), 3); i++) {
+      widgets.addSlot(inputs.get(i), 3 + i * 19 - 1, 5 - 1);
     }
-
-    if (this.inputs.size() > 1) {
-      widgets.addSlot(this.inputs.get(1), 3, 30).drawBack(false);
-    }
-
-    if (this.inputs.size() > 2) {
-      widgets.addSlot(this.inputs.get(2), 51, 30).drawBack(false);
-    }
-
-    widgets.addSlot(this.outputs.get(0), 88, 30).drawBack(false).recipeContext(this);
+    widgets.addTexture(EmiTexture.EMPTY_ARROW, 61, 4);
+    widgets.addSlot(outputs.get(0), 90, 4).recipeContext(this);
   }
 
   private static List<EmiIngredient> getInputs(MortarAndPestleRecipe recipe) {

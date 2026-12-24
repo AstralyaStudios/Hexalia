@@ -1,20 +1,19 @@
 package net.astralya.hexalia.compat.emi.mutation;
 
+import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.List;
-import net.astralya.hexalia.HexaliaMod;
+import net.astralya.hexalia.item.ModItems;
 import net.astralya.hexalia.recipe.MutationRecipe;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public final class MutationEmiRecipe implements EmiRecipe {
 
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/mutation_gui.png");
 
   private final MutationRecipe recipe;
   private final List<EmiIngredient> inputs;
@@ -48,24 +47,21 @@ public final class MutationEmiRecipe implements EmiRecipe {
 
   @Override
   public int getDisplayWidth() {
-    return 118;
-  }
-
-  @Override
-  public int getDisplayHeight() {
     return 80;
   }
 
   @Override
+  public int getDisplayHeight() {
+    return 48;
+  }
+
+  @Override
   public void addWidgets(WidgetHolder widgets) {
-    widgets.addTexture(TEXTURE, 0, 0, 118, 80, 0, 0);
-    widgets.addTexture(TEXTURE, 28, 7, 16, 16, 0, 0);
-
-    widgets.addSlot(this.inputs.get(0), 47, 31).drawBack(false);
-
-    widgets.addSlot(this.outputs.get(0), 88, 30).drawBack(false).recipeContext(this);
-
+    widgets.addSlot(inputs.get(0), 2, 4);
+    widgets.addTexture(EmiTexture.EMPTY_ARROW, 28, 4);
+    widgets.addSlot(outputs.get(0), 57, 4).recipeContext(this);
+    widgets.addSlot(EmiStack.of(ModItems.MUTAVIS.get()), 2, 26);
     widgets.addTooltipText(
-        List.of(Component.translatable("tooltip.hexalia.mutation")), 4, 55, 16, 16);
+        List.of(Component.translatable("tooltip.hexalia.mutation")), 2, 26, 18, 18);
   }
 }

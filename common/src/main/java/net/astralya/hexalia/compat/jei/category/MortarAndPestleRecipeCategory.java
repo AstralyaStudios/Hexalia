@@ -26,20 +26,18 @@ public class MortarAndPestleRecipeCategory implements IRecipeCategory<MortarAndP
 
   public static final ResourceLocation UID =
       new ResourceLocation(HexaliaMod.MODID, "mortar_and_pestle");
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/mortar_gui.png");
 
   public static final RecipeType<MortarAndPestleRecipe> MORTAR_AND_PESTLE_RECIPE_TYPE =
       new RecipeType<>(UID, MortarAndPestleRecipe.class);
 
-  private static final int WIDTH = 118;
-  private static final int HEIGHT = 80;
+  private static final int WIDTH = 112;
+  private static final int HEIGHT = 24;
 
-  private final IDrawable background;
+  private final IGuiHelper graphics;
   private final IDrawable icon;
 
   public MortarAndPestleRecipeCategory(IGuiHelper helper) {
-    this.background = helper.createDrawable(TEXTURE, 0, 0, WIDTH, HEIGHT);
+    this.graphics = helper;
     this.icon =
         helper.createDrawableIngredient(
             VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.MORTAR_AND_PESTLE.get()));
@@ -77,28 +75,20 @@ public class MortarAndPestleRecipeCategory implements IRecipeCategory<MortarAndP
       GuiGraphics guiGraphics,
       double mouseX,
       double mouseY) {
-    background.draw(guiGraphics, 0, 0);
+    graphics.getRecipeArrow().draw(guiGraphics, 61, 4);
   }
 
   @Override
   public void setRecipe(
       IRecipeLayoutBuilder builder, MortarAndPestleRecipe recipe, IFocusGroup focuses) {
-    if (!recipe.getIngredients().isEmpty()) {
-      builder
-          .addSlot(RecipeIngredientRole.INPUT, 28, 31)
-          .addIngredients(recipe.getIngredients().get(0));
+    var ingredients = recipe.getIngredients();
+    for (int i = 0; i < Math.min(ingredients.size(), 3); i++) {
+      builder.addSlot(RecipeIngredientRole.INPUT, 3 + i * 19, 5)
+          .setBackground(graphics.getSlotDrawable(), -1, -1)
+          .addIngredients(ingredients.get(i));
     }
-    if (recipe.getIngredients().size() > 1) {
-      builder
-          .addSlot(RecipeIngredientRole.INPUT, 4, 31)
-          .addIngredients(recipe.getIngredients().get(1));
-    }
-    if (recipe.getIngredients().size() > 2) {
-      builder
-          .addSlot(RecipeIngredientRole.INPUT, 52, 31)
-          .addIngredients(recipe.getIngredients().get(2));
-    }
-
-    builder.addSlot(RecipeIngredientRole.OUTPUT, 89, 31).addItemStack(recipe.getResultItem(null));
+    builder.addSlot(RecipeIngredientRole.OUTPUT, 91, 5)
+        .setBackground(graphics.getSlotDrawable(), -1, -1)
+        .addItemStack(recipe.getResultItem(null));
   }
 }

@@ -15,12 +15,9 @@ import net.astralya.hexalia.HexaliaMod;
 import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.compat.rei.HexaliaREIClientPlugin;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 
 public final class SmallCauldronCategory implements DisplayCategory<SmallCauldronDisplay> {
 
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/category/small_cauldron_gui.png");
   public static final CategoryIdentifier<SmallCauldronDisplay> SMALL_CAULDRON =
       CategoryIdentifier.of(HexaliaMod.MODID, "small_cauldron");
 
@@ -41,58 +38,20 @@ public final class SmallCauldronCategory implements DisplayCategory<SmallCauldro
 
   @Override
   public List<Widget> setupDisplay(SmallCauldronDisplay display, Rectangle bounds) {
-    Point origin = bounds.getLocation();
     List<Widget> widgets = new LinkedList<>();
     widgets.add(Widgets.createRecipeBase(bounds));
-
-    int guiWidth = 89;
-    int guiHeight = 42;
-
-    Rectangle startPoint =
-        HexaliaREIClientPlugin.centeredIntoRecipeBase(origin, guiWidth, guiHeight);
-    widgets.add(
-        Widgets.createTexturedWidget(
-            TEXTURE, startPoint.x, startPoint.y, 14, 19, guiWidth, guiHeight));
+    Rectangle area = HexaliaREIClientPlugin.centeredInto(bounds, 92, 46);
 
     List<EntryIngredient> inputs = display.getInputEntries();
-    if (inputs != null) {
-      if (!inputs.isEmpty()) {
-        widgets.add(
-            Widgets.createSlot(new Point(startPoint.x + 1, startPoint.y + 1))
-                .entries(inputs.get(0))
-                .markInput()
-                .disableBackground());
-      }
-      if (inputs.size() >= 2) {
-        widgets.add(
-            Widgets.createSlot(new Point(startPoint.x + 25, startPoint.y + 1))
-                .entries(inputs.get(1))
-                .markInput()
-                .disableBackground());
-      }
-      if (inputs.size() >= 3) {
-        widgets.add(
-            Widgets.createSlot(new Point(startPoint.x + 1, startPoint.y + 25))
-                .entries(inputs.get(2))
-                .markInput()
-                .disableBackground());
-      }
-      if (inputs.size() >= 4) {
-        widgets.add(
-            Widgets.createSlot(new Point(startPoint.x + 25, startPoint.y + 25))
-                .entries(inputs.get(3))
-                .markInput()
-                .disableBackground());
-      }
+    for (int i = 0; i < Math.min(inputs.size(), 4); i++) {
+      widgets.add(Widgets.createSlot(new Point(area.x + (3 + (i % 2) * 20), area.y + (3 + (i / 2) * 20)))
+          .entries(inputs.get(i)).markInput());
     }
-
+    widgets.add(Widgets.createArrow(new Point(area.x + 44, area.y + 14)));
     List<EntryIngredient> outputs = display.getOutputEntries();
-    if (outputs != null && !outputs.isEmpty()) {
-      widgets.add(
-          Widgets.createSlot(new Point(startPoint.x + 70, startPoint.y + 12))
-              .entries(outputs.get(0))
-              .markOutput()
-              .disableBackground());
+    if (!outputs.isEmpty()) {
+      widgets.add(Widgets.createSlot(new Point(area.x + 73, area.y + 15))
+          .entries(outputs.get(0)).markOutput());
     }
 
     return widgets;
@@ -100,6 +59,6 @@ public final class SmallCauldronCategory implements DisplayCategory<SmallCauldro
 
   @Override
   public int getDisplayHeight() {
-    return 62;
+    return 54;
   }
 }

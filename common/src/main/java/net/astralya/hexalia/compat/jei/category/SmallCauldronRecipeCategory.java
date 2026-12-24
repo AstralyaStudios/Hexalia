@@ -27,22 +27,18 @@ public class SmallCauldronRecipeCategory implements IRecipeCategory<SmallCauldro
 
   public static final ResourceLocation UID =
       new ResourceLocation(HexaliaMod.MODID, "small_cauldron");
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/category/small_cauldron_gui.png");
 
   public static final RecipeType<SmallCauldronRecipe> SMALL_CAULDRON_RECIPE_TYPE =
       new RecipeType<>(UID, SmallCauldronRecipe.class);
 
-  private static final int TEX_U = 14;
-  private static final int TEX_V = 19;
-  private static final int WIDTH = 89;
-  private static final int HEIGHT = 42;
+  private static final int WIDTH = 92;
+  private static final int HEIGHT = 46;
 
-  private final IDrawable background;
+  private final IGuiHelper graphics;
   private final IDrawable icon;
 
   public SmallCauldronRecipeCategory(IGuiHelper helper) {
-    this.background = helper.createDrawable(TEXTURE, TEX_U, TEX_V, WIDTH, HEIGHT);
+    this.graphics = helper;
     this.icon =
         helper.createDrawableIngredient(
             VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.SMALL_CAULDRON.get()));
@@ -80,26 +76,21 @@ public class SmallCauldronRecipeCategory implements IRecipeCategory<SmallCauldro
       GuiGraphics guiGraphics,
       double mouseX,
       double mouseY) {
-    background.draw(guiGraphics, 0, 0);
+    graphics.getRecipeArrow().draw(guiGraphics, 44, 14);
   }
 
   @Override
   public void setRecipe(
       IRecipeLayoutBuilder builder, SmallCauldronRecipe recipe, IFocusGroup focuses) {
-    builder
-        .addSlot(RecipeIngredientRole.INPUT, 1, 1)
-        .addIngredients(recipe.getIngredients().get(0));
-    builder
-        .addSlot(RecipeIngredientRole.INPUT, 25, 1)
-        .addIngredients(recipe.getIngredients().get(1));
-    builder
-        .addSlot(RecipeIngredientRole.INPUT, 1, 25)
-        .addIngredients(recipe.getIngredients().get(2));
-    builder
-        .addSlot(RecipeIngredientRole.INPUT, 25, 25)
-        .addIngredients(recipe.getIngredients().get(3));
-
-    builder.addSlot(RecipeIngredientRole.OUTPUT, 70, 12).addItemStack(recipe.getResultItem(null));
+    var ingredients = recipe.getIngredients();
+    for (int i = 0; i < Math.min(ingredients.size(), 4); i++) {
+      builder.addSlot(RecipeIngredientRole.INPUT, 3 + (i % 2) * 20, 3 + (i / 2) * 20)
+          .setBackground(graphics.getSlotDrawable(), -1, -1)
+          .addIngredients(ingredients.get(i));
+    }
+    builder.addSlot(RecipeIngredientRole.OUTPUT, 73, 15)
+        .setBackground(graphics.getSlotDrawable(), -1, -1)
+        .addItemStack(recipe.getResultItem(null));
   }
 
   @Override

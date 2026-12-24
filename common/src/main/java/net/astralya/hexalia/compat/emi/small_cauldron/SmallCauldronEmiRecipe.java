@@ -1,5 +1,6 @@
 package net.astralya.hexalia.compat.emi.small_cauldron;
 
+import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -7,15 +8,12 @@ import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.ArrayList;
 import java.util.List;
-import net.astralya.hexalia.HexaliaMod;
 import net.astralya.hexalia.recipe.SmallCauldronRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public final class SmallCauldronEmiRecipe implements EmiRecipe {
 
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/category/small_cauldron_gui.png");
 
   private final SmallCauldronRecipe recipe;
   private final List<EmiIngredient> inputs;
@@ -49,35 +47,21 @@ public final class SmallCauldronEmiRecipe implements EmiRecipe {
 
   @Override
   public int getDisplayWidth() {
-    return 89;
+    return 92;
   }
 
   @Override
   public int getDisplayHeight() {
-    return 42;
+    return 46;
   }
 
   @Override
   public void addWidgets(WidgetHolder widgets) {
-    widgets.addTexture(TEXTURE, 0, 0, 89, 42, 14, 19);
-
-    if (!this.inputs.isEmpty()) {
-      widgets.addSlot(this.inputs.get(0), 0, 0).drawBack(false);
+    for (int i = 0; i < Math.min(inputs.size(), 4); i++) {
+      widgets.addSlot(inputs.get(i), 3 + (i % 2) * 20 - 1, 3 + (i / 2) * 20 - 1);
     }
-
-    if (this.inputs.size() > 1) {
-      widgets.addSlot(this.inputs.get(1), 24, 0).drawBack(false);
-    }
-
-    if (this.inputs.size() > 2) {
-      widgets.addSlot(this.inputs.get(2), 0, 24).drawBack(false);
-    }
-
-    if (this.inputs.size() > 3) {
-      widgets.addSlot(this.inputs.get(3), 24, 24).drawBack(false);
-    }
-
-    widgets.addSlot(this.outputs.get(0), 69, 11).drawBack(false).recipeContext(this);
+    widgets.addTexture(EmiTexture.EMPTY_ARROW, 44, 14);
+    widgets.addSlot(outputs.get(0), 72, 14).recipeContext(this);
   }
 
   private static List<EmiIngredient> getInputs(SmallCauldronRecipe recipe) {

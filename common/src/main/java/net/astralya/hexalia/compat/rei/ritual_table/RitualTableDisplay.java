@@ -9,13 +9,14 @@ import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.astralya.hexalia.compat.NaturesRitualViewer;
+import net.astralya.hexalia.compat.RitualViewerLayout;
 import net.astralya.hexalia.recipe.RitualTableRecipe;
 
 public final class RitualTableDisplay extends BasicDisplay {
   private boolean requiresSoul;
   private RitualTableRecipe.RitualKind kind;
   private int energyCost;
-  private List<EntryIngredient> energyEntries;
+  private EntryIngredient energyEntries;
 
   @SuppressWarnings("unused")
   public RitualTableDisplay(List<EntryIngredient> inputs, List<EntryIngredient> outputs) {
@@ -23,7 +24,7 @@ public final class RitualTableDisplay extends BasicDisplay {
     this.requiresSoul = false;
     this.kind = RitualTableRecipe.RitualKind.NATURE;
     this.energyCost = 0;
-    this.energyEntries = List.of();
+    this.energyEntries = EntryIngredient.of(List.of());
   }
 
   public RitualTableDisplay(RitualTableRecipe recipe) {
@@ -33,15 +34,15 @@ public final class RitualTableDisplay extends BasicDisplay {
     this.requiresSoul = recipe.requiresSoul();
     this.kind = recipe.ritualKind();
     this.energyCost = recipe.resolvedEnergyCost();
-    this.energyEntries = List.of(EntryIngredient.of(
-        NaturesRitualViewer.energyIcons(recipe).stream().map(EntryStacks::of).toList()));
+    this.energyEntries = EntryIngredient.of(
+        NaturesRitualViewer.energyIcons(recipe).stream().map(EntryStacks::of).toList());
   }
 
   public boolean requiresSoul() {
     return requiresSoul;
   }
 
-  public EntryIngredient energyEntries() { return energyEntries.get(0); }
+  public EntryIngredient energyEntries() { return energyEntries; }
 
   public net.minecraft.network.chat.Component energyLabel() {
     return net.minecraft.network.chat.Component.translatable(
@@ -80,7 +81,7 @@ public final class RitualTableDisplay extends BasicDisplay {
 
     List<EntryIngredient> list = new ArrayList<>();
     for (int i = 0;
-        i < Math.min(recipe.getIngredients().size(), NaturesRitualViewer.INPUT_X.length);
+        i < Math.min(recipe.getIngredients().size(), RitualViewerLayout.INPUT_X.length);
         i++) {
       list.add(EntryIngredients.ofIngredient(recipe.getIngredients().get(i)));
     }

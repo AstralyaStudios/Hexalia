@@ -11,17 +11,14 @@ import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
-import net.astralya.hexalia.HexaliaMod;
 import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.compat.NaturesRitualViewer;
+import net.astralya.hexalia.compat.RitualViewerLayout;
 import net.astralya.hexalia.compat.rei.HexaliaREIClientPlugin;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 
 public final class RitualTableCategory implements DisplayCategory<RitualTableDisplay> {
 
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/ritual_table_gui.png");
   private final net.astralya.hexalia.recipe.RitualTableRecipe.RitualKind kind;
 
   public RitualTableCategory(net.astralya.hexalia.recipe.RitualTableRecipe.RitualKind kind) {
@@ -45,33 +42,26 @@ public final class RitualTableCategory implements DisplayCategory<RitualTableDis
 
   @Override
   public List<Widget> setupDisplay(RitualTableDisplay display, Rectangle bounds) {
-    Point origin = bounds.getLocation();
     List<Widget> widgets = new LinkedList<>();
     widgets.add(Widgets.createRecipeBase(bounds));
-
-    int guiWidth = NaturesRitualViewer.WIDTH;
-    int guiHeight = NaturesRitualViewer.HEIGHT;
-
-    Rectangle startPoint =
-        HexaliaREIClientPlugin.centeredIntoRecipeBase(origin, guiWidth, guiHeight);
-    widgets.add(
-        Widgets.createTexturedWidget(
-            TEXTURE, startPoint.x, startPoint.y, 0, 0, guiWidth, guiHeight));
+    Rectangle startPoint = HexaliaREIClientPlugin.centeredInto(
+        bounds, RitualViewerLayout.WIDTH, RitualViewerLayout.HEIGHT);
+    widgets.add(Widgets.createArrow(new Point(startPoint.x + RitualViewerLayout.ARROW_X,
+        startPoint.y + RitualViewerLayout.ARROW_Y)));
 
     List<EntryIngredient> ingredientEntries = display.getInputEntries();
 
     if (ingredientEntries != null) {
       for (int i = 0;
-          i < Math.min(ingredientEntries.size(), NaturesRitualViewer.INPUT_X.length);
+          i < Math.min(ingredientEntries.size(), RitualViewerLayout.INPUT_X.length);
           i++) {
         widgets.add(
             Widgets.createSlot(
                     new Point(
-                        startPoint.x + NaturesRitualViewer.INPUT_X[i],
-                        startPoint.y + NaturesRitualViewer.INPUT_Y[i]))
+                        startPoint.x + RitualViewerLayout.INPUT_X[i],
+                        startPoint.y + RitualViewerLayout.INPUT_Y[i]))
                 .entries(ingredientEntries.get(i))
-                .markInput()
-                .disableBackground());
+                .markInput());
       }
     }
 
@@ -80,28 +70,27 @@ public final class RitualTableCategory implements DisplayCategory<RitualTableDis
       widgets.add(
           Widgets.createSlot(
                   new Point(
-                      startPoint.x + NaturesRitualViewer.OUTPUT_X,
-                      startPoint.y + NaturesRitualViewer.OUTPUT_Y))
+                      startPoint.x + RitualViewerLayout.OUTPUT_X,
+                      startPoint.y + RitualViewerLayout.OUTPUT_Y))
               .entries(outputs.get(0))
-              .markOutput()
-              .disableBackground());
+              .markOutput());
     }
 
-    widgets.add(Widgets.createSlot(new Point(startPoint.x + 4, startPoint.y + NaturesRitualViewer.ENERGY_Y + 2))
+    widgets.add(Widgets.createSlot(new Point(startPoint.x + RitualViewerLayout.ENERGY_ICON_X, startPoint.y + RitualViewerLayout.ENERGY_Y))
         .entries(display.energyEntries()).disableBackground());
-    widgets.add(Widgets.createLabel(new Point(startPoint.x + 24, startPoint.y + 86), display.energyFirstLine())
-        .color(0xA9A29C).noShadow());
-    widgets.add(Widgets.createLabel(new Point(startPoint.x + 24, startPoint.y + 97), display.energySecondLine())
-        .color(0xA9A29C).noShadow());
+    widgets.add(Widgets.createLabel(new Point(startPoint.x + RitualViewerLayout.ENERGY_TEXT_X, startPoint.y + RitualViewerLayout.ENERGY_LINE_ONE_Y + 4), display.energyFirstLine())
+        .leftAligned().color(0x404040, 0xC0C0C0).noShadow());
+    widgets.add(Widgets.createLabel(new Point(startPoint.x + RitualViewerLayout.ENERGY_TEXT_X, startPoint.y + RitualViewerLayout.ENERGY_LINE_TWO_Y + 4), display.energySecondLine())
+        .leftAligned().color(0x404040, 0xC0C0C0).noShadow());
     widgets.add(Widgets.createTooltip(new Rectangle(startPoint.x + 4,
-        startPoint.y + NaturesRitualViewer.ENERGY_Y, 110, 28), display.energyTooltip()));
+        startPoint.y + RitualViewerLayout.ENERGY_Y, RitualViewerLayout.WIDTH - 8, RitualViewerLayout.HEIGHT - RitualViewerLayout.ENERGY_Y), display.energyTooltip()));
 
     if (display.requiresSoul()) {
       widgets.add(
           Widgets.createTexturedWidget(
               NaturesRitualViewer.SOUL_ICON,
-              startPoint.x + NaturesRitualViewer.SOUL_X,
-              startPoint.y + NaturesRitualViewer.SOUL_Y,
+              startPoint.x + RitualViewerLayout.SOUL_X,
+              startPoint.y + RitualViewerLayout.SOUL_Y,
               0,
               0,
               NaturesRitualViewer.SOUL_SIZE,
@@ -109,8 +98,8 @@ public final class RitualTableCategory implements DisplayCategory<RitualTableDis
       widgets.add(
           Widgets.createTooltip(
               new Rectangle(
-                  startPoint.x + NaturesRitualViewer.SOUL_X,
-                  startPoint.y + NaturesRitualViewer.SOUL_Y,
+                  startPoint.x + RitualViewerLayout.SOUL_X,
+                  startPoint.y + RitualViewerLayout.SOUL_Y,
                   NaturesRitualViewer.SOUL_SIZE,
                   NaturesRitualViewer.SOUL_SIZE),
               Component.translatable(NaturesRitualViewer.SOUL_TOOLTIP)));
@@ -121,6 +110,6 @@ public final class RitualTableCategory implements DisplayCategory<RitualTableDis
 
   @Override
   public int getDisplayHeight() {
-    return NaturesRitualViewer.ENERGY_Y + NaturesRitualViewer.ENERGY_HEIGHT;
+    return RitualViewerLayout.HEIGHT + 8;
   }
 }

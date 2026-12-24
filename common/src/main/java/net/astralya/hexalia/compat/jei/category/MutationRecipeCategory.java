@@ -26,25 +26,21 @@ import org.jetbrains.annotations.Nullable;
 public class MutationRecipeCategory implements IRecipeCategory<MutationRecipe> {
 
   public static final ResourceLocation UID = new ResourceLocation(HexaliaMod.MODID, "mutation");
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/mutation_gui.png");
 
   public static final RecipeType<MutationRecipe> MUTATION_RECIPE_RECIPE_TYPE =
       new RecipeType<>(UID, MutationRecipe.class);
 
-  private final IDrawable background;
+  private final IGuiHelper graphics;
   private final IDrawable icon;
-  private final IDrawable hexIcon;
 
-  private static final int WIDTH = 118;
-  private static final int HEIGHT = 80;
+  private static final int WIDTH = 80;
+  private static final int HEIGHT = 48;
 
   public MutationRecipeCategory(IGuiHelper helper) {
-    this.background = helper.createDrawable(TEXTURE, 0, 0, WIDTH, HEIGHT);
+    this.graphics = helper;
     this.icon =
         helper.createDrawableIngredient(
             VanillaTypes.ITEM_STACK, new ItemStack(ModItems.MUTAVIS.get()));
-    this.hexIcon = helper.createDrawable(TEXTURE, 0, 0, 16, 16);
   }
 
   @Override
@@ -79,17 +75,20 @@ public class MutationRecipeCategory implements IRecipeCategory<MutationRecipe> {
       GuiGraphics guiGraphics,
       double mouseX,
       double mouseY) {
-    background.draw(guiGraphics, 0, 0);
-    hexIcon.draw(guiGraphics, 28, 7);
+    graphics.getRecipeArrow().draw(guiGraphics, 28, 4);
   }
 
   @Override
   public void setRecipe(IRecipeLayoutBuilder builder, MutationRecipe recipe, IFocusGroup focuses) {
-    builder
-        .addSlot(RecipeIngredientRole.INPUT, 48, 32)
-        .addIngredients(recipe.getIngredients().get(0));
-
-    builder.addSlot(RecipeIngredientRole.OUTPUT, 89, 31).addItemStack(recipe.getResultItem(null));
+    builder.addSlot(RecipeIngredientRole.INPUT, 3, 5)
+        .setBackground(graphics.getSlotDrawable(), -1, -1)
+        .addIngredients(recipe.getInput());
+    builder.addSlot(RecipeIngredientRole.OUTPUT, 58, 5)
+        .setBackground(graphics.getSlotDrawable(), -1, -1)
+        .addItemStack(recipe.getResultItem(null));
+    builder.addSlot(RecipeIngredientRole.CATALYST, 3, 27)
+        .setBackground(graphics.getSlotDrawable(), -1, -1)
+        .addItemStack(new ItemStack(ModItems.MUTAVIS.get()));
   }
 
   @Override
@@ -99,7 +98,7 @@ public class MutationRecipeCategory implements IRecipeCategory<MutationRecipe> {
       IRecipeSlotsView recipeSlotsView,
       double mouseX,
       double mouseY) {
-    if (mouseX >= 4 && mouseX < 20 && mouseY >= 55 && mouseY < 71) {
+    if (mouseX >= 2 && mouseX < 20 && mouseY >= 26 && mouseY < 44) {
       tooltip.add(Component.translatable("tooltip.hexalia.mutation"));
     }
   }

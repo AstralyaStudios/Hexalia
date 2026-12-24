@@ -12,14 +12,13 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.astralya.hexalia.HexaliaMod;
 import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.compat.NaturesRitualViewer;
+import net.astralya.hexalia.compat.RitualViewerLayout;
 import net.astralya.hexalia.recipe.RitualTableRecipe;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
@@ -30,21 +29,17 @@ public class RitualTableRecipeCategory implements IRecipeCategory<RitualTableRec
 
   private final RitualTableRecipe.RitualKind kind;
   private final RecipeType<RitualTableRecipe> recipeType;
-  public static final ResourceLocation TEXTURE =
-      new ResourceLocation(HexaliaMod.MODID, "textures/gui/ritual_table_gui.png");
-
-
-  private final IDrawable background;
+  private final IGuiHelper graphics;
   private final IDrawable icon;
   private final IDrawable soulIcon;
 
-  private static final int WIDTH = NaturesRitualViewer.WIDTH;
-  private static final int HEIGHT = NaturesRitualViewer.HEIGHT;
+  private static final int WIDTH = RitualViewerLayout.WIDTH;
+  private static final int HEIGHT = RitualViewerLayout.HEIGHT;
 
   public RitualTableRecipeCategory(IGuiHelper helper, RitualTableRecipe.RitualKind kind) {
     this.kind = kind;
     this.recipeType = new RecipeType<>(NaturesRitualViewer.categoryId(kind), RitualTableRecipe.class);
-    this.background = helper.createDrawable(TEXTURE, 0, 0, WIDTH, HEIGHT);
+    this.graphics = helper;
     this.icon =
         helper.createDrawableIngredient(
             VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.RITUAL_TABLE.get()));
@@ -79,7 +74,7 @@ public class RitualTableRecipeCategory implements IRecipeCategory<RitualTableRec
 
   @Override
   public int getHeight() {
-    return NaturesRitualViewer.ENERGY_Y + NaturesRitualViewer.ENERGY_HEIGHT;
+    return HEIGHT;
   }
 
   @Override
@@ -89,14 +84,13 @@ public class RitualTableRecipeCategory implements IRecipeCategory<RitualTableRec
       GuiGraphics guiGraphics,
       double mouseX,
       double mouseY) {
-    background.draw(guiGraphics, 0, 0);
-    guiGraphics.fill(4, 81, 114, 82, 0xFF706C77);
+    graphics.getRecipeArrow().draw(guiGraphics, RitualViewerLayout.ARROW_X, RitualViewerLayout.ARROW_Y);
     guiGraphics.drawString(net.minecraft.client.Minecraft.getInstance().font,
-        NaturesRitualViewer.energyFirstLine(recipe), 24, 86, 0xA9A29C, false);
+        NaturesRitualViewer.energyFirstLine(recipe), RitualViewerLayout.ENERGY_TEXT_X, RitualViewerLayout.ENERGY_LINE_ONE_Y, 0x404040, false);
     guiGraphics.drawString(net.minecraft.client.Minecraft.getInstance().font,
-        NaturesRitualViewer.energySecondLine(recipe), 24, 97, 0xA9A29C, false);
+        NaturesRitualViewer.energySecondLine(recipe), RitualViewerLayout.ENERGY_TEXT_X, RitualViewerLayout.ENERGY_LINE_TWO_Y, 0x404040, false);
     if (recipe.requiresSoul())
-      soulIcon.draw(guiGraphics, NaturesRitualViewer.SOUL_X, NaturesRitualViewer.SOUL_Y);
+      soulIcon.draw(guiGraphics, RitualViewerLayout.SOUL_X, RitualViewerLayout.SOUL_Y);
   }
 
   @Override
@@ -104,30 +98,20 @@ public class RitualTableRecipeCategory implements IRecipeCategory<RitualTableRec
       IRecipeLayoutBuilder builder, RitualTableRecipe recipe, IFocusGroup focuses) {
     List<Ingredient> ingredients = recipe.getIngredients();
 
-    if (!ingredients.isEmpty()) {
-      builder
-          .addSlot(
-              RecipeIngredientRole.INPUT,
-              NaturesRitualViewer.INPUT_X[0],
-              NaturesRitualViewer.INPUT_Y[0])
-          .addIngredients(ingredients.get(0));
-    }
-
-    for (int i = 1; i < ingredients.size() && i < NaturesRitualViewer.INPUT_X.length; i++) {
-      builder
-          .addSlot(
-              RecipeIngredientRole.INPUT,
-              NaturesRitualViewer.INPUT_X[i],
-              NaturesRitualViewer.INPUT_Y[i])
+    for (int i = 0; i < Math.min(ingredients.size(), RitualViewerLayout.INPUT_X.length); i++) {
+      builder.addSlot(RecipeIngredientRole.INPUT, RitualViewerLayout.INPUT_X[i],
+              RitualViewerLayout.INPUT_Y[i])
+          .setBackground(graphics.getSlotDrawable(), -1, -1)
           .addIngredients(ingredients.get(i));
     }
 
-    builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 4, NaturesRitualViewer.ENERGY_Y + 2)
+    builder.addSlot(RecipeIngredientRole.RENDER_ONLY, RitualViewerLayout.ENERGY_ICON_X, RitualViewerLayout.ENERGY_Y)
         .addItemStacks(NaturesRitualViewer.energyIcons(recipe));
 
     builder
         .addSlot(
-            RecipeIngredientRole.OUTPUT, NaturesRitualViewer.OUTPUT_X, NaturesRitualViewer.OUTPUT_Y)
+            RecipeIngredientRole.OUTPUT, RitualViewerLayout.OUTPUT_X, RitualViewerLayout.OUTPUT_Y)
+        .setBackground(graphics.getSlotDrawable(), -1, -1)
         .addItemStack(NaturesRitualViewer.result(recipe));
   }
 
@@ -138,13 +122,13 @@ public class RitualTableRecipeCategory implements IRecipeCategory<RitualTableRec
       IRecipeSlotsView recipeSlotsView,
       double mouseX,
       double mouseY) {
-    if (mouseY >= NaturesRitualViewer.ENERGY_Y)
+    if (mouseY >= RitualViewerLayout.ENERGY_Y)
       NaturesRitualViewer.energyTooltip(recipe).forEach(tooltip::add);
     if (recipe.requiresSoul()
-        && mouseX >= NaturesRitualViewer.SOUL_X
-        && mouseX < NaturesRitualViewer.SOUL_X + NaturesRitualViewer.SOUL_SIZE
-        && mouseY >= NaturesRitualViewer.SOUL_Y
-        && mouseY < NaturesRitualViewer.SOUL_Y + NaturesRitualViewer.SOUL_SIZE) {
+        && mouseX >= RitualViewerLayout.SOUL_X
+        && mouseX < RitualViewerLayout.SOUL_X + NaturesRitualViewer.SOUL_SIZE
+        && mouseY >= RitualViewerLayout.SOUL_Y
+        && mouseY < RitualViewerLayout.SOUL_Y + NaturesRitualViewer.SOUL_SIZE) {
       tooltip.add(Component.translatable(NaturesRitualViewer.SOUL_TOOLTIP));
     }
   }
