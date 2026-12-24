@@ -96,6 +96,11 @@
       "type": "hexalia:recipe_page",
       "recipe_id": "hexalia:spirit_powder_from_mortar",
       "layout": "mortar_and_pestle"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:string_from_mortar",
+      "layout": "mortar_and_pestle"
     }
   ]
 }

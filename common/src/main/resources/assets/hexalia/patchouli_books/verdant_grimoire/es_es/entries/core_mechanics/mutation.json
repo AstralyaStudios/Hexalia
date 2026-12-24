@@ -30,7 +30,7 @@
       "type": "text",
       "title": "Resultados",
       "anchor": "results",
-      "text": "Una mutación puede sustituir el bloque original o producir un objeto. Puedes ajustar ese comportamiento en la configuración."
+      "text": "Si el resultado es un bloque, crece en lugar del original. Los demás resultados aparecen como objetos en el lugar de la mutación."
     },
     {
       "type": "text",

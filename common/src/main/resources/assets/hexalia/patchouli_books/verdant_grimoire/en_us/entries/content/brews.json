@@ -14,7 +14,6 @@
       "title": "On Brews",
       "text": "Brews provide powerful but often balanced effects. Most last for a moderate duration, which can be extended when wearing the Moonweave set."
     },
-
     {
       "type": "spotlight",
       "item": "hexalia:brew_of_bloodlust",
@@ -37,7 +36,8 @@
       "type": "spotlight",
       "item": "hexalia:brew_of_homestead",
       "title": "Brew of Homestead",
-      "text": "Returns you to your bound location upon use. The effect is disorienting and is not affected by duration bonuses."
+      "text": "Drink to return to your personal respawn point, even across dimensions. You need a valid respawn site with room to arrive.",
+      "anchor": "homestead"
     },
     {
       "type": "spotlight",
@@ -69,7 +69,6 @@
       "title": "Brew of Hollow Silence",
       "text": "Silences your presence near sound-sensitive entities such as the Warden, while occasionally applying darkness."
     },
-
     {
       "type": "text",
       "title": "On Discovery",
@@ -78,7 +77,7 @@
     {
       "type": "spotlight",
       "item": "hexalia:brew_of_fading_veil",
-      "title": "Brew of Fading Veil",
+      "title": "Fading Veil",
       "anchor": "brew_of_fading_veil",
       "text": "Brew Warp Sap, Phantom Membrane and Ghost Fern in a Small Cauldron to walk sideways through most walls. If the veil lifts inside stone, it seeks safe footing within three blocks, favoring your own height, then tries your last safe spot. Bedrock resists the veil throughout."
     },

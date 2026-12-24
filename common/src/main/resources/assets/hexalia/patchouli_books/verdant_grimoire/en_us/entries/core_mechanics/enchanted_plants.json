@@ -73,7 +73,7 @@
     {
       "type": "spotlight",
       "item": "hexalia:bottle_of_warp_sap",
-      "title": "Bottle of Warp Sap",
+      "title": "Warp Sap",
       "anchor": "bottle_of_warp_sap",
       "text": "Each intercepted journey feeds the Waylock. By default it counts one charge every five seconds at most. After five charges, use a glass bottle on the plant to gather its sap."
     },

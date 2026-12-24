@@ -48,12 +48,7 @@
       "item": "hexalia:veilroot",
       "title": "Veilroot",
       "anchor": "veilroot",
-      "text": "Use Veilroot on the side of the lower of two stacked logs, leaving both spaces beside them clear. Anyone can step through. Only the maker can cycle its three affinities with a Hex Focus or sneak with the focus to remove it."
-    },
-    {
-      "type": "text",
-      "title": "Gateway Pairs",
-      "text": "Exactly two gateways from the same maker must share an affinity in one dimension. A third makes the connection unstable. Keep the exits clear and within 4,096 horizontal blocks of one another by default."
+      "text": "Grow this root on logs to open a passage. See $(l:hexalia:core_mechanics/veilroot_gateways)Veilroot Gateways$(/l) for pairing, travel and recovery."
     },
     {
       "type": "hexalia:recipe_page",

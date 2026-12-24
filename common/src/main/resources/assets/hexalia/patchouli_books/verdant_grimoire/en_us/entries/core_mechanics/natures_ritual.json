@@ -51,6 +51,11 @@
       "text": "Check the catalyst, separate offerings, compatible salt, and the recipe’s energy source. Summoning asks for the Athame soul only after the offering stage. Celestial Rituals require nighttime and living Celestial Blooms."
     },
     {
+      "type": "text",
+      "title": "Roots of Travel",
+      "text": "Raise $(l:hexalia:core_mechanics/enchanted_plants#waylock)Waylock$(/l) from a Celestial Bloom with five mature crops. Its sap is an offering for $(l:hexalia:content/blocks_functional#veilroot)Veilroot$(/l): set a Willow Sapling on the Table with seven mature crops nearby. Follow each plant’s entry for the full offerings."
+    },
+    {
       "type": "hexalia:recipe_page",
       "recipe_id": "hexalia:air_node_from_ritual_table",
       "layout": "ritual_table"
@@ -103,6 +108,61 @@
     {
       "type": "hexalia:recipe_page",
       "recipe_id": "hexalia:summon_cacofey",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:aegiflora_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:grimshade_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:lourdes_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:nautilite_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:windsong_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:bloomwrap_hat_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:bloomwrap_robes_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:bloomwrap_leggings_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:bloomwrap_boots_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:kelpweave_blade_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:rootshaper_from_ritual_table",
       "layout": "ritual_table"
     }
   ]

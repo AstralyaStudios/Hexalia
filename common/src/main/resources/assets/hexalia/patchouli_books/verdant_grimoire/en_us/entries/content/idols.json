@@ -53,7 +53,12 @@
       "item": "hexalia:warping_idol",
       "title": "Warping Idol",
       "anchor": "warping_idol",
-      "text": "Sneak and use an unbound Silk Idol on another living player to bind it to them. Craft it with a Bottle of Warp Sap. Use the Warping Idol to travel to safe ground near that player while they are alive, online and in your dimension. A successful journey in Survival leaves the bound Silk Idol in your hand."
+      "text": "Sneak and use an unbound Silk Idol on another living player. Craft the bound idol with a Bottle of Warp Sap to make a Warping Idol."
+    },
+    {
+      "type": "text",
+      "title": "Finding a Friend",
+      "text": "Use the Warping Idol to reach safe ground near its bound player. They must be alive, online and in your dimension. After a successful journey in Survival, the bound Silk Idol returns to your hand."
     }
   ]
 }

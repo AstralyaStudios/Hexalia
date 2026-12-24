@@ -36,7 +36,8 @@
       "type": "spotlight",
       "item": "hexalia:brew_of_homestead",
       "title": "Brebaje del Hogar",
-      "text": "Te devuelve al lugar vinculado. Su efecto desorienta y no se prolonga con bonificaciones de duración."
+      "text": "Bébelo para volver a tu punto de reaparición personal, incluso desde otra dimensión. Necesitas un punto válido con espacio para llegar.",
+      "anchor": "homestead"
     },
     {
       "type": "spotlight",
@@ -76,7 +77,7 @@
     {
       "type": "spotlight",
       "item": "hexalia:brew_of_fading_veil",
-      "title": "Brebaje de Velo Evanescente",
+      "title": "Velo evanescente",
       "anchor": "brew_of_fading_veil",
       "text": "Hierve savia de distorsión, membrana de fantasma y helecho fantasma en un caldero pequeño para atravesar paredes en horizontal. Si el velo se disipa dentro de la roca, busca suelo seguro a tres bloques o menos, primero a tu altura. Si falla, intenta devolverte al último lugar seguro. La piedra base resiste incluso al disiparse el velo."
     },

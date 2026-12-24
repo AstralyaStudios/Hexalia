@@ -1,0 +1,33 @@
+{
+  "name": "Portales del velo",
+  "icon": "hexalia:veilroot",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "text",
+      "title": "Abrir un portal",
+      "text": "Usa una $(l:hexalia:content/blocks_functional#veilroot)raíz del velo$(/l) en un costado del tronco inferior de dos troncos apilados. Deja libres los dos espacios de ese lado para que el portal eche raíces."
+    },
+    {
+      "type": "text",
+      "title": "Unir por color",
+      "text": "Usa un Foco Hex en tu portal para alternar entre rojo, verde azulado y amarillo. Debes tener exactamente dos del mismo color en la misma dimensión. Si añades un tercero, cambia el color de uno o retíralo para recuperar la conexión."
+    },
+    {
+      "type": "text",
+      "title": "Cruzar el portal",
+      "text": "Cualquier jugador puede cruzar un par activo. Deja suelo firme y espacio en ambas salidas. El viaje no consume combustible ni experiencia. La distancia horizontal máxima es de 4096 bloques por defecto."
+    },
+    {
+      "type": "text",
+      "title": "Recuperar la raíz",
+      "text": "Solo quien creó el portal puede cambiarle el color. Para desmontar el tuyo, agáchate y usa el Foco Hex en cualquiera de sus mitades. Recoge la raíz para abrir un portal en otro lugar."
+    },
+    {
+      "type": "text",
+      "title": "Otros viajes",
+      "text": "Un portal une dos lugares fijos. Lleva un $(l:hexalia:content/idols#warping_idol)Ídolo de teletransporte$(/l) para alcanzar al jugador vinculado en tu dimensión, o bebe el $(l:hexalia:content/brews#homestead)Brebaje del hogar$(/l) para regresar a tu punto de reaparición incluso desde otra dimensión."
+    }
+  ]
+}

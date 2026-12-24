@@ -73,7 +73,7 @@
     {
       "type": "spotlight",
       "item": "hexalia:bottle_of_warp_sap",
-      "title": "Frasco de savia de distorsión",
+      "title": "Savia de distorsión",
       "anchor": "bottle_of_warp_sap",
       "text": "Cada viaje interceptado alimenta al Waylock. Por defecto acumula como máximo una carga cada cinco segundos. Tras cinco cargas, usa un frasco de cristal en la planta para recoger la savia."
     },
