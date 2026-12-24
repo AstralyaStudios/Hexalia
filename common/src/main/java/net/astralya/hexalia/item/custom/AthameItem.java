@@ -52,6 +52,10 @@ public class AthameItem extends Item {
             Attributes.ATTACK_DAMAGE,
             new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 4.0, Operation.ADD_VALUE),
             EquipmentSlotGroup.MAINHAND)
+        .add(
+            Attributes.ATTACK_SPEED,
+            new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.4, Operation.ADD_VALUE),
+            EquipmentSlotGroup.MAINHAND)
         .build();
   }
 
