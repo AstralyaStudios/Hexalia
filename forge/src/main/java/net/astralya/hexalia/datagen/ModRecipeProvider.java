@@ -797,7 +797,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         ModItems.BRINEGLOW_SALVE.getId().getPath() + "_from_mortar"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.GALE_SAC.get())
-                .requires(ModBlocks.WINDSONG.get())
+                .requires(Items.FEATHER)
                 .requires(ModItems.GALEBERRIES.get())
                 .requires(Items.LEATHER)
                 .unlockedBy("has_galeberries", has(ModItems.GALEBERRIES.get()))
