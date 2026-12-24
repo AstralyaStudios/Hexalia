@@ -62,6 +62,25 @@
       "type": "text",
       "title": "Dominio",
       "text": "Elige la planta adecuada para transformar el terreno o proteger a quienes viven en él."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:waylock",
+      "title": "Waylock",
+      "anchor": "waylock",
+      "text": "Usa un Foco Hex para despertar o adormecer la planta. Por defecto, atrae los viajes con perlas de ender y los teletransportes aleatorios cuyo origen o destino esté a 24 bloques o menos. Los portales de raíz del velo, los ídolos de teletransporte y los viajes entre dimensiones escapan a su influjo."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:bottle_of_warp_sap",
+      "title": "Frasco de savia de distorsión",
+      "anchor": "bottle_of_warp_sap",
+      "text": "Cada viaje interceptado alimenta al Waylock. Por defecto acumula como máximo una carga cada cinco segundos. Tras cinco cargas, usa un frasco de cristal en la planta para recoger la savia."
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:waylock_from_ritual_table",
+      "layout": "ritual_table"
     }
   ]
 }

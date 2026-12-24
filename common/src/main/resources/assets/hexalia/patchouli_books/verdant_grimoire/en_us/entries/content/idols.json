@@ -7,7 +7,7 @@
     {
       "type": "text",
       "title": "Idols",
-      "text": "Idols are magical artifacts used to influence the world in focused ways, from shifting the weather to cleansing cursed items. All idols are formed from a Silk Idol and refined herbal materials."
+      "text": "Idols are magical artifacts used to influence the world in focused ways, from shifting the weather to cleansing cursed items. Each begins with a Silk Idol."
     },
     {
       "type": "text",
@@ -47,6 +47,13 @@
       "type": "text",
       "title": "On Use",
       "text": "Idols offer direct control over forces that are otherwise difficult to influence, making them valuable tools for both utility and preparation."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:warping_idol",
+      "title": "Warping Idol",
+      "anchor": "warping_idol",
+      "text": "Sneak and use an unbound Silk Idol on another living player to bind it to them. Craft it with a Bottle of Warp Sap. Use the Warping Idol to travel to safe ground near that player while they are alive, online and in your dimension. A successful journey in Survival leaves the bound Silk Idol in your hand."
     }
   ]
 }

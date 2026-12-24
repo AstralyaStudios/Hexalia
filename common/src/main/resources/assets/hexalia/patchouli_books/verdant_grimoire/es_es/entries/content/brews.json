@@ -72,6 +72,18 @@
       "type": "text",
       "title": "Descubrimiento",
       "text": "Experimenta para descubrir nuevos brebajes. Consulta sus ingredientes exactos en las páginas de recetas."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_fading_veil",
+      "title": "Brebaje de Velo Evanescente",
+      "anchor": "brew_of_fading_veil",
+      "text": "Hierve savia de distorsión, membrana de fantasma y helecho fantasma en un caldero pequeño para atravesar paredes en horizontal. Si el velo se disipa dentro de la roca, busca suelo seguro a tres bloques o menos, primero a tu altura. Si falla, intenta devolverte al último lugar seguro. La piedra base resiste incluso al disiparse el velo."
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_fading_veil_from_small_cauldron",
+      "layout": "small_cauldron"
     }
   ]
 }
