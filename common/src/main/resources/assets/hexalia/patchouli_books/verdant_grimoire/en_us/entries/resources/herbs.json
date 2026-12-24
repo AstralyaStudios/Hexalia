@@ -41,7 +41,7 @@
       "item": "hexalia:siren_kelp",
       "title": "Siren Kelp",
       "anchor": "siren_kelp",
-      "text": "An aquatic herb refined into Siren Paste. Its uses are often tied to water, aquatic boons, and protection against flame.$(br2)Siren Kelp can be planted in full water on suitable surfaces. To propagate it, plant it on Infused Dirt and apply bone meal. It may spread to nearby underwater spaces, though success is not guaranteed. Siren Kelp does not spread naturally."
+      "text": "Refine it into Siren Paste. Plant it in full water on a suitable surface. It spreads only when you apply bone meal to kelp growing on Infused Dirt, and may fail to find space nearby."
     },
     {
       "type": "spotlight",

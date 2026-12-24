@@ -32,6 +32,13 @@
       "item": "hexalia:searing_sac",
       "title": "Saco Ardiente",
       "text": "Prende fuego y provoca Sangrado en un área."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:gale_sac",
+      "title": "Saco de Vendaval",
+      "anchor": "gale",
+      "text": "Empuja a las criaturas y rompe telarañas. $(l:hexalia:content/gale_sac)Ver Saco de Vendaval$(/l)."
     }
   ]
 }

@@ -68,14 +68,14 @@
       "item": "hexalia:waylock",
       "title": "Waylock",
       "anchor": "waylock",
-      "text": "Wake or quiet the plant with a Hex Focus. An active Waylock draws ender pearl and random teleports toward itself if either end lies within 24 blocks by default. Gateways, Warping Idols and travel between dimensions escape its pull."
+      "text": "Toggle Waylock with a Hex Focus. When active, it draws ender pearl and random teleports toward itself if either end lies within 24 blocks by default. Gateways and cross-dimension travel bypass it."
     },
     {
       "type": "spotlight",
       "item": "hexalia:bottle_of_warp_sap",
-      "title": "Warp Sap",
+      "title": "Bottle of Warp Sap",
       "anchor": "bottle_of_warp_sap",
-      "text": "Each intercepted journey feeds the Waylock. By default it counts one charge every five seconds at most. After five charges, use a glass bottle on the plant to gather its sap."
+      "text": "Collect sap with a Glass Bottle after five charges. By default, only one charge can accrue every five seconds."
     },
     {
       "type": "hexalia:recipe_page",

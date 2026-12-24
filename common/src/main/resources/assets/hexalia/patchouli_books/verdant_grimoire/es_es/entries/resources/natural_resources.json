@@ -47,7 +47,7 @@
       "type": "text",
       "title": "Resina de Árbol",
       "anchor": "resin",
-      "text": "Extrae Resina de Árbol de ciertos troncos con un $(l:hexalia:content/tools#athame)Athame$(/l). El tronco quedará descortezado."
+      "text": "Extrae Resina de Árbol de ciertos troncos con un $(l:hexalia:content/tools#athame)Atame$(/l). El tronco quedará descortezado."
     },
     {
       "type": "spotlight",

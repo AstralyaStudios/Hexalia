@@ -21,7 +21,7 @@
       "item": "hexalia:athame",
       "title": "Athame",
       "anchor": "athame",
-      "text": "An Athame extracts Tree Resin, harvests Lotus Blossoms, and shapes planks into a $(l:hexalia:blocks/ritual_brazier)Ritual Brazier$(/l) while crouching. Defeat a nearby living creature with it to provide the soul awaited by certain $(l:hexalia:core_mechanics/natures_ritual#sacrifice)Summonings$(/l)."
+      "text": "The Athame has 1.6 attack speed. It extracts Tree Resin, harvests Lotus Blossoms and, while sneaking, carves a $(l:hexalia:blocks/ritual_brazier)Ritual Brazier$(/l) from planks. Defeat a nearby creature with it to offer its soul for $(l:hexalia:core_mechanics/natures_ritual#sacrifice)Summoning$(/l)."
     },
     {
       "type": "spotlight",
@@ -42,7 +42,7 @@
       "item": "hexalia:spiritroot_tether",
       "title": "Spiritroot Tether",
       "anchor": "spiritroot_tether",
-      "text": "Right-click a compatible creature with an empty Tether to capture it. Right-click a block to release it there. Crouch and right-click a Spirit Bloom with an empty Tether to bind a return point; with a creature stored, crouch and right-click a block to send it to that point."
+      "text": "Use an empty Tether on a compatible creature to capture it. Use it on a block to release it. Sneak-use an empty Tether on a Spirit Bloom to bind a return point. With a creature stored, sneak-use it on a block to send the creature there."
     },
     {
       "type": "spotlight",
@@ -56,7 +56,7 @@
       "item": "hexalia:sage_pendant",
       "title": "Sage Pendant",
       "anchor": "sage_pendant",
-      "text": "Equipped in a necklace slot or held in the off hand, the Sage Pendant stores bonus XP equal to 25% of the XP you collect from orbs, up to 300 XP points. Hold it in either hand, then sneak and right-click once to release the stored XP gradually. Wait briefly before activating it again."
+      "text": "In a necklace slot or off hand, it stores 25% extra XP from orbs, up to 300 points. Hold it in either hand and sneak-use it once to release XP gradually. Wait briefly before using it again."
     },
     {
       "type": "spotlight",

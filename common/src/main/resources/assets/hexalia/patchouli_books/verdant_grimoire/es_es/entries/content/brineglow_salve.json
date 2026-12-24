@@ -1,0 +1,22 @@
+{
+  "name": "Ungüento de resplandor salino",
+  "icon": "hexalia:brineglow_salve",
+  "category": "hexalia:content",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Otorga Resplandor salino durante 90 segundos. Bajo el agua, ves más lejos y minas como con Afinidad acuática. El efecto de minado no se acumula con ese encantamiento. Nadar aún ralentiza el minado."
+    },
+    {
+      "type": "text",
+      "title": "Preparación",
+      "text": "Tritura Pasta de Sirena, Flor de Loto y Resina de Árbol en el $(l:hexalia:core_mechanics/mortar_and_pestle)Mortero y Maja$(/l)."
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brineglow_salve_from_mortar",
+      "layout": "mortar_and_pestle"
+    }
+  ]
+}

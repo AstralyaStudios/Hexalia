@@ -12,7 +12,7 @@
     {
       "type": "text",
       "title": "Los brebajes",
-      "text": "Los brebajes otorgan efectos poderosos. El conjunto Moonweave puede prolongar la duración de muchos de ellos."
+      "text": "Los brebajes otorgan efectos poderosos. El conjunto Trama Lunar puede prolongar la duración de muchos de ellos."
     },
     {
       "type": "spotlight",
@@ -77,9 +77,14 @@
     {
       "type": "spotlight",
       "item": "hexalia:brew_of_fading_veil",
-      "title": "Velo evanescente",
+      "title": "Brebaje de Velo Evanescente",
       "anchor": "brew_of_fading_veil",
-      "text": "Hierve savia de distorsión, membrana de fantasma y helecho fantasma en un caldero pequeño para atravesar paredes en horizontal. Si el velo se disipa dentro de la roca, busca suelo seguro a tres bloques o menos, primero a tu altura. Si falla, intenta devolverte al último lugar seguro. La piedra base resiste incluso al disiparse el velo."
+      "text": "Atraviesa la mayoría de las paredes en horizontal durante 20 segundos. La piedra base bloquea el paso."
+    },
+    {
+      "type": "text",
+      "title": "Al disiparse el velo",
+      "text": "Si sigues dentro de un bloque, el velo busca suelo seguro a tres bloques o menos y da prioridad a tu altura. Si falla, intenta devolverte al último lugar seguro. La piedra base también bloquea este regreso."
     },
     {
       "type": "hexalia:recipe_page",

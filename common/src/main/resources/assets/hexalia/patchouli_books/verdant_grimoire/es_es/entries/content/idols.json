@@ -51,9 +51,9 @@
     {
       "type": "spotlight",
       "item": "hexalia:warping_idol",
-      "title": "Ídolo de viaje",
+      "title": "Ídolo de Teletransporte",
       "anchor": "warping_idol",
-      "text": "Agáchate y usa un ídolo de seda sin vínculo sobre otro jugador vivo. Combina el ídolo vinculado con un frasco de savia de distorsión para crear un ídolo de teletransporte."
+      "text": "Agáchate y usa un Ídolo de Seda en otro jugador vivo. Combina el ídolo vinculado con un frasco de savia de distorsión. Recuperas el frasco vacío."
     },
     {
       "type": "text",

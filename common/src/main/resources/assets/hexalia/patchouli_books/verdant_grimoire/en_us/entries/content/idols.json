@@ -53,7 +53,7 @@
       "item": "hexalia:warping_idol",
       "title": "Warping Idol",
       "anchor": "warping_idol",
-      "text": "Sneak and use an unbound Silk Idol on another living player. Craft the bound idol with a Bottle of Warp Sap to make a Warping Idol."
+      "text": "Sneak and use an unbound Silk Idol on another living player. Craft the bound idol with a Bottle of Warp Sap. Crafting returns the empty bottle."
     },
     {
       "type": "text",

@@ -19,13 +19,13 @@
       "type": "text",
       "title": "Herramientas y efectos",
       "anchor": "tools",
-      "text": "Valores iniciales:$(li)Mandrágora: grito de 5 bloques y aturdimiento de 8 segundos$(li)Sacos arrojadizos: 8 segundos$(li)Sifón: 5 bloques$(li)Sangrado: 0,5 de daño$(li)Cacofey: cosecha en 16 bloques"
+      "text": "Valores iniciales:$(li)Mandrágora: grito de 5 bloques y aturdimiento de 8 segundos$(li)Sacos con efectos temporales: 8 segundos$(li)Sifón: 5 bloques$(li)Sangrado: 0,5 de daño$(li)Cacofeo: cosecha en 16 bloques"
     },
     {
       "type": "text",
       "title": "Plantas encantadas",
       "anchor": "plants",
-      "text": "Nautilite y Grimshade duran 2 minutos y alcanzan 16 bloques. Windsong dura 30 segundos y alcanza 6 bloques; Lourdes dura 30 segundos y alcanza 8. Astrylis estimula el crecimiento cada 12 segundos durante 1 minuto."
+      "text": "Nautilita y Grimshade duran 2 minutos y alcanzan 16 bloques. Canción de Viento dura 30 segundos y alcanza 6 bloques; Lourdes dura 30 segundos y alcanza 8. Astrilia estimula el crecimiento cada 12 segundos durante 1 minuto."
     },
     {
       "type": "text",
@@ -36,7 +36,7 @@
     {
       "type": "text",
       "title": "Ajustes de viaje",
-      "text": "Waylock tiene un radio inicial de 24 bloques y necesita cinco cargas por frasco de savia. Entre cargas pasan 100 ticks (5 segundos); sigue interceptando viajes durante la espera. Los portales admiten por defecto hasta 4096 bloques de separación horizontal."
+      "text": "Sellasendas tiene un radio inicial de 24 bloques y necesita cinco cargas por frasco de savia. Entre cargas pasan 100 ticks (5 segundos); sigue interceptando viajes durante la espera. Los portales admiten por defecto hasta 4096 bloques de separación horizontal."
     },
     {
       "type": "text",

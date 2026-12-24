@@ -1,0 +1,22 @@
+{
+  "name": "Brineglow Salve",
+  "icon": "hexalia:brineglow_salve",
+  "category": "hexalia:content",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Grants Brineglow for 90 seconds. While submerged, you see farther and mine as if you had Aqua Affinity. The mining bonus does not stack with that enchantment. Swimming still slows mining."
+    },
+    {
+      "type": "text",
+      "title": "Preparation",
+      "text": "Grind Siren Paste, Lotus Blossom, and Tree Resin in the $(l:hexalia:core_mechanics/mortar_and_pestle)Mortar and Pestle$(/l)."
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brineglow_salve_from_mortar",
+      "layout": "mortar_and_pestle"
+    }
+  ]
+}

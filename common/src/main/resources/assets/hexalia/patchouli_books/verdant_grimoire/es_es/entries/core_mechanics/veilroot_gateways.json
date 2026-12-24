@@ -1,5 +1,5 @@
 {
-  "name": "Portales del velo",
+  "name": "Portales de raíz del velo",
   "icon": "hexalia:veilroot",
   "category": "hexalia:core_mechanics",
   "sortnum": 8,
@@ -17,7 +17,7 @@
     {
       "type": "text",
       "title": "Cruzar el portal",
-      "text": "Cualquier jugador puede cruzar un par activo. Deja suelo firme y espacio en ambas salidas. El viaje no consume combustible ni experiencia. La distancia horizontal máxima es de 4096 bloques por defecto."
+      "text": "Cualquier jugador puede cruzar un par activo. Deja espacio y suelo firme en ambas salidas. El alcance horizontal es de 4096 bloques por defecto. Tras un viaje, espera un segundo antes de volver a entrar."
     },
     {
       "type": "text",
@@ -27,7 +27,7 @@
     {
       "type": "text",
       "title": "Otros viajes",
-      "text": "Un portal une dos lugares fijos. Lleva un $(l:hexalia:content/idols#warping_idol)Ídolo de teletransporte$(/l) para alcanzar al jugador vinculado en tu dimensión, o bebe el $(l:hexalia:content/brews#homestead)Brebaje del hogar$(/l) para regresar a tu punto de reaparición incluso desde otra dimensión."
+      "text": "Los portales y el $(l:hexalia:content/idols#warping_idol)Ídolo de Teletransporte$(/l) eluden Sellasendas. El $(l:hexalia:content/brews#homestead)Brebaje del Hogar$(/l) te lleva a tu punto de reaparición, incluso desde otra dimensión."
     }
   ]
 }

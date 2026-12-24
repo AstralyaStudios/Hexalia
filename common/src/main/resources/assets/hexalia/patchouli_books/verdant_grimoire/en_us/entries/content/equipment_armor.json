@@ -32,7 +32,12 @@
       "type": "text",
       "title": "Talismans & Charms",
       "anchor": "accessories",
-      "text": "Hold an accessory in your off hand to activate its effects, or equip it in its corresponding slot if your pack provides one. Rings, necklaces, and charms use their respective accessory slots.$(br2)Can be found while exploring structure chests, including dungeons, desert pyramids, jungle temples, mineshafts, strongholds, ruined portals, woodland mansions, ancient cities, and Herbalist Huts."
+      "text": "Activate an accessory by holding it in your off hand. If your pack adds accessory slots, equip rings, necklaces and charms in their matching slots."
+    },
+    {
+      "type": "text",
+      "title": "Finding Accessories",
+      "text": "Look for accessories in chests in dungeons, desert pyramids, jungle temples, mineshafts, strongholds, ruined portals, woodland mansions, ancient cities, and Herbalist Huts."
     },
     {
       "type": "spotlight",

@@ -19,7 +19,7 @@
       "type": "text",
       "title": "Cocción",
       "anchor": "cooking",
-      "text": "Mantén encendido el caldero. Recoge los brebajes de Hexalia con frascos rústicos. Para las pociones normales, ten en la mano suficientes frascos de cristal para toda la tanda. Antes de la cocción puedes retirar ingredientes con la mano vacía."
+      "text": "Mantén encendido el caldero. Recoge los brebajes con frascos rústicos. Para pociones normales, sostén un frasco de cristal por cada poción de la tanda. Antes de cocinar, retira ingredientes con la mano vacía."
     },
     {
       "type": "text",
@@ -31,7 +31,7 @@
       "type": "text",
       "title": "Cocción excesiva",
       "anchor": "overcooking",
-      "text": "Si dejas un brebaje terminado demasiado tiempo al fuego, obtendrás menos raciones."
+      "text": "Si dejas la mezcla lista en el caldero encendido, quedará una sola ración. Apaga el fuego para detener la sobrecocción."
     },
     {
       "type": "text",
@@ -41,8 +41,8 @@
     },
     {
       "type": "text",
-      "title": "Velo evanescente",
-      "text": "Mezcla un frasco de savia de distorsión, una membrana de fantasma y un helecho fantasma. Recoge el brebaje con un frasco rústico y bébelo para atravesar paredes en horizontal durante un breve tiempo."
+      "title": "Velo Evanescente",
+      "text": "Mezcla un frasco de savia de distorsión, una membrana de fantasma y un helecho fantasma. Recoge el $(l:hexalia:content/brews#brew_of_fading_veil)Brebaje de Velo Evanescente$(/l) con un frasco rústico."
     },
     {
       "type": "hexalia:recipe_page",

@@ -7,7 +7,7 @@
     {
       "type": "text",
       "title": "Polillas de Seda",
-      "text": "Las Polillas de Seda viven en los bosques e inician el camino hacia el equipo de seda. También se pueden obtener mediante $(l:hexalia:core_mechanics/natures_ritual#sacrifice)Invocación$(/l), que requiere un alma ofrecida con el Athame."
+      "text": "Las Polillas de Seda viven en los bosques e inician el camino hacia el equipo de seda. También se pueden obtener mediante $(l:hexalia:core_mechanics/natures_ritual#sacrifice)Invocación$(/l), que requiere un alma ofrecida con el Atame."
     },
     {
       "type": "text",
@@ -36,7 +36,7 @@
       "type": "text",
       "title": "Recursos de seda",
       "anchor": "resources",
-      "text": "El ciclo de las polillas da Fibra de Seda. Úsala para fabricar $(l:hexalia:content/equipment_armor#silkweave)Silkweave$(/l) y mejora ese equipo a $(l:hexalia:content/equipment_armor#moonweave)Moonweave$(/l) mediante $(l:hexalia:core_mechanics/celestial_infusion)Rituales Celestiales$(/l)."
+      "text": "El ciclo de las polillas da Fibra de Seda. Úsala para fabricar equipo de $(l:hexalia:content/equipment_armor#silkweave)Trama de Seda$(/l) y mejóralo a $(l:hexalia:content/equipment_armor#moonweave)Trama Lunar$(/l) mediante $(l:hexalia:core_mechanics/celestial_infusion)Rituales Celestiales$(/l)."
     }
   ]
 }
