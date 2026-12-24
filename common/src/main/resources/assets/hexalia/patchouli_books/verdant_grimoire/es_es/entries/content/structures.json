@@ -10,19 +10,19 @@
         "hexalia:textures/gui/patchouli/herbalist_hut.png"
       ],
       "title": "Cabaña del Herbolario",
-      "text": "Un taller apartado que aparece en biomas de $(bold)pantano$() y $(bold)pantano de manglares$(). Puede ofrecer hierbas, cultivos y materiales de cultivo a quien empieza en la brujería."
+      "text": "Un taller de madera de sauce se alza entre los humedales."
     },
     {
       "type": "spotlight",
       "item": "minecraft:map",
       "title": "Dónde encontrarla",
       "anchor": "herbalist_hut",
-      "text": "Busca una pequeña cabaña escondida entre la vegetación del pantano. Cerca puede haber suelo imbuido y plantas útiles."
+      "text": "Busca las hojas de sauce que cuelgan alrededor de la cabaña en los pantanos."
     },
     {
       "type": "text",
       "title": "Contenido",
-      "text": "En su interior y alrededores encontrarás flora mágica y recursos tempranos para cultivar."
+      "text": "Los estantes, los tarros de hierbas y un caldero pequeño señalan el rincón de trabajo. Busca un cofre entre las provisiones."
     },
     {
       "type": "text",

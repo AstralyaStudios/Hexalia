@@ -42,6 +42,23 @@
       "title": "Nesting Block",
       "anchor": "nesting_block",
       "text": "A block used in Silk Moth farming. It attracts egg laying and stores hatched silkworms for later extraction."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:veilroot",
+      "title": "Veilroot",
+      "anchor": "veilroot",
+      "text": "Use Veilroot on the side of the lower of two stacked logs, leaving both spaces beside them clear. Anyone can step through. Only the maker can cycle its three affinities with a Hex Focus or sneak with the focus to remove it."
+    },
+    {
+      "type": "text",
+      "title": "Gateway Pairs",
+      "text": "Exactly two gateways from the same maker must share an affinity in one dimension. A third makes the connection unstable. Keep the exits clear and within 4,096 horizontal blocks of one another by default."
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:veilroot_from_ritual_table",
+      "layout": "ritual_table"
     }
   ]
 }

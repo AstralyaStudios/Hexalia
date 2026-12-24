@@ -7,7 +7,7 @@
     {
       "type": "text",
       "title": "Ídolos",
-      "text": "Los ídolos influyen en el clima y purifican objetos. Se elaboran a partir de un Ídolo de Seda y materiales herbales."
+      "text": "Los ídolos influyen en el clima y purifican objetos. Cada uno nace de un Ídolo de Seda."
     },
     {
       "type": "text",
@@ -47,6 +47,13 @@
       "type": "text",
       "title": "Uso",
       "text": "Prepara el ídolo adecuado antes de emprender tu viaje."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:warping_idol",
+      "title": "Ídolo de Teletransporte",
+      "anchor": "warping_idol",
+      "text": "Agáchate y usa un ídolo de seda sin vínculo sobre otro jugador vivo para vincularlo. Combínalo con un frasco de savia de distorsión. El ídolo te lleva a un lugar seguro cerca de ese jugador si sigue vivo, conectado y en tu dimensión. En supervivencia, el viaje te devuelve el ídolo de seda con su vínculo intacto."
     }
   ]
 }

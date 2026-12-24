@@ -66,6 +66,20 @@
       "item": "hexalia:ancient_seed",
       "title": "Potencial",
       "text": "Un $(l:hexalia:core_mechanics/natures_ritual)Ritual de la Naturaleza$(/l) puede transformar la Semilla Antigua en algo poderoso."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:flowering_cottonwood_leaves",
+      "title": "Hojas de álamo en flor",
+      "anchor": "flowering_cottonwood_leaves",
+      "text": "Los amentos pueden colgar tanto de las hojas de álamo comunes como de las que están en flor. Busca las flores entre las ramas."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:hanging_willow_leaves",
+      "title": "Hojas de sauce colgantes",
+      "anchor": "hanging_willow_leaves",
+      "text": "Bajo las hojas del sauce crecen largas cortinas de follaje. Aplica polvo de hueso en la punta para que crezcan un bloque hacia abajo si hay espacio."
     }
   ]
 }

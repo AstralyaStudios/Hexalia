@@ -62,6 +62,25 @@
       "type": "text",
       "title": "On Mastery",
       "text": "Each plant serves a different purpose, from shaping terrain to protecting life. Understanding their effects allows for powerful environmental control when used with intent."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:waylock",
+      "title": "Waylock",
+      "anchor": "waylock",
+      "text": "Wake or quiet the plant with a Hex Focus. An active Waylock draws ender pearl and random teleports toward itself if either end lies within 24 blocks by default. Gateways, Warping Idols and travel between dimensions escape its pull."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:bottle_of_warp_sap",
+      "title": "Bottle of Warp Sap",
+      "anchor": "bottle_of_warp_sap",
+      "text": "Each intercepted journey feeds the Waylock. By default it counts one charge every five seconds at most. After five charges, use a glass bottle on the plant to gather its sap."
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:waylock_from_ritual_table",
+      "layout": "ritual_table"
     }
   ]
 }

@@ -42,6 +42,23 @@
       "title": "Bloque Nido",
       "anchor": "nesting_block",
       "text": "Atrae a las Polillas de Seda para que pongan huevos y guarda los gusanos recién nacidos hasta que los recojas."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:veilroot",
+      "title": "Raíz del velo",
+      "anchor": "veilroot",
+      "text": "Usa una raíz del velo en el costado del tronco inferior de dos troncos apilados. Deja libres ambos espacios a su lado. Cualquiera puede cruzar. Solo quien abrió el portal puede alternar sus tres afinidades con un Foco Hex o retirarlo usando el foco al agacharse."
+    },
+    {
+      "type": "text",
+      "title": "Pares de portales",
+      "text": "Para enlazarse, exactamente dos portales de un mismo creador deben compartir afinidad y dimensión. Un tercero vuelve inestable el enlace. Deja espacio en las salidas. Por defecto, la distancia horizontal máxima es de 4096 bloques."
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:veilroot_from_ritual_table",
+      "layout": "ritual_table"
     }
   ]
 }

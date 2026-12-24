@@ -66,6 +66,20 @@
       "item": "hexalia:ancient_seed",
       "title": "Potential",
       "text": "Through $(l:hexalia:core_mechanics/natures_ritual)Nature's Ritual$(/l), the Ancient Seed can be transformed into powerful outcomes, making it a valuable find for those who uncover it."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:flowering_cottonwood_leaves",
+      "title": "Flowering Cottonwood Leaves",
+      "anchor": "flowering_cottonwood_leaves",
+      "text": "Catkins can hang beneath both flowering and ordinary Cottonwood Leaves. Look among the branches for patches of blossom."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:hanging_willow_leaves",
+      "title": "Hanging Willow Leaves",
+      "anchor": "hanging_willow_leaves",
+      "text": "Willow leaves shelter long strands that grow down into open air. A little bone meal on the tip lengthens a strand by one block."
     }
   ]
 }

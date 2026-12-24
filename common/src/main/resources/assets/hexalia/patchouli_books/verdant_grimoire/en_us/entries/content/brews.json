@@ -74,6 +74,18 @@
       "type": "text",
       "title": "On Discovery",
       "text": "Brews are best discovered through experimentation. Use recipe viewers for exact ingredient combinations."
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_fading_veil",
+      "title": "Brew of Fading Veil",
+      "anchor": "brew_of_fading_veil",
+      "text": "Brew Warp Sap, Phantom Membrane and Ghost Fern in a Small Cauldron to walk sideways through most walls. If the veil lifts inside stone, it seeks safe footing within three blocks, favoring your own height, then tries your last safe spot. Bedrock resists the veil throughout."
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_fading_veil_from_small_cauldron",
+      "layout": "small_cauldron"
     }
   ]
 }
