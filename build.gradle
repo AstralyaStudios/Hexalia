@@ -30,6 +30,13 @@ allprojects {
     version = rootProject.mod_version
 }
 
+def recipeViewer = providers.gradleProperty('recipe_viewer').getOrElse('none')
+if (!(recipeViewer in ['none', 'jei', 'rei', 'emi'])) {
+    throw new GradleException("Invalid recipe_viewer '${recipeViewer}'. Use none, jei, rei, or emi.")
+}
+
+def patchouliRuntime = providers.gradleProperty('patchouli_runtime').map { it.toBoolean() }.getOrElse(false)
+
 subprojects {
     apply plugin: 'dev.architectury.loom'
     apply plugin: 'architectury-plugin'
@@ -61,6 +68,14 @@ subprojects {
             content {
                 includeGroup 'mezz.jei'
                 includeGroup 'vazkii.patchouli'
+            }
+        }
+        maven {
+            name = 'Shedaniel'
+            url = 'https://maven.shedaniel.me/'
+            content {
+                includeGroup 'me.shedaniel'
+                includeGroup 'me.shedaniel.cloth'
             }
         }
         maven {
@@ -102,7 +117,42 @@ subprojects {
         silentMojangMappingsLicense()
     }
 
+    def viewerPlatform = project.name
     dependencies {
+        if (viewerPlatform != 'common') {
+            if (patchouliRuntime) {
+                modLocalRuntime("vazkii.patchouli:Patchouli:${rootProject.patchouli_version}-${viewerPlatform.toUpperCase(Locale.ROOT)}") {
+                    // Fabric already supplies its own newer Fabric API.
+                    exclude group: 'net.fabricmc.fabric-api', module: 'fabric-api'
+                }
+            }
+            switch (recipeViewer) {
+                case 'jei':
+                    modLocalRuntime("mezz.jei:jei-${rootProject.minecraft_version}-${viewerPlatform}:${rootProject.jei_version}") {
+                        transitive = false
+                    }
+                    break
+                case 'rei':
+                    modLocalRuntime("me.shedaniel:RoughlyEnoughItems-${viewerPlatform}:${rootProject.rei_version}") {
+                        transitive = false
+                    }
+                    if (viewerPlatform == 'fabric') {
+                        modLocalRuntime("me.shedaniel:error-notifier-fabric:${rootProject.rei_error_notifier_version}") {
+                            transitive = false
+                        }
+                        modLocalRuntime("me.shedaniel.cloth:basic-math:${rootProject.rei_basic_math_version}") {
+                            transitive = false
+                        }
+                    }
+                    break
+                case 'emi':
+                    modLocalRuntime("dev.emi:emi-${viewerPlatform}:${rootProject.emi_version}") {
+                        transitive = false
+                    }
+                    break
+            }
+        }
+
         minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
         mappings loom.layered {
             officialMojangMappings()
