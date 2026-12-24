@@ -43,7 +43,7 @@
       "type": "text",
       "title": "Invocación",
       "anchor": "sacrifice",
-      "text": "La Invocación usa la misma Mesa y ofrendas, además de cultivos maduros cercanos y un alma. Tras aceptar las ofrendas, espera a que derrotes una criatura viva cercana con un $(l:hexalia:content/tools#athame)Athame$(/l). Los cultivos elegidos solo retroceden cuando aparece la criatura invocada."
+      "text": "La Invocación usa la misma Mesa y ofrendas, además de cultivos maduros cercanos y un alma. Tras aceptar las ofrendas, espera a que derrotes una criatura viva cercana con un $(l:hexalia:content/tools#athame)Atame$(/l). Los cultivos elegidos solo retroceden cuando aparece la criatura invocada."
     },
     {
       "type": "text",
@@ -53,7 +53,7 @@
     {
       "type": "text",
       "title": "Raíces del viaje",
-      "text": "Cultiva $(l:hexalia:core_mechanics/enchanted_plants#waylock)Waylock$(/l) a partir de una flor celestial con cinco cultivos maduros. Su savia es una ofrenda para la $(l:hexalia:content/blocks_functional#veilroot)raíz del velo$(/l): coloca un brote de sauce en la mesa junto a siete cultivos maduros. Consulta las ofrendas en la entrada de cada planta."
+      "text": "Cultiva $(l:hexalia:core_mechanics/enchanted_plants#waylock)Sellasendas$(/l) a partir de una flor celestial con cinco cultivos maduros. Su savia es una ofrenda para la $(l:hexalia:content/blocks_functional#veilroot)raíz del velo$(/l): coloca un brote de sauce en la mesa junto a siete cultivos maduros. Consulta las ofrendas en la entrada de cada planta."
     },
     {
       "type": "hexalia:recipe_page",

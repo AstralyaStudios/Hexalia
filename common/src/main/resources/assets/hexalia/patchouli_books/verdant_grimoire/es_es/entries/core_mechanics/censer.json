@@ -25,7 +25,7 @@
       "type": "text",
       "title": "Velo de los No Muertos",
       "anchor": "undead_veil",
-      "text": "$(l:hexalia:resources/herbs#ghost_fern)Helecho Fantasma$(/l) + $(l:hexalia:resources/herbs#spirit_bloom)Flor Espiritual$(/l)$(br2)Apacigua a los no muertos cercanos."
+      "text": "$(l:hexalia:resources/herbs#ghost_fern)Helecho Fantasma$(/l) + $(l:hexalia:resources/herbs#spirit_bloom)Flor Espiritual$(/l)$(br2)Impide que los no muertos cercanos fijen objetivos."
     },
     {
       "type": "text",
@@ -37,25 +37,25 @@
       "type": "text",
       "title": "Reposo del Minero",
       "anchor": "miners_respite",
-      "text": "$(l:hexalia:resources/herbs#dreamshroom)Dreamshroom$(/l) + $(l:hexalia:resources/herbs#spirit_bloom)Flor Espiritual$(/l)$(br2)Otorga Visión Nocturna y Prisa II; también puede reparar yunques dañados."
+      "text": "$(l:hexalia:resources/herbs#dreamshroom)Flor de Ensueño$(/l) + $(l:hexalia:resources/herbs#spirit_bloom)Flor Espiritual$(/l)$(br2)Otorga Visión Nocturna y Prisa II; también puede reparar yunques dañados."
     },
     {
       "type": "text",
       "title": "Memoria de las Mareas",
       "anchor": "tides_memory",
-      "text": "$(l:hexalia:resources/herbs#dreamshroom)Dreamshroom$(/l) + $(l:hexalia:resources/herbs#siren_kelp)Alga de Sirena$(/l)$(br2)Ofrece botín acuático en grandes masas de agua y puede invocar un guardián."
+      "text": "$(l:hexalia:resources/herbs#dreamshroom)Flor de Ensueño$(/l) + $(l:hexalia:resources/herbs#siren_kelp)Alga de Sirena$(/l)$(br2)Ofrece botín acuático en grandes masas de agua y puede invocar un guardián."
     },
     {
       "type": "text",
       "title": "Deriva Fantasmal",
       "anchor": "phantom_drift",
-      "text": "$(l:hexalia:resources/herbs#dreamshroom)Dreamshroom$(/l) + $(l:hexalia:resources/herbs#ghost_fern)Helecho Fantasma$(/l)$(br2)Guía los objetos sueltos cercanos hasta contenedores adecuados."
+      "text": "$(l:hexalia:resources/herbs#dreamshroom)Flor de Ensueño$(/l) + $(l:hexalia:resources/herbs#ghost_fern)Helecho Fantasma$(/l)$(br2)Guarda los objetos cercanos en recipientes que los admitan. Lo que no cabe queda fuera."
     },
     {
       "type": "text",
       "title": "Floración Marchita",
       "anchor": "blighted_bloom",
-      "text": "$(l:hexalia:resources/herbs#witchweed)Hierba Bruja$(/l) + $(l:hexalia:resources/herbs#dreamshroom)Dreamshroom$(/l)$(br2)Extiende micelio, hace brotar setas y rara vez transforma una vaca en champiñaca."
+      "text": "$(l:hexalia:resources/herbs#witchweed)Hierba Bruja$(/l) + $(l:hexalia:resources/herbs#dreamshroom)Flor de Ensueño$(/l)$(br2)Extiende micelio, hace brotar setas y rara vez transforma una vaca en champiñaca."
     },
     {
       "type": "text",
@@ -67,7 +67,7 @@
       "type": "text",
       "title": "Calma Marchita",
       "anchor": "withering_calm",
-      "text": "$(l:hexalia:resources/herbs#witchweed)Hierba Bruja$(/l) + $(l:hexalia:resources/herbs#ghost_fern)Helecho Fantasma$(/l)$(br2)Aplica Wither II y apacigua a las criaturas afectadas que no son no muertas."
+      "text": "$(l:hexalia:resources/herbs#witchweed)Hierba Bruja$(/l) + $(l:hexalia:resources/herbs#ghost_fern)Helecho Fantasma$(/l)$(br2)Aplica Wither II e impide que las criaturas vivas cercanas fijen objetivos."
     },
     {
       "type": "text",

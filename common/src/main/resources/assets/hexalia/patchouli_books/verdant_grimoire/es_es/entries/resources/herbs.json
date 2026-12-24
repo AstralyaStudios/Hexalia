@@ -25,9 +25,9 @@
     {
       "type": "spotlight",
       "item": "hexalia:dreamshroom",
-      "title": "Dreamshroom",
+      "title": "Flor de Ensueño",
       "anchor": "dreamshroom",
-      "text": "Dreamshroom es un hongo mágico relacionado con los sueños, la visión y el movimiento. Puede refinarse en Pasta Onírica."
+      "text": "La Flor de Ensueño es un hongo mágico relacionado con los sueños, la visión y el movimiento. Puede refinarse en Pasta Onírica."
     },
     {
       "type": "spotlight",
@@ -41,7 +41,7 @@
       "item": "hexalia:siren_kelp",
       "title": "Alga de Sirena",
       "anchor": "siren_kelp",
-      "text": "El Alga de Sirena se refina en Pasta de Sirena y se emplea en preparaciones relacionadas con el agua.$(br2)El Alga de Sirena puede plantarse en bloques llenos de agua sobre superficies adecuadas. Para propagarla, plántala sobre Tierra Infundida y aplica polvo de hueso. Puede extenderse a espacios submarinos cercanos, aunque no siempre tendrá éxito. No se propaga de forma natural."
+      "text": "Se refina en Pasta de Sirena. Plántala bajo el agua sobre una superficie adecuada. Sobre Tierra Infundida, el polvo de hueso puede extenderla a espacios submarinos cercanos."
     },
     {
       "type": "spotlight",

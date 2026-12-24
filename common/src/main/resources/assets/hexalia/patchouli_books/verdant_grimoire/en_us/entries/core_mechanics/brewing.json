@@ -19,7 +19,7 @@
       "type": "text",
       "title": "On Cooking",
       "anchor": "cooking",
-      "text": "Keep the cauldron lit. Draw Hexalia brews with Rustic Bottles. For regular potions, hold enough Glass Bottles for the entire batch. An empty hand removes loose ingredients before cooking."
+      "text": "Keep the cauldron lit. Draw brews with Rustic Bottles. For regular potions, hold one Glass Bottle per potion in the batch. Use an empty hand to remove loose ingredients before cooking."
     },
     {
       "type": "text",
@@ -31,7 +31,7 @@
       "type": "text",
       "title": "Overcooking",
       "anchor": "overcooking",
-      "text": "Leaving a finished brew unattended will degrade its quality, reducing the yield. Careful timing ensures the best results."
+      "text": "A finished mixture left over heat drops to one serving. Extinguish the cauldron to pause overcooking."
     },
     {
       "type": "text",
@@ -42,7 +42,7 @@
     {
       "type": "text",
       "title": "Fading Veil",
-      "text": "Mix a Bottle of Warp Sap, a Phantom Membrane and Ghost Fern. Collect the brew with a Rustic Bottle. Drink it to pass horizontally through most walls for a short time."
+      "text": "Mix a Bottle of Warp Sap, a Phantom Membrane and Ghost Fern. Collect the $(l:hexalia:content/brews#brew_of_fading_veil)Brew of Fading Veil$(/l) with a Rustic Bottle."
     },
     {
       "type": "hexalia:recipe_page",

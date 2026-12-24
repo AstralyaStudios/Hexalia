@@ -18,8 +18,8 @@
     {
       "type": "spotlight",
       "item": "hexalia:bogshade_boots",
-      "title": "Botas Bogshade",
-      "text": "Las Botas Bogshade facilitan el paso por humedales: mejoran el movimiento en el agua y el barro, y te ayudan a subir o saltar en aguas poco profundas."
+      "title": "Botas de Sombra del Pantano",
+      "text": "Las Botas de Sombra del Pantano facilitan el paso por humedales: mejoran el movimiento en el agua y el barro, y te ayudan a subir o saltar en aguas poco profundas."
     },
     {
       "type": "spotlight",
@@ -31,7 +31,12 @@
       "type": "text",
       "title": "Talismanes y amuletos",
       "anchor": "accessories",
-      "text": "Lleva un accesorio en la mano secundaria para activar sus efectos o equípalo en su ranura correspondiente si tu modpack dispone de ella. Los anillos, collares y amuletos utilizan sus respectivas ranuras.$(br2)Se pueden encontrar al explorar cofres de estructuras, incluidas mazmorras, pirámides del desierto, templos de la jungla, minas abandonadas, fortalezas, portales en ruinas, mansiones del bosque, ciudades antiguas y cabañas de herborista."
+      "text": "Activa un accesorio llevándolo en la mano secundaria. Si tu modpack añade ranuras de accesorios, equipa los anillos, collares y amuletos en su ranura correspondiente."
+    },
+    {
+      "type": "text",
+      "title": "Dónde encontrar accesorios",
+      "text": "Busca accesorios en cofres de mazmorras, pirámides del desierto, templos de la jungla, minas abandonadas, fortalezas, portales en ruinas, mansiones del bosque, ciudades antiguas y cabañas de herborista."
     },
     {
       "type": "spotlight",
@@ -49,7 +54,7 @@
         "hexalia:wyrd_feather"
       ],
       "title": "Corazón y pluma",
-      "text": "El Racimo de Corazón de Bruja concede dos corazones extra. La Pluma Wyrd puede protegerte de un golpe o proyectil.$(br2)Se encuentran en cofres de estructuras."
+      "text": "El Racimo de Corazón de Bruja concede dos corazones extra. La Pluma del Destino puede protegerte de un golpe o proyectil.$(br2)Se encuentran en cofres de estructuras."
     },
     {
       "type": "spotlight",
@@ -65,7 +70,7 @@
         "hexalia:silkweave_bindings",
         "hexalia:silkweave_footwraps"
       ],
-      "title": "Conjunto Silkweave",
+      "title": "Conjunto de Trama de Seda",
       "anchor": "silkweave",
       "text": "Un conjunto ligero que aumenta la resistencia al daño mágico con cada pieza. El conjunto completo otorga una bonificación adicional."
     },
@@ -77,15 +82,15 @@
         "hexalia:moonweave_bindings",
         "hexalia:moonweave_footwraps"
       ],
-      "title": "Conjunto Moonweave",
+      "title": "Conjunto de Trama Lunar",
       "anchor": "moonweave",
-      "text": "Refina cada pieza Silkweave mediante un Ritual Celestial para obtener Moonweave. El conjunto protege de la magia y prolonga los brebajes."
+      "text": "Refina cada pieza de Trama de Seda mediante un Ritual Celestial para obtener equipo de Trama Lunar. El conjunto protege de la magia y prolonga los brebajes."
     },
     {
       "type": "text",
-      "title": "Conjunto Bloomwrap",
+      "title": "Conjunto del Manto Floral",
       "anchor": "bloomwrap",
-      "text": "Cada pieza Bloomwrap ofrece un don distinto; combínalas según lo que necesites."
+      "text": "Cada pieza del Manto Floral ofrece un don distinto; combínalas según lo que necesites."
     },
     {
       "type": "spotlight",

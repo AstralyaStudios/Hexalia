@@ -25,7 +25,7 @@
     {
       "type": "spotlight",
       "item": "hexalia:sunfire_tomato",
-      "title": "Tomate Solar",
+      "title": "Tomate Solífugo",
       "anchor": "sunfire_tomato",
       "text": "Un cultivo de clima cálido que crece en las sabanas. Sus frutos sirven para preparar comidas especiadas."
     },
@@ -46,16 +46,16 @@
     {
       "type": "spotlight",
       "item": "hexalia:galeberries",
-      "title": "Galeberries",
+      "title": "Bayas del Vendaval",
       "anchor": "galeberries",
-      "text": "Las Galeberries no crecen de forma natural: se obtienen mediante un $(l:hexalia:core_mechanics/celestial_infusion)Ritual Celestial$(/l). Sirven para preparar alimentos ligados a la percepción."
+      "text": "Las Bayas del Vendaval no crecen de forma natural: se obtienen mediante un $(l:hexalia:core_mechanics/celestial_infusion)Ritual Celestial$(/l). Sirven para preparar alimentos ligados a la percepción."
     },
     {
       "type": "spotlight",
       "item": "hexalia:rabbage",
-      "title": "Rabbage",
+      "title": "Lechurrabia",
       "anchor": "rabbage",
-      "text": "Rabbage se obtiene mediante un $(l:hexalia:core_mechanics/natures_ritual)Ritual de la Naturaleza$(/l). Puede servir tanto de alimento como de herramienta."
+      "text": "La Lechurrabia se obtiene mediante un $(l:hexalia:core_mechanics/natures_ritual)Ritual de la Naturaleza$(/l). Puede servir tanto de alimento como de herramienta."
     },
     {
       "type": "hexalia:recipe_page",

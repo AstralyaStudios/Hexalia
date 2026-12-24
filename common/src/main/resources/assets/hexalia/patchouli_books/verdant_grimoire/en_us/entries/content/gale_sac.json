@@ -1,0 +1,21 @@
+{
+  "name": "Gale Sac",
+  "icon": "hexalia:gale_sac",
+  "category": "hexalia:content",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "A wind burst knocks creatures back and deals 4 damage within 3 blocks. It clears cobwebs in that radius without drops where you can break them."
+    },
+    {
+      "type": "text",
+      "title": "Crafting",
+      "text": "Craft with Galeberries, Leather, and a Wind Charge in any order."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hexalia:gale_sac"
+    }
+  ]
+}

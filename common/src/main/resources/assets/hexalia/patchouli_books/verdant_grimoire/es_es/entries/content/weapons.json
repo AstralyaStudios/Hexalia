@@ -12,13 +12,13 @@
     {
       "type": "spotlight",
       "item": "hexalia:kelpweave_blade",
-      "title": "Hoja Kelpweave",
+      "title": "Espada de Algas",
       "text": "Ralentiza a tus enemigos y te ayuda a moverte con rapidez por el agua y bajo la lluvia."
     },
     {
       "type": "spotlight",
       "item": "hexalia:cinderhew",
-      "title": "Cinderhew",
+      "title": "Cortascuas",
       "anchor": "cinderhew",
       "text": "Esta hacha causa daño de fuego y prende brevemente a su objetivo. Puedes lanzarla; tras golpear o caer, regresa a tu inventario. Úsala agachado sobre un tronco para convertirlo en carbón vegetal."
     },

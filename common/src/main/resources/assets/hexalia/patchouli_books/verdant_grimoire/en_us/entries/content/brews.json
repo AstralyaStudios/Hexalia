@@ -77,9 +77,14 @@
     {
       "type": "spotlight",
       "item": "hexalia:brew_of_fading_veil",
-      "title": "Fading Veil",
+      "title": "Brew of Fading Veil",
       "anchor": "brew_of_fading_veil",
-      "text": "Brew Warp Sap, Phantom Membrane and Ghost Fern in a Small Cauldron to walk sideways through most walls. If the veil lifts inside stone, it seeks safe footing within three blocks, favoring your own height, then tries your last safe spot. Bedrock resists the veil throughout."
+      "text": "Pass horizontally through most walls for 20 seconds. Bedrock blocks your passage."
+    },
+    {
+      "type": "text",
+      "title": "When the Veil Fades",
+      "text": "If you are still inside a block, the veil looks for safe footing within three blocks, favoring your height. If it finds none, it tries your last safe spot. Bedrock also blocks this return."
     },
     {
       "type": "hexalia:recipe_page",

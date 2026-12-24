@@ -30,6 +30,13 @@
       "text": "Otorga Regeneración durante un breve periodo."
     },
     {
+      "type": "spotlight",
+      "item": "hexalia:brineglow_salve",
+      "title": "Ungüento de resplandor salino",
+      "anchor": "brineglow",
+      "text": "Mejora la visión y el minado bajo el agua durante 90 segundos. $(l:hexalia:content/brineglow_salve)Ver el ungüento$(/l)."
+    },
+    {
       "type": "text",
       "title": "Preparación",
       "text": "Guarda algunos ungüentos para cuando necesites actuar con rapidez."

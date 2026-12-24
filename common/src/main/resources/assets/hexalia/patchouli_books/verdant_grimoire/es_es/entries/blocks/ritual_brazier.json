@@ -8,7 +8,7 @@
       "type": "spotlight",
       "item": "hexalia:ritual_brazier",
       "title": "Brasero Ritual",
-      "text": "Los Braseros Rituales sostienen ofrendas para los $(l:hexalia:core_mechanics/natures_ritual)Rituales de la Naturaleza y la Invocación$(/l), y para los $(l:hexalia:core_mechanics/celestial_infusion)Rituales Celestiales$(/l). Agáchate y usa un $(l:hexalia:content/tools#athame)Athame$(/l) sobre tablones para crear uno."
+      "text": "Los Braseros Rituales sostienen ofrendas para los $(l:hexalia:core_mechanics/natures_ritual)Rituales de la Naturaleza y la Invocación$(/l), y para los $(l:hexalia:core_mechanics/celestial_infusion)Rituales Celestiales$(/l). Agáchate y usa un $(l:hexalia:content/tools#athame)Atame$(/l) sobre tablones para crear uno."
     },
     {
       "type": "text",

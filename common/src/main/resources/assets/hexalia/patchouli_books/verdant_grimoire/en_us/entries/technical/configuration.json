@@ -19,7 +19,7 @@
       "type": "text",
       "title": "Tools & Effects",
       "anchor": "tools",
-      "text": "Defaults:$(li)Mandrake: 5-block scream, 8-second stun$(li)Throwable sacs: 8 seconds$(li)Siphon: 5 blocks$(li)Bleeding: 0.5 damage$(li)Cacofey: harvests within 16 blocks"
+      "text": "Defaults:$(li)Mandrake: 5-block scream, 8-second stun$(li)Timed sac effects: 8 seconds$(li)Siphon: 5 blocks$(li)Bleeding: 0.5 damage$(li)Cacofey: harvests within 16 blocks"
     },
     {
       "type": "text",
@@ -31,7 +31,7 @@
       "type": "text",
       "title": "Client Settings",
       "anchor": "client",
-      "text": "Celestial Bloom particles are enabled by default."
+      "text": "Ghost Fern, Celestial Bloom and Dreamshroom particles are enabled by default. Each has its own switch."
     },
     {
       "type": "text",

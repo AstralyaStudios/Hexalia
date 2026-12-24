@@ -1,0 +1,21 @@
+{
+  "name": "Saco de Vendaval",
+  "icon": "hexalia:gale_sac",
+  "category": "hexalia:content",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "La ráfaga empuja a las criaturas e inflige 4 puntos de daño en un radio de 3 bloques. Rompe las telarañas que puedas quitar, sin soltar objetos."
+    },
+    {
+      "type": "text",
+      "title": "Fabricación",
+      "text": "Combina Bayas del Vendaval, cuero y una carga de viento en cualquier orden."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hexalia:gale_sac"
+    }
+  ]
+}

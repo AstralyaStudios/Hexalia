@@ -26,23 +26,23 @@
     {
       "type": "spotlight",
       "item": "hexalia:nautilite",
-      "title": "Nautilite",
+      "title": "Nautilita",
       "anchor": "nautilite",
-      "text": "Activa Nautilite con un Foco Hex para obtener Poder del Canalizador y librarte de Fatiga Minera. También perjudica a guardianes y ahogados cercanos."
+      "text": "Activa la Nautilita con un Foco Hex para obtener Poder del Canalizador y librarte de Fatiga Minera. También perjudica a guardianes y ahogados cercanos."
     },
     {
       "type": "spotlight",
       "item": "hexalia:windsong",
-      "title": "Windsong",
+      "title": "Canción de Viento",
       "anchor": "windsong",
-      "text": "Activa Windsong con un Foco Hex para detener proyectiles que entren en su área."
+      "text": "Activa la Canción de Viento con un Foco Hex para detener proyectiles que entren en su área."
     },
     {
       "type": "spotlight",
       "item": "hexalia:astrylis",
-      "title": "Astrylis",
+      "title": "Astrilia",
       "anchor": "astrylis",
-      "text": "Activa Astrylis con un Cristal Celestial para acelerar los cultivos y brotes cercanos."
+      "text": "Activa la Astrilia con un Cristal Celestial para acelerar los cultivos y brotes cercanos."
     },
     {
       "type": "spotlight",
@@ -54,9 +54,9 @@
     {
       "type": "spotlight",
       "item": "hexalia:aegiflora",
-      "title": "Aegiflora",
+      "title": "Egíflora",
       "anchor": "aegiflora",
-      "text": "Aegiflora impide explosiones de creepers cercanos. Tras usar su poder, se marchita y se convierte en un arbusto muerto."
+      "text": "La Egíflora impide explosiones de creepers cercanos. Tras usar su poder, se marchita y se convierte en un arbusto muerto."
     },
     {
       "type": "text",
@@ -66,16 +66,16 @@
     {
       "type": "spotlight",
       "item": "hexalia:waylock",
-      "title": "Waylock",
+      "title": "Sellasendas",
       "anchor": "waylock",
-      "text": "Usa un Foco Hex para despertar o adormecer la planta. Por defecto, atrae los viajes con perlas de ender y los teletransportes aleatorios cuyo origen o destino esté a 24 bloques o menos. Los portales de raíz del velo, los ídolos de teletransporte y los viajes entre dimensiones escapan a su influjo."
+      "text": "Activa o desactiva Sellasendas con un Foco Hex. Atrae los viajes con perlas de ender y los teletransportes aleatorios si uno de sus extremos queda a 24 bloques o menos por defecto. Los portales y los viajes entre dimensiones eluden su atracción."
     },
     {
       "type": "spotlight",
       "item": "hexalia:bottle_of_warp_sap",
-      "title": "Savia de distorsión",
+      "title": "Frasco de savia de distorsión",
       "anchor": "bottle_of_warp_sap",
-      "text": "Cada viaje interceptado alimenta al Waylock. Por defecto acumula como máximo una carga cada cinco segundos. Tras cinco cargas, usa un frasco de cristal en la planta para recoger la savia."
+      "text": "Recoge la savia con un frasco de cristal tras cinco cargas. Por defecto, solo suma una carga cada cinco segundos."
     },
     {
       "type": "hexalia:recipe_page",

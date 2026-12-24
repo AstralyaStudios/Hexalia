@@ -30,6 +30,13 @@
       "text": "Applies Regeneration for a short duration, restoring health over time."
     },
     {
+      "type": "spotlight",
+      "item": "hexalia:brineglow_salve",
+      "title": "Brineglow Salve",
+      "anchor": "brineglow",
+      "text": "Improves underwater visibility and mining for 90 seconds. $(l:hexalia:content/brineglow_salve)Brineglow Salve details$(/l)."
+    },
+    {
       "type": "text",
       "title": "On Preparation",
       "text": "Salves are faster to prepare than more complex mixtures, making them a reliable option when time and resources are limited."

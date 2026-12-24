@@ -17,7 +17,7 @@
     {
       "type": "text",
       "title": "Crossing Over",
-      "text": "Anyone can step through a working pair. Leave safe footing at both exits. Travel costs no fuel or experience, and the default limit is 4,096 blocks measured horizontally."
+      "text": "Any player can cross an active pair. Leave clear space and solid footing at both exits. The default horizontal range is 4,096 blocks. After a trip, wait one second before stepping in again."
     },
     {
       "type": "text",
@@ -27,7 +27,7 @@
     {
       "type": "text",
       "title": "Other Journeys",
-      "text": "A gateway joins two fixed places. Carry a $(l:hexalia:content/idols#warping_idol)Warping Idol$(/l) to reach its bound player in your dimension, or drink $(l:hexalia:content/brews#homestead)Homestead Brew$(/l) to return to your respawn point, even across dimensions."
+      "text": "Gateways and the $(l:hexalia:content/idols#warping_idol)Warping Idol$(/l) bypass Waylock. $(l:hexalia:content/brews#homestead)Homestead Brew$(/l) returns you to your respawn point, even across dimensions."
     }
   ]
 }
