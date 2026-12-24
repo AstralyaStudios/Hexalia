@@ -20,6 +20,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -113,8 +114,10 @@ public final class PlayerIdolItem extends Item {
         ParticleTypes.PORTAL, user.getX(), user.getY(0.5), user.getZ(), 24, 0.3, 0.5, 0.3, 0.4);
     server.playSound(
         null, user.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
-    if (!user.getAbilities().instabuild) stack.shrink(1);
-    return InteractionResultHolder.consume(stack);
+    if (user.getAbilities().instabuild) return InteractionResultHolder.consume(stack);
+    ItemStack silkIdol = new ItemStack(ModItems.SILK_IDOL.get());
+    binding.save(silkIdol);
+    return InteractionResultHolder.consume(ItemUtils.createFilledResult(stack, user, silkIdol));
   }
 
   private static boolean teleport(ServerLevel level, ServerPlayer user, Vec3 origin, Vec3 pos) {
