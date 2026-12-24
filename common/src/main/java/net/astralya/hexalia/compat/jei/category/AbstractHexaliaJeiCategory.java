@@ -1,6 +1,7 @@
 package net.astralya.hexalia.compat.jei.category;
 
 import mezz.jei.api.gui.drawable.IDrawable;
+import net.astralya.hexalia.compat.jei.util.JeiLayoutHelper;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
@@ -15,6 +16,8 @@ abstract class AbstractHexaliaJeiCategory<T> implements IRecipeCategory<T> {
   private final Component title;
   private final IDrawable icon;
   private final HexaliaRecipeGuiLayout layout;
+  private final IDrawable arrow;
+  protected final JeiLayoutHelper slots;
 
   protected AbstractHexaliaJeiCategory(
       IGuiHelper guiHelper,
@@ -26,6 +29,8 @@ abstract class AbstractHexaliaJeiCategory<T> implements IRecipeCategory<T> {
     this.title = Component.translatable(titleKey);
     this.icon = guiHelper.createDrawableItemStack(new ItemStack(iconItem));
     this.layout = layout;
+    this.arrow = guiHelper.getRecipeArrow();
+    this.slots = new JeiLayoutHelper(guiHelper);
   }
 
   @Override
@@ -60,20 +65,6 @@ abstract class AbstractHexaliaJeiCategory<T> implements IRecipeCategory<T> {
       GuiGraphics guiGraphics,
       double mouseX,
       double mouseY) {
-    guiGraphics.blit(
-        layout.texture(),
-        0,
-        0,
-        layout.textureU(),
-        layout.textureV(),
-        layout.textureWidth(),
-        layout.textureHeight(),
-        256,
-        256);
-  }
-
-  @Override
-  public boolean needsRecipeBorder() {
-    return false;
+    arrow.draw(guiGraphics, layout.arrowX(), layout.arrowY());
   }
 }

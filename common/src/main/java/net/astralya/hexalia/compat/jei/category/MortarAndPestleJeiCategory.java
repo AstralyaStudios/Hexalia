@@ -5,7 +5,6 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import net.astralya.hexalia.compat.HexaliaRecipeGuiLayout;
 import net.astralya.hexalia.compat.jei.HexaliaJeiRecipeTypes;
-import net.astralya.hexalia.compat.jei.util.JeiLayoutHelper;
 import net.astralya.hexalia.item.ModItems;
 import net.astralya.hexalia.recipe.MortarAndPestleRecipe;
 
@@ -24,7 +23,7 @@ public final class MortarAndPestleJeiCategory
   public void setRecipe(
       IRecipeLayoutBuilder builder, MortarAndPestleRecipe recipe, IFocusGroup focuses) {
     HexaliaRecipeGuiLayout layout = HexaliaRecipeGuiLayout.MORTAR_AND_PESTLE;
-    JeiLayoutHelper.addIngredientSlots(builder, recipe.ingredients(), layout);
-    JeiLayoutHelper.addOutput(builder, recipe.output(), layout);
+    slots.addIngredientSlots(builder, recipe.ingredients(), layout);
+    slots.addOutput(builder, recipe.output(), layout);
   }
 }

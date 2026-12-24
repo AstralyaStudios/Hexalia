@@ -1,6 +1,7 @@
 package net.astralya.hexalia.compat.emi;
 
 import dev.emi.emi.api.recipe.EmiRecipe;
+import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
@@ -9,6 +10,7 @@ import java.util.List;
 import net.astralya.hexalia.compat.HexaliaRecipeGuiLayout;
 import net.astralya.hexalia.compat.NaturesRitualViewerIndicator;
 import net.astralya.hexalia.compat.RitualEnergyViewerIndicator;
+import net.astralya.hexalia.item.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
@@ -139,42 +141,29 @@ public final class HexaliaEmiRecipe implements EmiRecipe {
 
   @Override
   public int getDisplayHeight() {
-    return energy == null
-        ? layout.height()
-        : RitualEnergyViewerIndicator.Y + RitualEnergyViewerIndicator.HEIGHT;
+    return layout.height();
   }
 
   @Override
   public void addWidgets(WidgetHolder widgets) {
-    widgets.addTexture(
-        layout.texture(),
-        0,
-        0,
-        layout.width(),
-        layout.height(),
-        layout.textureU(),
-        layout.textureV(),
-        layout.textureWidth(),
-        layout.textureHeight(),
-        256,
-        256);
+    widgets.addTexture(EmiTexture.EMPTY_ARROW, layout.arrowX(), layout.arrowY());
 
     if (energy != null) {
       widgets
           .addSlot(
               EmiIngredient.of(
                   net.minecraft.world.item.crafting.Ingredient.of(energy.icons().stream())),
-              4,
-              RitualEnergyViewerIndicator.Y + 2)
+              HexaliaRecipeGuiLayout.ENERGY_ICON_X,
+              HexaliaRecipeGuiLayout.ENERGY_Y - 1)
           .drawBack(false);
-      widgets.addText(energy.firstLine(), 24, RitualEnergyViewerIndicator.Y + 3, 0xA9A29C, false);
-      widgets.addText(energy.secondLine(), 24, RitualEnergyViewerIndicator.Y + 13, 0xA9A29C, false);
+      widgets.addText(energy.firstLine(), HexaliaRecipeGuiLayout.ENERGY_TEXT_X, HexaliaRecipeGuiLayout.ENERGY_FIRST_LINE_Y, 0x404040, false);
+      widgets.addText(energy.secondLine(), HexaliaRecipeGuiLayout.ENERGY_TEXT_X, HexaliaRecipeGuiLayout.ENERGY_SECOND_LINE_Y, 0x404040, false);
       widgets.addTooltipText(
           energy.tooltip(),
           0,
-          RitualEnergyViewerIndicator.Y,
+          HexaliaRecipeGuiLayout.ENERGY_Y,
           layout.width(),
-          RitualEnergyViewerIndicator.HEIGHT);
+          layout.height() - HexaliaRecipeGuiLayout.ENERGY_Y);
     }
 
     if (showSoulIndicator) {
@@ -202,33 +191,28 @@ public final class HexaliaEmiRecipe implements EmiRecipe {
       widgets.addTooltipText(recipeTooltips, 0, 0, layout.width(), layout.height());
     }
 
-    if (drawRitualBrazierFocus) {
-      widgets.addTexture(layout.texture(), 50, 30, 16, 16, 118, 0);
-      widgets.addTooltipText(
-          List.of(Component.translatable("tooltip.hexalia.hex_focus_gui")), 3, 53, 16, 16);
+    if (drawRitualBrazierFocus || showRitualTableFocusTooltip) {
+      widgets.addSlot(EmiStack.of(ModItems.HEX_FOCUS.get()),
+          HexaliaRecipeGuiLayout.FOCUS_HINT_X, HexaliaRecipeGuiLayout.FOCUS_HINT_Y);
+      widgets.addTooltipText(List.of(Component.translatable("tooltip.hexalia.hex_focus_gui")),
+          HexaliaRecipeGuiLayout.FOCUS_HINT_X, HexaliaRecipeGuiLayout.FOCUS_HINT_Y, 18, 18);
     }
-
-    if (showRitualTableFocusTooltip) {
-      widgets.addTooltipText(
-          List.of(Component.translatable("tooltip.hexalia.hex_focus_gui")), 3, 62, 16, 16);
-    }
-
     if (showMutationTooltip) {
-      widgets.addTooltipText(
-          List.of(Component.translatable("tooltip.hexalia.mutation")), 4, 55, 16, 16);
+      widgets.addSlot(EmiStack.of(ModItems.MUTAVIS.get()),
+          HexaliaRecipeGuiLayout.MUTATION_HINT_X, HexaliaRecipeGuiLayout.MUTATION_HINT_Y);
+      widgets.addTooltipText(List.of(Component.translatable("tooltip.hexalia.mutation")),
+          HexaliaRecipeGuiLayout.MUTATION_HINT_X, HexaliaRecipeGuiLayout.MUTATION_HINT_Y, 18, 18);
     }
 
-    for (int index = 0; index < inputs.size(); index++) {
+    for (int index = 0; index < Math.min(inputs.size(), layout.inputCount()); index++) {
       widgets
-          .addSlot(inputs.get(index), layout.inputX(index), layout.inputY(index))
-          .drawBack(false);
+          .addSlot(inputs.get(index), layout.inputX(index), layout.inputY(index));
     }
 
     if (!outputs.isEmpty()) {
       var outputSlot =
           widgets
               .addSlot(outputs.get(0), layout.outputX(), layout.outputY())
-              .drawBack(false)
               .recipeContext(this);
       for (Component tooltip : outputTooltips) {
         outputSlot.appendTooltip(tooltip);

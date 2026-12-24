@@ -15,6 +15,7 @@ import net.astralya.hexalia.compat.HexaliaRecipeGuiLayout;
 import net.astralya.hexalia.compat.NaturesRitualViewerIndicator;
 import net.astralya.hexalia.compat.RitualEnergyViewerIndicator;
 import net.astralya.hexalia.compat.rei.HexaliaReiDisplay;
+import net.astralya.hexalia.item.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ItemLike;
 
@@ -52,14 +53,12 @@ public final class HexaliaReiCategory implements DisplayCategory<HexaliaReiDispl
 
   @Override
   public int getDisplayWidth(HexaliaReiDisplay display) {
-    return layout.width();
+    return layout.width() + 8;
   }
 
   @Override
   public int getDisplayHeight() {
-    return layout == HexaliaRecipeGuiLayout.NATURES_RITUAL
-        ? RitualEnergyViewerIndicator.Y + RitualEnergyViewerIndicator.HEIGHT
-        : layout.height();
+    return layout.height() + 8;
   }
 
   @Override
@@ -70,65 +69,52 @@ public final class HexaliaReiCategory implements DisplayCategory<HexaliaReiDispl
   @Override
   public List<Widget> setupDisplay(HexaliaReiDisplay display, Rectangle bounds) {
     List<Widget> widgets = new ArrayList<>();
-    widgets.add(
-        Widgets.createTexturedWidget(
-            layout.texture(),
-            new Rectangle(bounds.x, bounds.y, layout.width(), layout.height()),
-            layout.textureU(),
-            layout.textureV(),
-            layout.textureWidth(),
-            layout.textureHeight(),
-            256,
-            256));
+    widgets.add(Widgets.createRecipeBase(bounds));
+    Rectangle area = new Rectangle(bounds.x + (bounds.width - layout.width()) / 2,
+        bounds.y + (bounds.height - layout.height()) / 2, layout.width(), layout.height());
+    widgets.add(Widgets.createArrow(point(area, layout.arrowX(), layout.arrowY())));
+    addInputs(widgets, display, area, layout);
+    addOutput(widgets, display, area, layout);
 
-    switch (display.getLayout()) {
-      case MORTAR_AND_PESTLE -> addMortarAndPestle(widgets, display, bounds);
-      case SMALL_CAULDRON -> addSmallCauldron(widgets, display, bounds);
-      case NATURES_RITUAL -> addNaturesRitual(widgets, display, bounds);
-      case MUTATION -> addSimpleInputOutput(widgets, display, bounds);
+    if (layout == HexaliaRecipeGuiLayout.NATURES_RITUAL) {
+      addRitualRequirements(widgets, display, area);
+    } else if (layout == HexaliaRecipeGuiLayout.MUTATION) {
+      widgets.add(Widgets.createSlot(point(area, HexaliaRecipeGuiLayout.MUTATION_HINT_X + 1,
+          HexaliaRecipeGuiLayout.MUTATION_HINT_Y + 1)).entry(EntryStacks.of(ModItems.MUTAVIS.get())));
+      widgets.add(Widgets.createTooltip(new Rectangle(area.x + HexaliaRecipeGuiLayout.MUTATION_HINT_X,
+          area.y + HexaliaRecipeGuiLayout.MUTATION_HINT_Y, 18, 18),
+          Component.translatable("tooltip.hexalia.mutation")));
     }
 
     if (!display.getRecipeTooltips().isEmpty()) {
-      widgets.add(Widgets.createTooltip(bounds, display.getRecipeTooltips()));
+      widgets.add(Widgets.createTooltip(area, display.getRecipeTooltips()));
     }
     return widgets;
   }
 
-  private static void addMortarAndPestle(
+  private static void addRitualRequirements(
       List<Widget> widgets, HexaliaReiDisplay display, Rectangle bounds) {
-    addInputs(widgets, display, bounds, HexaliaRecipeGuiLayout.MORTAR_AND_PESTLE);
-    addOutput(widgets, display, bounds, HexaliaRecipeGuiLayout.MORTAR_AND_PESTLE);
-  }
-
-  private static void addSmallCauldron(
-      List<Widget> widgets, HexaliaReiDisplay display, Rectangle bounds) {
-    addInputs(widgets, display, bounds, HexaliaRecipeGuiLayout.SMALL_CAULDRON);
-    addOutput(widgets, display, bounds, HexaliaRecipeGuiLayout.SMALL_CAULDRON);
-  }
-
-  private static void addNaturesRitual(
-      List<Widget> widgets, HexaliaReiDisplay display, Rectangle bounds) {
-    addInputs(widgets, display, bounds, HexaliaRecipeGuiLayout.NATURES_RITUAL);
-    addOutput(widgets, display, bounds, HexaliaRecipeGuiLayout.NATURES_RITUAL);
     if (display.energy() != null) {
       RitualEnergyViewerIndicator energy = display.energy();
       widgets.add(
-          Widgets.createSlot(point(bounds, 5, RitualEnergyViewerIndicator.Y + 3))
+          Widgets.createSlot(point(bounds, HexaliaRecipeGuiLayout.ENERGY_ICON_X + 1, HexaliaRecipeGuiLayout.ENERGY_Y))
               .entries(EntryIngredient.of(energy.icons().stream().map(EntryStacks::of).toList()))
               .disableBackground());
       widgets.add(
           Widgets.createLabel(
-              point(bounds, 24, RitualEnergyViewerIndicator.Y + 3), energy.firstLine()));
+              point(bounds, HexaliaRecipeGuiLayout.ENERGY_TEXT_X, HexaliaRecipeGuiLayout.ENERGY_FIRST_LINE_Y + 4), energy.firstLine())
+              .leftAligned().color(0x404040, 0xC0C0C0).noShadow());
       widgets.add(
           Widgets.createLabel(
-              point(bounds, 24, RitualEnergyViewerIndicator.Y + 13), energy.secondLine()));
+              point(bounds, HexaliaRecipeGuiLayout.ENERGY_TEXT_X, HexaliaRecipeGuiLayout.ENERGY_SECOND_LINE_Y + 4), energy.secondLine())
+              .leftAligned().color(0x404040, 0xC0C0C0).noShadow());
       widgets.add(
           Widgets.createTooltip(
               new Rectangle(
                   bounds.x,
-                  bounds.y + RitualEnergyViewerIndicator.Y,
+                  bounds.y + HexaliaRecipeGuiLayout.ENERGY_Y,
                   bounds.width,
-                  RitualEnergyViewerIndicator.HEIGHT),
+                  bounds.height - HexaliaRecipeGuiLayout.ENERGY_Y),
               energy.tooltip()));
     }
     if (display.showSoulIndicator()) {
@@ -157,20 +143,13 @@ public final class HexaliaReiCategory implements DisplayCategory<HexaliaReiDispl
     }
   }
 
-  private static void addSimpleInputOutput(
-      List<Widget> widgets, HexaliaReiDisplay display, Rectangle bounds) {
-    HexaliaRecipeGuiLayout layout = HexaliaRecipeGuiLayout.MUTATION;
-    addInputs(widgets, display, bounds, layout);
-    addOutput(widgets, display, bounds, layout);
-  }
-
   private static void addInputs(
       List<Widget> widgets,
       HexaliaReiDisplay display,
       Rectangle bounds,
       HexaliaRecipeGuiLayout layout) {
     List<EntryIngredient> inputs = display.getInputEntries();
-    for (int index = 0; index < inputs.size(); index++) {
+    for (int index = 0; index < Math.min(inputs.size(), layout.inputCount()); index++) {
       addInput(widgets, inputs.get(index), bounds, layout.inputX(index), layout.inputY(index));
     }
   }
@@ -180,8 +159,7 @@ public final class HexaliaReiCategory implements DisplayCategory<HexaliaReiDispl
     widgets.add(
         Widgets.createSlot(point(bounds, x + 1, y + 1))
             .entries(input)
-            .markInput()
-            .disableBackground());
+            .markInput());
   }
 
   private static void addOutput(
@@ -196,8 +174,7 @@ public final class HexaliaReiCategory implements DisplayCategory<HexaliaReiDispl
     widgets.add(
         Widgets.createSlot(point(bounds, layout.outputX() + 1, layout.outputY() + 1))
             .entries(display.getOutputEntries().get(0))
-            .markOutput()
-            .disableBackground());
+            .markOutput());
   }
 
   private static Point point(Rectangle bounds, int x, int y) {

@@ -1,132 +1,51 @@
 package net.astralya.hexalia.compat;
 
-import net.astralya.hexalia.Hexalia;
-import net.minecraft.resources.ResourceLocation;
-
 public enum HexaliaRecipeGuiLayout {
-  MORTAR_AND_PESTLE(
-      texture("mortar_gui.png"),
-      118,
-      80,
-      0,
-      0,
-      118,
-      80,
-      new int[][] {{27, 30}, {3, 30}, {51, 30}},
-      new int[] {88, 30}),
-  SMALL_CAULDRON(
-      texture("category/small_cauldron_gui.png"),
-      89,
-      42,
-      14,
-      19,
-      89,
-      42,
-      new int[][] {{0, 0}, {24, 0}, {0, 24}, {24, 24}},
-      new int[] {69, 11}),
+  MORTAR_AND_PESTLE(112, 24, 61, 4, new int[][] {{2, 4}, {21, 4}, {40, 4}}, 90, 4),
+  SMALL_CAULDRON(92, 46, 44, 14, new int[][] {{2, 2}, {22, 2}, {2, 22}, {22, 22}}, 72, 14),
   NATURES_RITUAL(
-      texture("ritual_table_gui.png"),
-      118,
-      80,
-      0,
-      0,
-      118,
-      80,
-      new int[][] {
-        {27, 30}, {3, 6}, {27, 6}, {51, 6}, {3, 30}, {51, 30}, {3, 54}, {27, 54}, {51, 54}
-      },
-      new int[] {88, 30}),
-  MUTATION(
-      texture("mutation_gui.png"),
-      118,
-      80,
-      0,
-      0,
-      118,
-      80,
-      new int[][] {{47, 31}},
-      new int[] {88, 30});
+      142, 96, 77, 23,
+      new int[][] {{27, 23}, {7, 3}, {27, 3}, {47, 3}, {7, 23}, {47, 23}, {7, 43}, {27, 43}, {47, 43}},
+      109, 23),
+  MUTATION(80, 48, 28, 4, new int[][] {{2, 4}}, 57, 4);
 
-  private final ResourceLocation texture;
+  // Slot positions are outer frame coordinates. JEI and REI anchor the item one pixel inward.
+  public static final int ENERGY_Y = 68;
+  public static final int ENERGY_ICON_X = 4;
+  public static final int ENERGY_TEXT_X = 26;
+  public static final int ENERGY_FIRST_LINE_Y = 69;
+  public static final int ENERGY_SECOND_LINE_Y = 81;
+  public static final int MUTATION_HINT_X = 2;
+  public static final int MUTATION_HINT_Y = 26;
+  public static final int FOCUS_HINT_X = 83;
+  public static final int FOCUS_HINT_Y = 3;
+
   private final int width;
   private final int height;
-  private final int textureU;
-  private final int textureV;
-  private final int textureWidth;
-  private final int textureHeight;
+  private final int arrowX;
+  private final int arrowY;
   private final int[][] inputSlots;
-  private final int[] outputSlot;
+  private final int outputX;
+  private final int outputY;
 
   HexaliaRecipeGuiLayout(
-      ResourceLocation texture,
-      int width,
-      int height,
-      int textureU,
-      int textureV,
-      int textureWidth,
-      int textureHeight,
-      int[][] inputSlots,
-      int[] outputSlot) {
-    this.texture = texture;
+      int width, int height, int arrowX, int arrowY, int[][] inputSlots, int outputX, int outputY) {
     this.width = width;
     this.height = height;
-    this.textureU = textureU;
-    this.textureV = textureV;
-    this.textureWidth = textureWidth;
-    this.textureHeight = textureHeight;
+    this.arrowX = arrowX;
+    this.arrowY = arrowY;
     this.inputSlots = inputSlots;
-    this.outputSlot = outputSlot;
+    this.outputX = outputX;
+    this.outputY = outputY;
   }
 
-  public ResourceLocation texture() {
-    return texture;
-  }
-
-  public int width() {
-    return width;
-  }
-
-  public int height() {
-    return height;
-  }
-
-  public int textureU() {
-    return textureU;
-  }
-
-  public int textureV() {
-    return textureV;
-  }
-
-  public int textureWidth() {
-    return textureWidth;
-  }
-
-  public int textureHeight() {
-    return textureHeight;
-  }
-
-  public int inputX(int index) {
-    return inputSlots[Math.min(index, inputSlots.length - 1)][0];
-  }
-
-  public int inputY(int index) {
-    return inputSlots[Math.min(index, inputSlots.length - 1)][1];
-  }
-
-  public int inputCount() {
-    return inputSlots.length;
-  }
-
-  public int outputX() {
-    return outputSlot[0];
-  }
-
-  public int outputY() {
-    return outputSlot[1];
-  }
-
-  private static ResourceLocation texture(String path) {
-    return ResourceLocation.fromNamespaceAndPath(Hexalia.MOD_ID, "textures/gui/" + path);
-  }
+  public int width() { return width; }
+  public int height() { return height; }
+  public int arrowX() { return arrowX; }
+  public int arrowY() { return arrowY; }
+  public int inputX(int index) { return inputSlots[index][0]; }
+  public int inputY(int index) { return inputSlots[index][1]; }
+  public int inputCount() { return inputSlots.length; }
+  public int outputX() { return outputX; }
+  public int outputY() { return outputY; }
 }

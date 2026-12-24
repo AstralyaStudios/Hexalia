@@ -7,7 +7,7 @@ public final class NaturesRitualViewerIndicator {
   public static final ResourceLocation TEXTURE =
       ResourceLocation.fromNamespaceAndPath(
           Hexalia.MOD_ID, "textures/gui/category/soul_required.png");
-  public static final int X = 72;
+  public static final int X = 113;
   public static final int Y = 4;
   public static final int WIDTH = 10;
   public static final int HEIGHT = 10;

@@ -10,7 +10,6 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.astralya.hexalia.compat.HexaliaRecipeGuiLayout;
 import net.astralya.hexalia.compat.RitualEnergyViewerIndicator;
 import net.astralya.hexalia.compat.jei.HexaliaJeiRecipeTypes;
-import net.astralya.hexalia.compat.jei.util.JeiLayoutHelper;
 import net.astralya.hexalia.item.ModItems;
 import net.astralya.hexalia.recipe.NaturesRitualRecipe;
 import net.minecraft.ChatFormatting;
@@ -28,27 +27,22 @@ public final class CelestialInfusionJeiCategory
   }
 
   @Override
-  public int getHeight() {
-    return RitualEnergyViewerIndicator.Y + RitualEnergyViewerIndicator.HEIGHT;
-  }
-
-  @Override
   public void setRecipe(
       IRecipeLayoutBuilder builder, NaturesRitualRecipe recipe, IFocusGroup focuses) {
     HexaliaRecipeGuiLayout layout = HexaliaRecipeGuiLayout.NATURES_RITUAL;
-    JeiLayoutHelper.addInput(
+    slots.addInput(
         builder, recipe.centerIngredient(), layout.inputX(0), layout.inputY(0));
     for (int index = 0; index < Math.min(recipe.offerings().size(), 8); index++)
-      JeiLayoutHelper.addInput(
+      slots.addInput(
           builder,
           recipe.offerings().get(index),
           layout.inputX(index + 1),
           layout.inputY(index + 1));
     var energy = RitualEnergyViewerIndicator.of(recipe);
     builder
-        .addSlot(RecipeIngredientRole.RENDER_ONLY, 4, RitualEnergyViewerIndicator.Y + 2)
+        .addSlot(RecipeIngredientRole.RENDER_ONLY, HexaliaRecipeGuiLayout.ENERGY_ICON_X + 1, HexaliaRecipeGuiLayout.ENERGY_Y)
         .addItemStacks(energy.icons());
-    JeiLayoutHelper.addOutput(builder, recipe.itemResult(), layout);
+    slots.addOutput(builder, recipe.itemResult(), layout);
   }
 
   @Override
@@ -68,7 +62,7 @@ public final class CelestialInfusionJeiCategory
               Component.translatable("message.hexalia.celestial_infusion.requires_night")
                   .withStyle(ChatFormatting.GRAY)));
     }
-    if (mouseY >= RitualEnergyViewerIndicator.Y)
+    if (mouseY >= HexaliaRecipeGuiLayout.ENERGY_Y)
       tooltipBuilder.addAll(RitualEnergyViewerIndicator.of(recipe).tooltip());
   }
 
@@ -86,8 +80,10 @@ public final class CelestialInfusionJeiCategory
   private static void drawEnergyLabel(
       net.minecraft.client.gui.GuiGraphics guiGraphics, NaturesRitualRecipe recipe) {
     var font = net.minecraft.client.Minecraft.getInstance().font;
-    guiGraphics.fill(4, 81, 114, 82, 0xFF706C77);
-    guiGraphics.drawWordWrap(
-        font, RitualEnergyViewerIndicator.of(recipe).label(), 24, 86, 90, 0xA9A29C);
+    var energy = RitualEnergyViewerIndicator.of(recipe);
+    guiGraphics.drawString(font, energy.firstLine(), HexaliaRecipeGuiLayout.ENERGY_TEXT_X,
+        HexaliaRecipeGuiLayout.ENERGY_FIRST_LINE_Y, 0x404040, false);
+    guiGraphics.drawString(font, energy.secondLine(), HexaliaRecipeGuiLayout.ENERGY_TEXT_X,
+        HexaliaRecipeGuiLayout.ENERGY_SECOND_LINE_Y, 0x404040, false);
   }
 }

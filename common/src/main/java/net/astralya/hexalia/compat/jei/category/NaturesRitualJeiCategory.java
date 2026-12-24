@@ -13,7 +13,6 @@ import mezz.jei.api.recipe.RecipeType;
 import net.astralya.hexalia.compat.HexaliaRecipeGuiLayout;
 import net.astralya.hexalia.compat.NaturesRitualViewerIndicator;
 import net.astralya.hexalia.compat.RitualEnergyViewerIndicator;
-import net.astralya.hexalia.compat.jei.util.JeiLayoutHelper;
 import net.astralya.hexalia.item.ModItems;
 import net.astralya.hexalia.recipe.NaturesRitualRecipe;
 import net.minecraft.client.gui.GuiGraphics;
@@ -26,7 +25,6 @@ import net.minecraft.world.item.SpawnEggItem;
 
 public final class NaturesRitualJeiCategory
     extends AbstractHexaliaJeiCategory<NaturesRitualRecipe> {
-  private final IDrawableStatic background;
   private final IDrawableStatic soulIndicator;
 
   public NaturesRitualJeiCategory(
@@ -37,14 +35,6 @@ public final class NaturesRitualJeiCategory
         titleKey,
         ModItems.RITUAL_TABLE.get(),
         HexaliaRecipeGuiLayout.NATURES_RITUAL);
-    HexaliaRecipeGuiLayout layout = HexaliaRecipeGuiLayout.NATURES_RITUAL;
-    background =
-        guiHelper.createDrawable(
-            layout.texture(),
-            layout.textureU(),
-            layout.textureV(),
-            layout.textureWidth(),
-            layout.textureHeight());
     soulIndicator =
         guiHelper.createDrawable(
             NaturesRitualViewerIndicator.TEXTURE,
@@ -55,19 +45,14 @@ public final class NaturesRitualJeiCategory
   }
 
   @Override
-  public int getHeight() {
-    return RitualEnergyViewerIndicator.Y + RitualEnergyViewerIndicator.HEIGHT;
-  }
-
-  @Override
   public void setRecipe(
       IRecipeLayoutBuilder builder, NaturesRitualRecipe recipe, IFocusGroup focuses) {
     HexaliaRecipeGuiLayout layout = HexaliaRecipeGuiLayout.NATURES_RITUAL;
-    JeiLayoutHelper.addNamedInput(
+    slots.addNamedInput(
         builder, recipe.centerIngredient(), layout.inputX(0), layout.inputY(0), "ritual_table");
 
     for (int index = 0; index < Math.min(recipe.offerings().size(), 8); index++) {
-      JeiLayoutHelper.addNamedInput(
+      slots.addNamedInput(
           builder,
           recipe.offerings().get(index),
           layout.inputX(index + 1),
@@ -76,9 +61,9 @@ public final class NaturesRitualJeiCategory
     }
     var energy = RitualEnergyViewerIndicator.of(recipe);
     builder
-        .addSlot(RecipeIngredientRole.RENDER_ONLY, 4, RitualEnergyViewerIndicator.Y + 2)
+        .addSlot(RecipeIngredientRole.RENDER_ONLY, HexaliaRecipeGuiLayout.ENERGY_ICON_X + 1, HexaliaRecipeGuiLayout.ENERGY_Y)
         .addItemStacks(energy.icons());
-    JeiLayoutHelper.addOutput(builder, displayResult(recipe), layout);
+    slots.addOutput(builder, displayResult(recipe), layout);
   }
 
   @Override
@@ -88,7 +73,7 @@ public final class NaturesRitualJeiCategory
       IRecipeSlotsView recipeSlotsView,
       double mouseX,
       double mouseY) {
-    if (mouseY >= RitualEnergyViewerIndicator.Y)
+    if (mouseY >= HexaliaRecipeGuiLayout.ENERGY_Y)
       tooltipBuilder.addAll(RitualEnergyViewerIndicator.of(recipe).tooltip());
   }
 
@@ -110,7 +95,7 @@ public final class NaturesRitualJeiCategory
       GuiGraphics guiGraphics,
       double mouseX,
       double mouseY) {
-    background.draw(guiGraphics, 0, 0);
+    super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
     drawEnergyLabel(guiGraphics, recipe);
   }
 
@@ -126,9 +111,11 @@ public final class NaturesRitualJeiCategory
 
   private static void drawEnergyLabel(GuiGraphics guiGraphics, NaturesRitualRecipe recipe) {
     var font = net.minecraft.client.Minecraft.getInstance().font;
-    guiGraphics.fill(4, 81, 114, 82, 0xFF706C77);
-    guiGraphics.drawWordWrap(
-        font, RitualEnergyViewerIndicator.of(recipe).label(), 24, 86, 90, 0xA9A29C);
+    var energy = RitualEnergyViewerIndicator.of(recipe);
+    guiGraphics.drawString(font, energy.firstLine(), HexaliaRecipeGuiLayout.ENERGY_TEXT_X,
+        HexaliaRecipeGuiLayout.ENERGY_FIRST_LINE_Y, 0x404040, false);
+    guiGraphics.drawString(font, energy.secondLine(), HexaliaRecipeGuiLayout.ENERGY_TEXT_X,
+        HexaliaRecipeGuiLayout.ENERGY_SECOND_LINE_Y, 0x404040, false);
   }
 
   private static final class SoulIndicatorTooltip implements IRecipeWidget {

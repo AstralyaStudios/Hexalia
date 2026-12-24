@@ -5,7 +5,6 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import net.astralya.hexalia.compat.HexaliaRecipeGuiLayout;
 import net.astralya.hexalia.compat.jei.HexaliaJeiRecipeTypes;
-import net.astralya.hexalia.compat.jei.util.JeiLayoutHelper;
 import net.astralya.hexalia.item.ModItems;
 import net.astralya.hexalia.recipe.SmallCauldronRecipe;
 import net.minecraft.ChatFormatting;
@@ -26,8 +25,8 @@ public final class SmallCauldronJeiCategory
   public void setRecipe(
       IRecipeLayoutBuilder builder, SmallCauldronRecipe recipe, IFocusGroup focuses) {
     HexaliaRecipeGuiLayout layout = HexaliaRecipeGuiLayout.SMALL_CAULDRON;
-    JeiLayoutHelper.addIngredientSlots(builder, recipe.getIngredients(), layout);
-    JeiLayoutHelper.addOutput(builder, recipe.getResultItem(null), layout)
+    slots.addIngredientSlots(builder, recipe.getIngredients(), layout);
+    slots.addOutput(builder, recipe.getResultItem(null), layout)
         .addRichTooltipCallback(
             (view, tooltip) -> {
               tooltip.add(
