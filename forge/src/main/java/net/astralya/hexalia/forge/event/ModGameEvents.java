@@ -2,6 +2,7 @@ package net.astralya.hexalia.forge.event;
 
 import net.astralya.hexalia.HexaliaMod;
 import net.astralya.hexalia.effect.ModMobEffects;
+import net.astralya.hexalia.effect.custom.BrineglowEffect;
 import net.astralya.hexalia.item.ModItems;
 import net.astralya.hexalia.item.custom.armor.GhostveilItem;
 import net.astralya.hexalia.util.MagicResistanceHelper;
@@ -17,10 +18,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerXpEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -29,6 +33,15 @@ public class ModGameEvents {
     private static final double GHOSTVEIL_FORGET_DISTANCE       = 16.0D;
     private static final double GHOSTVEIL_SNEAK_FORGET_DISTANCE = 24.0D;
     private static final double GHOSTVEIL_MIN_DETECT_DISTANCE   = 6.0D;
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onBrineglowBreakSpeed(PlayerEvent.BreakSpeed event) {
+        Player player = event.getEntity();
+        if (BrineglowEffect.activeUnderwater(player) && !EnchantmentHelper.hasAquaAffinity(player)) {
+            // Forge fires this event after vanilla applies the submerged mining penalty.
+            event.setNewSpeed(event.getNewSpeed() * 5.0F);
+        }
+    }
 
     @SubscribeEvent
     public static void onExperiencePickup(PlayerXpEvent.PickupXp event) {

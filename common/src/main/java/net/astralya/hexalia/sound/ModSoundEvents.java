@@ -29,6 +29,8 @@ public class ModSoundEvents {
   public static final RegistrySupplier<SoundEvent> CACOFEY_IDLE =
       registerSoundEvent("cacofey_idle");
 
+  public static final RegistrySupplier<SoundEvent> GALE_BURST = registerSoundEvent("gale_burst");
+
   private static RegistrySupplier<SoundEvent> registerSoundEvent(String name) {
     ResourceLocation id = new ResourceLocation(HexaliaMod.MODID, name);
     return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(id));

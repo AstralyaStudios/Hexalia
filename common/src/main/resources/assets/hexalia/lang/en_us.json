@@ -1,4 +1,8 @@
 {
+  "effect.hexalia.brineglow": "Brineglow",
+  "item.hexalia.brineglow_salve": "Brineglow Salve",
+  "item.hexalia.gale_sac": "Gale Sac",
+  "tooltip.hexalia.brineglow_salve": "Brineglow (1:30)",
   "message.hexalia.gateway.missing": "No linked gateway.",
   "message.hexalia.gateway.unstable": "The gateway connection is unstable.",
   "message.hexalia.gateway.distance": "The linked gateway is too far away.",

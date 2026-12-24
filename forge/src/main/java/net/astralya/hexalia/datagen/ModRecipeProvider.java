@@ -787,6 +787,22 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(recipeConsumer, ResourceLocation.fromNamespaceAndPath("hexalia",
                         ModItems.MENDERS_SALVE.getId().getPath() + "_from_mortar"));
         
+        MortarAndPestleRecipeBuilder.mortar(
+                        Ingredient.of(ModItems.SIREN_PASTE.get()),
+                        Ingredient.of(ModItems.TREE_RESIN.get()),
+                        Ingredient.of(ModItems.LOTUS_BLOSSOM.get()),
+                        new ItemStack(ModItems.BRINEGLOW_SALVE.get())
+                ).unlockedByItem("has_mortar_and_pestle", ModItems.MORTAR_AND_PESTLE.get())
+                .save(recipeConsumer, ResourceLocation.fromNamespaceAndPath("hexalia",
+                        ModItems.BRINEGLOW_SALVE.getId().getPath() + "_from_mortar"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.GALE_SAC.get())
+                .requires(ModBlocks.WINDSONG.get())
+                .requires(ModItems.GALEBERRIES.get())
+                .requires(Items.LEATHER)
+                .unlockedBy("has_galeberries", has(ModItems.GALEBERRIES.get()))
+                .save(recipeConsumer);
+
         // Mutation Recipes
         MutationRecipeBuilder.mutation(Ingredient.of(Blocks.BLUE_ORCHID), new ItemStack(ModBlocks.SPIRIT_BLOOM.get()))
                 .unlockedByItem("has_mutavis", ModItems.MUTAVIS.get())

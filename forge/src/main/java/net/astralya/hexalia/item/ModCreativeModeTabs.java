@@ -112,12 +112,14 @@ public class ModCreativeModeTabs {
 
         output.accept(ModItems.BRAMBLEGUARD_SALVE.get());
         output.accept(ModItems.MENDERS_SALVE.get());
+        output.accept(ModItems.BRINEGLOW_SALVE.get());
 
         output.accept(ModItems.SALT.get());
         output.accept(ModBlocks.SALT_BLOCK.get());
         output.accept(ModItems.PURIFYING_SAC.get());
         output.accept(ModItems.FOUL_SAC.get());
         output.accept(ModItems.FROST_SAC.get());
+        output.accept(ModItems.GALE_SAC.get());
         output.accept(ModItems.SEARING_SAC.get());
     }
 

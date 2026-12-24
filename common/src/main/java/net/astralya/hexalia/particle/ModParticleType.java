@@ -13,6 +13,11 @@ public class ModParticleType {
   public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
       DeferredRegister.create(HexaliaMod.MODID, Registries.PARTICLE_TYPE);
 
+  public static final RegistrySupplier<SimpleParticleType> GALE_BURST =
+      PARTICLE_TYPES.register("gale_burst", () -> new SimpleParticleType(true) {});
+  public static final RegistrySupplier<SimpleParticleType> GALE_GUST =
+      PARTICLE_TYPES.register("gale_gust", () -> new SimpleParticleType(false) {});
+
   public static final RegistrySupplier<ParticleType<ColoredSporeParticleOptions>> SPORE =
       PARTICLE_TYPES.register(
           "spore",

@@ -23,6 +23,7 @@ import net.astralya.hexalia.entity.ModBoats;
 import net.astralya.hexalia.entity.ModEntities;
 import net.astralya.hexalia.menu.ModMenuTypes;
 import net.astralya.hexalia.particle.ModParticleType;
+import net.astralya.hexalia.particle.custom.GaleGustParticle;
 import net.astralya.hexalia.particle.custom.CacofeyDustHeldParticle;
 import net.astralya.hexalia.particle.custom.CacofeyDustParticle;
 import net.astralya.hexalia.particle.custom.FireflyParticle;
@@ -152,6 +153,8 @@ public class HexaliaModClient implements ClientModInitializer {
 
     private static void registerParticles() {
         ParticleFactoryRegistry registry = ParticleFactoryRegistry.getInstance();
+        registry.register(ModParticleType.GALE_BURST.get(), GaleGustParticle.burst());
+        registry.register(ModParticleType.GALE_GUST.get(), GaleGustParticle::gust);
         registry.register(ModParticleType.SPORE.get(), SporeParticle.Factory::new);
         registry.register(ModParticleType.INFUSED_BUBBLES.get(), InfusedBubbleParticle.Provider::new);
         registry.register(ModParticleType.LEAVES.get(), LeavesParticle.Factory::new);
@@ -207,6 +210,7 @@ public class HexaliaModClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.PURIFYING_SAC.get(), ThrownItemRenderer::new);
         EntityRendererRegistry.register(ModEntities.FOUL_SAC.get(), ThrownItemRenderer::new);
         EntityRendererRegistry.register(ModEntities.FROST_SAC.get(), ThrownItemRenderer::new);
+        EntityRendererRegistry.register(ModEntities.GALE_SAC.get(), ThrownItemRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEARING_SAC.get(), ThrownItemRenderer::new);
         EntityRendererRegistry.register(ModEntities.THORN_ARROW.get(), ThornArrowRenderer::new);
         EntityRendererRegistry.register(ModEntities.CINDERHEW.get(), CinderhewProjectileRenderer::new);

@@ -100,11 +100,13 @@ public class ModCreativeModeTabs {
         entries.accept(ModItems.BREW_OF_HOLLOW_SILENCE.get());
         entries.accept(ModItems.BRAMBLEGUARD_SALVE.get());
         entries.accept(ModItems.MENDERS_SALVE.get());
+        entries.accept(ModItems.BRINEGLOW_SALVE.get());
         entries.accept(ModItems.SALT.get());
         entries.accept(ModBlocks.SALT_BLOCK.get());
         entries.accept(ModItems.PURIFYING_SAC.get());
         entries.accept(ModItems.FOUL_SAC.get());
         entries.accept(ModItems.FROST_SAC.get());
+        entries.accept(ModItems.GALE_SAC.get());
         entries.accept(ModItems.SEARING_SAC.get());
     }
 

@@ -67,6 +67,14 @@ public class ModEntities {
                   .sized(0.5f, 0.5f)
                   .build("frost_sac"));
 
+  public static final RegistrySupplier<EntityType<GaleSacProjectile>> GALE_SAC =
+      ENTITY_TYPE.register(
+          "gale_sac",
+          () ->
+              EntityType.Builder.<GaleSacProjectile>of(GaleSacProjectile::new, MobCategory.MISC)
+                  .sized(0.5f, 0.5f)
+                  .build("gale_sac"));
+
   public static final RegistrySupplier<EntityType<SearingSacProjectile>> SEARING_SAC =
       ENTITY_TYPE.register(
           "searing_sac",

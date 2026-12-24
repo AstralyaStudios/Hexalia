@@ -10,6 +10,7 @@ import net.astralya.hexalia.entity.ModEntities;
 import net.astralya.hexalia.entity.custom.boat.ModBoatEntity;
 import net.astralya.hexalia.entity.custom.projectile.FoulSacProjectile;
 import net.astralya.hexalia.entity.custom.projectile.FrostSacProjectile;
+import net.astralya.hexalia.entity.custom.projectile.GaleSacProjectile;
 import net.astralya.hexalia.entity.custom.projectile.SearingSacProjectile;
 import net.astralya.hexalia.item.custom.*;
 import net.astralya.hexalia.item.custom.AccessoryItem;
@@ -163,6 +164,11 @@ public class ModItems {
       ITEMS.register(
           "frost_sac",
           () -> new ThrownSacItem(new Item.Properties().stacksTo(16), FrostSacProjectile::new));
+
+  public static final RegistrySupplier<Item> GALE_SAC =
+      ITEMS.register(
+          "gale_sac",
+          () -> new ThrownSacItem(new Item.Properties().stacksTo(16), GaleSacProjectile::new));
   public static final RegistrySupplier<Item> SEARING_SAC =
       ITEMS.register(
           "searing_sac",
@@ -504,6 +510,19 @@ public class ModItems {
                   0,
                   60,
                   Component.translatable("tooltip.hexalia.menders_salve")
+                      .withStyle(ChatFormatting.BLUE)));
+
+  public static final RegistrySupplier<Item> BRINEGLOW_SALVE =
+      ITEMS.register(
+          "brineglow_salve",
+          () ->
+              new SalveItem(
+                  new Item.Properties().stacksTo(4),
+                  ModMobEffects.BRINEGLOW::get,
+                  20 * 90,
+                  0,
+                  60,
+                  Component.translatable("tooltip.hexalia.brineglow_salve")
                       .withStyle(ChatFormatting.BLUE)));
 
   // Entity Related Items

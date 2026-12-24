@@ -1,4 +1,8 @@
 {
+  "gale_burst": {
+    "subtitle": "sounds.hexalia.wind_burst",
+    "sounds": ["hexalia:gale/wind_burst1", "hexalia:gale/wind_burst2", "hexalia:gale/wind_burst3"]
+  },
   "mandrake_scream": {
     "subtitle": "sounds.hexalia.mandrake_scream",
     "sounds": [

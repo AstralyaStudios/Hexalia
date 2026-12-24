@@ -6,6 +6,7 @@ import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.block.entity.ModBlockEntityTypes;
 import net.astralya.hexalia.client.renderer.blockentity.*;
 import net.astralya.hexalia.particle.ModParticleType;
+import net.astralya.hexalia.particle.custom.GaleGustParticle;
 import net.astralya.hexalia.particle.custom.*;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -32,6 +33,8 @@ public class ClientSetUpEvents {
 
     @SubscribeEvent
     public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
+        event.registerSpecial(ModParticleType.GALE_BURST.get(), GaleGustParticle.burst());
+        event.registerSpriteSet(ModParticleType.GALE_GUST.get(), GaleGustParticle::gust);
         event.registerSpriteSet(ModParticleType.SPORE.get(), SporeParticle.Factory::new);
         event.registerSpriteSet(ModParticleType.INFUSED_BUBBLES.get(), InfusedBubbleParticle.Provider::new);
         event.registerSpriteSet(ModParticleType.LEAVES.get(), LeavesParticle.Factory::new);
