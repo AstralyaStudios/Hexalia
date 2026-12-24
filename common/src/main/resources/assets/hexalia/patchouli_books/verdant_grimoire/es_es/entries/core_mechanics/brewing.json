@@ -19,7 +19,7 @@
       "type": "text",
       "title": "Cocción",
       "anchor": "cooking",
-      "text": "Mantén el caldero encendido. Cuando el brebaje esté listo, extrae cada ración con una Botella Rústica. Antes de empezar, puedes retirar ingredientes sueltos con la mano vacía."
+      "text": "Mantén encendido el caldero. Recoge los brebajes de Hexalia con frascos rústicos. Para las pociones normales, ten en la mano suficientes frascos de cristal para toda la tanda. Antes de la cocción puedes retirar ingredientes con la mano vacía."
     },
     {
       "type": "text",
@@ -41,8 +41,8 @@
     },
     {
       "type": "text",
-      "title": "Sobre los brebajes",
-      "text": "Prueba distintas combinaciones y vigila la cocción para descubrir sus resultados."
+      "title": "Velo evanescente",
+      "text": "Mezcla un frasco de savia de distorsión, una membrana de fantasma y un helecho fantasma. Recoge el brebaje con un frasco rústico y bébelo para atravesar paredes en horizontal durante un breve tiempo."
     },
     {
       "type": "hexalia:recipe_page",
@@ -87,6 +87,11 @@
     {
       "type": "hexalia:recipe_page",
       "recipe_id": "hexalia:brew_of_spikeskin_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_fading_veil_from_small_cauldron",
       "layout": "small_cauldron"
     }
   ]

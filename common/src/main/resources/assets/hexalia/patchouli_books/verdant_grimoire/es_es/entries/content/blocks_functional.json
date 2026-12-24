@@ -48,12 +48,7 @@
       "item": "hexalia:veilroot",
       "title": "Raíz del velo",
       "anchor": "veilroot",
-      "text": "Usa una raíz del velo en el costado del tronco inferior de dos troncos apilados. Deja libres ambos espacios a su lado. Cualquiera puede cruzar. Solo quien abrió el portal puede alternar sus tres afinidades con un Foco Hex o retirarlo usando el foco al agacharse."
-    },
-    {
-      "type": "text",
-      "title": "Pares de portales",
-      "text": "Para enlazarse, exactamente dos portales de un mismo creador deben compartir afinidad y dimensión. Un tercero vuelve inestable el enlace. Deja espacio en las salidas. Por defecto, la distancia horizontal máxima es de 4096 bloques."
+      "text": "Planta esta raíz sobre troncos para abrir un paso. Consulta $(l:hexalia:core_mechanics/veilroot_gateways)Portales del velo$(/l) para enlazar portales, viajar y recuperar la raíz."
     },
     {
       "type": "hexalia:recipe_page",

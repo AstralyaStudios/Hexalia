@@ -30,7 +30,7 @@
       "type": "text",
       "title": "On Results",
       "anchor": "results",
-      "text": "Mutations may either replace the original block or produce their result as an item. This behavior can be configured, allowing different approaches to resource gathering."
+      "text": "A block result grows in place of the original block. Other results appear as items at the mutation site."
     },
     {
       "type": "text",

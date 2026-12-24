@@ -7,41 +7,41 @@
     {
       "type": "text",
       "title": "Configuration",
-      "text": "Hexalia provides configurable settings for gameplay balance, block behavior, enchanted plants, and visual effects."
+      "text": "On Fabric, edit hexalia-common.properties in the config folder. NeoForge keeps gameplay and particles in its common TOML file."
     },
-
     {
       "type": "text",
       "title": "Functional Blocks",
       "anchor": "blocks",
-      "text": "Several blocks can be adjusted to control their range, duration, and behavior.$(br2)$(li)Censer: effect radius and duration$(li)Small Cauldron: brewing and overcooking time$(li)Dreamcatcher: detection radius and burn duration$(li)Egg Cluster: hatch time"
+      "text": "Default ranges and times:$(li)Censer: 16 blocks, 6 minutes$(li)Cauldron: recipes set cooking time; overcooking takes 4 minutes$(li)Dreamcatcher: 16 blocks, phantoms burn for 5 seconds$(li)Egg Cluster: 8 minutes to hatch"
     },
-
     {
       "type": "text",
       "title": "Tools & Effects",
       "anchor": "tools",
-      "text": "Item behavior and combat effects can be adjusted for balance and playstyle.$(br2)$(li)Mutation: item drop or block replacement$(li)Mandrake: scream radius and stun duration$(li)Throwable Sacs: effect duration$(li)Combat Effects: siphon radius and bleeding damage$(li)Cacofey: harvest radius"
+      "text": "Defaults:$(li)Mandrake: 5-block scream, 8-second stun$(li)Throwable sacs: 8 seconds$(li)Siphon: 5 blocks$(li)Bleeding: 0.5 damage$(li)Cacofey: harvests within 16 blocks"
     },
-
     {
       "type": "text",
       "title": "Enchanted Plants",
       "anchor": "plants",
-      "text": "All enchanted plants have configurable duration, radius, or intervals.$(br2)$(li)Nautilite, Windsong, Grimshade: duration and radius$(li)Astrylis: duration and growth interval$(li)Morphora: mutation radius$(li)Lourdes: duration and effect radius"
+      "text": "Nautilite and Grimshade each default to 2 minutes and 16 blocks. Windsong lasts 30 seconds within 6 blocks; Lourdes lasts 30 seconds within 8. Astrylis grows plants every 12 seconds for 1 minute."
     },
-
     {
       "type": "text",
       "title": "Client Settings",
       "anchor": "client",
-      "text": "Visual effects can be toggled independently on the client.$(br2)$(li)Ghost Fern particles$(li)Celestial Bloom particles$(li)Dreamshroom particles"
+      "text": "Celestial Bloom particles are enabled by default."
     },
-
     {
       "type": "text",
-      "title": "Notes",
-      "text": "Most settings apply server-side. Back up your world before making major changes."
+      "title": "Travel Settings",
+      "text": "Waylock defaults to a 24-block radius and five charges per bottle of Warp Sap. Its charge cooldown is 100 ticks (5 seconds); it still intercepts travel during the wait. Gateway pairs default to a maximum horizontal distance of 4,096 blocks."
+    },
+    {
+      "type": "text",
+      "title": "Ritual Costs",
+      "text": "Nature rituals use the crop count in the recipe. If it gives no count, the configurable default is eight mature crops."
     }
   ]
 }

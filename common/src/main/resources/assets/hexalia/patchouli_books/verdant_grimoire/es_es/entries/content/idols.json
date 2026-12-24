@@ -51,9 +51,14 @@
     {
       "type": "spotlight",
       "item": "hexalia:warping_idol",
-      "title": "Ídolo de Teletransporte",
+      "title": "Ídolo de viaje",
       "anchor": "warping_idol",
-      "text": "Agáchate y usa un ídolo de seda sin vínculo sobre otro jugador vivo para vincularlo. Combínalo con un frasco de savia de distorsión. El ídolo te lleva a un lugar seguro cerca de ese jugador si sigue vivo, conectado y en tu dimensión. En supervivencia, el viaje te devuelve el ídolo de seda con su vínculo intacto."
+      "text": "Agáchate y usa un ídolo de seda sin vínculo sobre otro jugador vivo. Combina el ídolo vinculado con un frasco de savia de distorsión para crear un ídolo de teletransporte."
+    },
+    {
+      "type": "text",
+      "title": "Buscar a un amigo",
+      "text": "Usa el ídolo para llegar a un lugar seguro cerca del jugador vinculado. Debe estar vivo, conectado y en tu dimensión. Tras un viaje exitoso en supervivencia, recuperas el ídolo de seda con su vínculo intacto."
     }
   ]
 }

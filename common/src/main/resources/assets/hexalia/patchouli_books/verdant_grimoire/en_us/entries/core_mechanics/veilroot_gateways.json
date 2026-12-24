@@ -1,0 +1,33 @@
+{
+  "name": "Veilroot Gateways",
+  "icon": "hexalia:veilroot",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "text",
+      "title": "Opening a Gateway",
+      "text": "Use $(l:hexalia:content/blocks_functional#veilroot)Veilroot$(/l) on the side of the lower of two stacked logs. Leave both spaces on that side empty so the gateway can take root."
+    },
+    {
+      "type": "text",
+      "title": "Matching Colors",
+      "text": "Use a Hex Focus on your gateway to cycle through Red, Teal and Yellow. Exactly two of your gateways must share a color in the same dimension. A third of that color breaks the connection until you retune or remove one."
+    },
+    {
+      "type": "text",
+      "title": "Crossing Over",
+      "text": "Anyone can step through a working pair. Leave safe footing at both exits. Travel costs no fuel or experience, and the default limit is 4,096 blocks measured horizontally."
+    },
+    {
+      "type": "text",
+      "title": "Taking It Down",
+      "text": "Only the maker can change a gateway’s color. To take yours down, sneak and use the Hex Focus on either half. Pick up the Veilroot to open a gateway elsewhere."
+    },
+    {
+      "type": "text",
+      "title": "Other Journeys",
+      "text": "A gateway joins two fixed places. Carry a $(l:hexalia:content/idols#warping_idol)Warping Idol$(/l) to reach its bound player in your dimension, or drink $(l:hexalia:content/brews#homestead)Homestead Brew$(/l) to return to your respawn point, even across dimensions."
+    }
+  ]
+}

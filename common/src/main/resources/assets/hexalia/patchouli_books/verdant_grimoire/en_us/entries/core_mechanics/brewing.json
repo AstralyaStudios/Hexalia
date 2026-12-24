@@ -19,7 +19,7 @@
       "type": "text",
       "title": "On Cooking",
       "anchor": "cooking",
-      "text": "Keep the cauldron lit while it cooks. When the mixture is ready, use a Rustic Bottle to draw out each serving. An empty hand removes loose ingredients before brewing begins."
+      "text": "Keep the cauldron lit. Draw Hexalia brews with Rustic Bottles. For regular potions, hold enough Glass Bottles for the entire batch. An empty hand removes loose ingredients before cooking."
     },
     {
       "type": "text",
@@ -41,8 +41,8 @@
     },
     {
       "type": "text",
-      "title": "On Brewing",
-      "text": "Brewing rewards attention and experimentation. Different ingredient combinations yield different results, with success depending on both preparation and timing."
+      "title": "Fading Veil",
+      "text": "Mix a Bottle of Warp Sap, a Phantom Membrane and Ghost Fern. Collect the brew with a Rustic Bottle. Drink it to pass horizontally through most walls for a short time."
     },
     {
       "type": "hexalia:recipe_page",
@@ -87,6 +87,11 @@
     {
       "type": "hexalia:recipe_page",
       "recipe_id": "hexalia:brew_of_spikeskin_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_fading_veil_from_small_cauldron",
       "layout": "small_cauldron"
     }
   ]
