@@ -84,16 +84,16 @@ public class CenserBlockEntity extends SyncBlockEntity {
   }
 
   public void tick(Level level, BlockPos pos, BlockState state) {
+    if (!state.getValue(CenserBlock.LIT)) {
+      return;
+    }
+
     if (!level.isClientSide
         && this.activeCombination != null
         && this.burnTime > 0
         && !this.effectActive) {
       CenserEffectHandler.registerActiveEffect(level, pos, this.activeCombination, this.burnTime);
       this.effectActive = true;
-    }
-
-    if (!state.getValue(CenserBlock.LIT)) {
-      return;
     }
 
     if (this.burnTime > 0) {

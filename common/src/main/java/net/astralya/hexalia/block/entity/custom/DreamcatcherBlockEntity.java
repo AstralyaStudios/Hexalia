@@ -37,8 +37,8 @@ public class DreamcatcherBlockEntity extends BlockEntity {
     }
 
     blockEntity.fuelTicks--;
-    if (blockEntity.fuelTicks < 0) {
-      blockEntity.fuelTicks = 0;
+    if (blockEntity.fuelTicks == 0) {
+      blockEntity.syncToClient();
     }
     blockEntity.setChanged();
   }
