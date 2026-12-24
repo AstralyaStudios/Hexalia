@@ -10,6 +10,7 @@ import net.astralya.hexalia.entity.custom.SilkMothEntity;
 import net.astralya.hexalia.entity.custom.projectile.CinderhewProjectile;
 import net.astralya.hexalia.entity.custom.projectile.FoulSacProjectile;
 import net.astralya.hexalia.entity.custom.projectile.FrostSacProjectile;
+import net.astralya.hexalia.entity.custom.projectile.GaleSacProjectile;
 import net.astralya.hexalia.entity.custom.projectile.PurifyingSacProjectile;
 import net.astralya.hexalia.entity.custom.projectile.RabbageProjectile;
 import net.astralya.hexalia.entity.custom.projectile.SearingSacProjectile;
@@ -86,6 +87,14 @@ public final class ModEntities {
               EntityType.Builder.<FrostSacProjectile>of(FrostSacProjectile::new, MobCategory.MISC)
                   .sized(0.5F, 0.5F)
                   .build("frost_sac"));
+
+  public static final RegistrySupplier<EntityType<GaleSacProjectile>> GALE_SAC =
+      ENTITY_TYPES.register(
+          "gale_sac",
+          () ->
+              EntityType.Builder.<GaleSacProjectile>of(GaleSacProjectile::new, MobCategory.MISC)
+                  .sized(0.5F, 0.5F)
+                  .build("gale_sac"));
 
   public static final RegistrySupplier<EntityType<SearingSacProjectile>> SEARING_SAC =
       ENTITY_TYPES.register(

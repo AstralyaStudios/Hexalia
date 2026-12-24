@@ -127,6 +127,15 @@ public final class ModRecipeProvider extends RecipeProvider implements IConditio
                     inventoryTrigger(ItemPredicate.Builder.item().of(ModItems.CHILLBERRIES.get()).build()))
             .save(recipeOutput);
 
+    ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.GALE_SAC.get())
+            .requires(Items.WIND_CHARGE)
+            .requires(ModItems.GALEBERRIES.get())
+            .requires(Items.LEATHER)
+            .unlockedBy(
+                    "has_galeberries",
+                    inventoryTrigger(ItemPredicate.Builder.item().of(ModItems.GALEBERRIES.get()).build()))
+            .save(recipeOutput);
+
     ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.FOUL_SAC.get())
             .requires(Items.SPIDER_EYE)
             .requires(ModBlocks.WITCHWEED.get())
@@ -1155,6 +1164,15 @@ public final class ModRecipeProvider extends RecipeProvider implements IConditio
                     "has_mortar_and_pestle",
                     inventoryTrigger(ItemPredicate.Builder.item().of(ModItems.MORTAR_AND_PESTLE.get()).build()))
             .save(recipeOutput, id("menders_salve_from_mortar"));
+
+    MortarAndPestleRecipeBuilder.mortar(
+                    Ingredient.of(ModItems.SIREN_PASTE.get()), new ItemStack(ModItems.BRINEGLOW_SALVE.get()))
+            .requires(Ingredient.of(ModItems.TREE_RESIN.get()))
+            .requires(Ingredient.of(ModItems.LOTUS_BLOSSOM.get()))
+            .unlockedBy(
+                    "has_mortar_and_pestle",
+                    inventoryTrigger(ItemPredicate.Builder.item().of(ModItems.MORTAR_AND_PESTLE.get()).build()))
+            .save(recipeOutput, id("brineglow_salve_from_mortar"));
   }
 
   private void buildCenserRecipes(RecipeOutput recipeOutput) {

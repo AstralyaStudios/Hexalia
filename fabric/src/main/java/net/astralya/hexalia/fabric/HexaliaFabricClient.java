@@ -95,6 +95,7 @@ public final class HexaliaFabricClient implements ClientModInitializer {
     EntityRendererRegistry.register(ModEntities.PURIFYING_SAC.get(), ThrownItemRenderer::new);
     EntityRendererRegistry.register(ModEntities.FOUL_SAC.get(), ThrownItemRenderer::new);
     EntityRendererRegistry.register(ModEntities.FROST_SAC.get(), ThrownItemRenderer::new);
+    EntityRendererRegistry.register(ModEntities.GALE_SAC.get(), ThrownItemRenderer::new);
     EntityRendererRegistry.register(ModEntities.SEARING_SAC.get(), ThrownItemRenderer::new);
     EntityRendererRegistry.register(ModEntities.THORN_ARROW.get(), ThornArrowRenderer::new);
     EntityRendererRegistry.register(ModEntities.CINDERHEW.get(), CinderhewProjectileRenderer::new);

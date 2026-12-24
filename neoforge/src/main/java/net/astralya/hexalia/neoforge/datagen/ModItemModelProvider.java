@@ -79,6 +79,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
     basicItem(ModItems.BREW_OF_HOLLOW_SILENCE.get());
     basicItem(ModItems.BRAMBLEGUARD_SALVE.get());
     basicItem(ModItems.MENDERS_SALVE.get());
+    basicItem(ModItems.BRINEGLOW_SALVE.get());
     basicItem(ModItems.LOTUS_BLOSSOM.get());
     basicItem(ModItems.SPIRIT_POWDER.get());
     basicItem(ModItems.GHOST_POWDER.get());
@@ -114,6 +115,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
     basicItem(ModItems.PURIFYING_SAC.get());
     basicItem(ModItems.FOUL_SAC.get());
     basicItem(ModItems.FROST_SAC.get());
+    basicItem(ModItems.GALE_SAC.get());
     basicItem(ModItems.SEARING_SAC.get());
     basicItem(ModItems.CHILLBERRIES.get());
     basicItem(ModItems.GALEBERRIES.get());

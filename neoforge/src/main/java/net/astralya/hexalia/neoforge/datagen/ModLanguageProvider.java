@@ -262,6 +262,7 @@ public final class ModLanguageProvider extends LanguageProvider {
     add(ModItems.PURIFYING_SAC.get(), "Purifying Sac");
     add(ModItems.FOUL_SAC.get(), "Foul Sac");
     add(ModItems.FROST_SAC.get(), "Frost Sac");
+    add(ModItems.GALE_SAC.get(), "Gale Sac");
     add(ModItems.SEARING_SAC.get(), "Searing Sac");
 
     add(ModItems.SAGE_PENDANT.get(), "Sage Pendant");
@@ -330,6 +331,7 @@ public final class ModLanguageProvider extends LanguageProvider {
 
     add(ModItems.BRAMBLEGUARD_SALVE.get(), "Brambleguard Salve");
     add(ModItems.MENDERS_SALVE.get(), "Mender's Salve");
+    add(ModItems.BRINEGLOW_SALVE.get(), "Brineglow Salve");
 
     add(ModItems.BOTTLED_MOTH.get(), "Bottled Silk Moth");
 
@@ -375,6 +377,7 @@ public final class ModLanguageProvider extends LanguageProvider {
     add("tooltip.hexalia.hollow_silence", "Hollow Silence (4:00)");
 
     add("tooltip.hexalia.menders_salve", "Regeneration (1:30)");
+    add("tooltip.hexalia.brineglow_salve", "Brineglow (1:30)");
     add("tooltip.hexalia.brambleguard_salve", "Brambleguard (1:30)");
 
     add("tooltip.hexalia.hold_shift", "Hold SHIFT for more information");
@@ -760,6 +763,7 @@ public final class ModLanguageProvider extends LanguageProvider {
             "Allows vertical wall climbing and grants poison immunity. Cobwebs do not slow the user, but water weakens them.");
 
     add(ModMobEffects.BRAMBLEGUARD.get(), "Brambleguard");
+    add(ModMobEffects.BRINEGLOW.get(), "Brineglow");
     add(
             ModMobEffects.BRAMBLEGUARD.get().getDescriptionId() + ".description",
             "Grants increased magical and physical resistance per level. Removes and prevents Bleeding while active.");

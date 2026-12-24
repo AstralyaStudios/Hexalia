@@ -115,6 +115,7 @@ public final class HexaliaNeoForgeClient {
     event.registerEntityRenderer(ModEntities.PURIFYING_SAC.get(), ThrownItemRenderer::new);
     event.registerEntityRenderer(ModEntities.FOUL_SAC.get(), ThrownItemRenderer::new);
     event.registerEntityRenderer(ModEntities.FROST_SAC.get(), ThrownItemRenderer::new);
+    event.registerEntityRenderer(ModEntities.GALE_SAC.get(), ThrownItemRenderer::new);
     event.registerEntityRenderer(ModEntities.SEARING_SAC.get(), ThrownItemRenderer::new);
     event.registerEntityRenderer(ModEntities.THORN_ARROW.get(), ThornArrowRenderer::new);
     event.registerEntityRenderer(ModEntities.CINDERHEW.get(), CinderhewProjectileRenderer::new);

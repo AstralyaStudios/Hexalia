@@ -7,6 +7,7 @@ import net.astralya.hexalia.effect.custom.ArachnidGraceEffect;
 import net.astralya.hexalia.effect.custom.BleedingEffect;
 import net.astralya.hexalia.effect.custom.BloodlustEffect;
 import net.astralya.hexalia.effect.custom.BrambleguardEffect;
+import net.astralya.hexalia.effect.custom.BrineglowEffect;
 import net.astralya.hexalia.effect.custom.DaybloomEffect;
 import net.astralya.hexalia.effect.custom.GravebloomEffect;
 import net.astralya.hexalia.effect.custom.HollowSilenceEffect;
@@ -96,6 +97,9 @@ public final class ModMobEffects {
   public static final RegistrySupplier<MobEffect> ARACHNID_GRACE =
       MOB_EFFECTS.register(
           "arachnid_grace", () -> new ArachnidGraceEffect(MobEffectCategory.NEUTRAL, 0x3B2E4A));
+
+  public static final RegistrySupplier<MobEffect> BRINEGLOW =
+      MOB_EFFECTS.register("brineglow", BrineglowEffect::new);
 
   public static final RegistrySupplier<MobEffect> BRAMBLEGUARD =
       MOB_EFFECTS.register(

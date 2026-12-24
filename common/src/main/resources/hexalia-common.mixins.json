@@ -3,6 +3,6 @@
   "package": "net.astralya.hexalia.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["VeilAppearanceMixin", "VeilEntityMixin", "VeilMaterializationMixin", "VeilMovementValidationMixin"],
-  "client": ["VeilLocalPlayerMixin", "VeilMistMixin", "VeilPlayerRenderMixin"],
+  "client": ["BrineglowVisibilityMixin", "VeilLocalPlayerMixin", "VeilMistMixin", "VeilPlayerRenderMixin"],
   "injectors": {"defaultRequire": 1}
 }

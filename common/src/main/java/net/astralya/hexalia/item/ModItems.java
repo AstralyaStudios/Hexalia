@@ -10,6 +10,7 @@ import net.astralya.hexalia.entity.ModEntities;
 import net.astralya.hexalia.entity.boat.ModBoatEntity;
 import net.astralya.hexalia.entity.custom.projectile.FoulSacProjectile;
 import net.astralya.hexalia.entity.custom.projectile.FrostSacProjectile;
+import net.astralya.hexalia.entity.custom.projectile.GaleSacProjectile;
 import net.astralya.hexalia.entity.custom.projectile.SearingSacProjectile;
 import net.astralya.hexalia.item.custom.AthameItem;
 import net.astralya.hexalia.item.custom.BottleMothItem;
@@ -521,6 +522,17 @@ public final class ModItems {
                   0,
                   60,
                   blueTooltip("tooltip.hexalia.menders_salve")));
+  public static final RegistrySupplier<Item> BRINEGLOW_SALVE =
+      ITEMS.register(
+          "brineglow_salve",
+          () ->
+              new SalveItem(
+                  defaultProperties().stacksTo(4),
+                  () -> ModMobEffects.BRINEGLOW,
+                  20 * 90,
+                  0,
+                  60,
+                  blueTooltip("tooltip.hexalia.brineglow_salve")));
 
   public static final RegistrySupplier<Item> LOTUS_BLOSSOM =
       ITEMS.register("lotus_blossom", () -> new Item(defaultProperties()));
@@ -573,6 +585,11 @@ public final class ModItems {
       ITEMS.register(
           "frost_sac",
           () -> new ThrownSacItem(defaultProperties().stacksTo(16), FrostSacProjectile::new));
+
+  public static final RegistrySupplier<Item> GALE_SAC =
+      ITEMS.register(
+          "gale_sac",
+          () -> new ThrownSacItem(defaultProperties().stacksTo(16), GaleSacProjectile::new));
 
   public static final RegistrySupplier<Item> SEARING_SAC =
       ITEMS.register(
