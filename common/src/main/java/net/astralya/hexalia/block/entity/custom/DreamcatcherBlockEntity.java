@@ -30,10 +30,12 @@ public class DreamcatcherBlockEntity extends BlockEntity {
       return;
     }
     dreamcatcher.fuelTicks--;
-    if (dreamcatcher.fuelTicks < 0) {
+    if (dreamcatcher.fuelTicks <= 0) {
       dreamcatcher.fuelTicks = 0;
+      dreamcatcher.setChangedAndSync();
+    } else {
+      dreamcatcher.setChanged();
     }
-    dreamcatcher.setChanged();
   }
 
   public boolean hasFuel() {

@@ -47,10 +47,10 @@ public class CenserBlockEntity extends BlockEntity
   }
 
   public void tick(Level level, BlockPos pos, BlockState state) {
-    updateTargetPrevention();
     if (!state.getValue(CenserBlock.LIT)) {
       return;
     }
+    updateTargetPrevention();
     if (activeCombination != null
         && burnTime > 0
         && burnTime % CenserEffectHandler.EFFECT_INTERVAL == 0) {
