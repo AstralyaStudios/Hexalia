@@ -3,7 +3,6 @@ package net.astralya.hexalia.item.custom;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import java.util.Map;
-import java.util.UUID;
 import net.astralya.hexalia.block.ModBlocks;
 import net.astralya.hexalia.item.ModItems;
 import net.minecraft.core.BlockPos;
@@ -26,8 +25,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class AthameItem extends Item {
-  private static final UUID ATTACK_DAMAGE_MODIFIER_UUID =
-      UUID.fromString("cb3f55d3-645c-4f38-a497-9c13a33db5cf");
   private final Multimap<Attribute, AttributeModifier> defaultModifiers;
   private static final Map<Block, Block> STRIPPED_BLOCKS =
       Map.of(
@@ -48,10 +45,13 @@ public class AthameItem extends Item {
         ImmutableMultimap.of(
             Attributes.ATTACK_DAMAGE,
             new AttributeModifier(
-                ATTACK_DAMAGE_MODIFIER_UUID,
+                BASE_ATTACK_DAMAGE_UUID,
                 "Weapon modifier",
                 4.0D,
-                AttributeModifier.Operation.ADDITION));
+                AttributeModifier.Operation.ADDITION),
+            Attributes.ATTACK_SPEED,
+            new AttributeModifier(
+                BASE_ATTACK_SPEED_UUID, "Weapon modifier", -2.4D, AttributeModifier.Operation.ADDITION));
   }
 
   @Override
